@@ -176,6 +176,13 @@ public sealed class AppSettings
     public bool OnboardingDone { get; set; }
     /// Optional WebDAV cloud sync configuration (passwords and E2EE passphrases live only in AIKey).
     public Sync.SyncSettings Sync { get; set; } = new();
+    private Publishing.PublishSettings publish = new();
+    /// Publishing to Notion and Slack: the database, the webhooks by name and the rules (token and links live only in AIKey).
+    public Publishing.PublishSettings Publish
+    {
+        get => publish;
+        set => publish = value ?? new();
+    }
 
     private static string File => Path.Combine(Paths.Roaming, "settings.json");
 

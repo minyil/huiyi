@@ -32,6 +32,7 @@ internal static class Help
           rename ID TITLE | move ID... --group G|none | archive ID... | restore ID... | delete ID... --yes
           todo done|undone ID INDEX
           group create NAME | group rename G NAME | group delete G
+          publish ID [--to notion|slack|all]
 
         Other: version, help. Run `huiyi COMMAND --help` for one command.
 
@@ -67,6 +68,7 @@ internal static class Help
         ["restore"] = "restore ID...", ["delete"] = "delete ID... --yes\n  Removes the meetings and their recordings.",
         ["todo.done"] = "todo done ID INDEX", ["todo.undone"] = "todo undone ID INDEX",
         ["group.create"] = "group create NAME", ["group.rename"] = "group rename G NAME", ["group.delete"] = "group delete G",
+        ["publish"] = "publish ID [--to notion|slack|all]\n  Publish notes and to-dos to Notion and/or Slack as set up in the app (default: the group's rule).",
     };
 
     /// The usage of one command (`list`, `notes.generate`), or the overview when the name is unknown.

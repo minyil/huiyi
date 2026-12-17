@@ -259,6 +259,8 @@
                                     </StackPanel>
                                 </Border>
                             </Popup>
+                            <Button x:Name="PublishBtn" Content="{local:Loc Key='发布 ▾'}" Style="{StaticResource GhostBtn}" Margin="0,0,4,0" Click="Publish_Click"
+                                    ToolTip="{local:Loc Key='把纪要和待办发布到 Notion 或 Slack'}"/>
                             <Button Content="{local:Loc Key='导出 ▾'}" Style="{StaticResource GhostBtn}" Click="Export_Click"/>
                         </WrapPanel>
                     </Grid>
@@ -282,6 +284,8 @@
                             </Button>
                         </Border>
                     </Grid>
+                    <TextBlock x:Name="PublishStatusText" Visibility="Collapsed" FontSize="12" TextWrapping="Wrap" Margin="0,-8,0,10"
+                               MouseLeftButtonUp="PublishStatus_Click"/>
                     <WrapPanel x:Name="AudioFileActions" Visibility="Collapsed" Margin="0,0,0,8">
                         <Button Content="{local:Loc Key='打开录音文件'}" Style="{StaticResource GhostBtn}" Padding="6,3" Margin="0,0,8,0" Click="OpenRecording_Click"/>
                         <Button Content="{local:Loc Key='在文件夹中显示'}" Style="{StaticResource GhostBtn}" Padding="6,3" Click="RevealRecording_Click"/>

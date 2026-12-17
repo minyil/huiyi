@@ -14,7 +14,7 @@ internal static class Program
     private static readonly HashSet<string> AppCommands = new(StringComparer.Ordinal)
     {
         "status", "start", "stop", "follow", "notes.generate", "ask", "translate", "import", "transcribe", "rename", "move",
-        "archive", "restore", "delete", "todo.done", "todo.undone", "group.create", "group.rename", "group.delete",
+        "archive", "restore", "delete", "todo.done", "todo.undone", "group.create", "group.rename", "group.delete", "publish",
     };
 
     /// Runs the tool and returns its exit code (0 ok, 1 failed, 2 usage, 3 app not reachable, 4 not found).

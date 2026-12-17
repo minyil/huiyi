@@ -9,7 +9,7 @@ internal static class CliRequests
     private static readonly HashSet<string> Launching = new(StringComparer.Ordinal)
     {
         "start", "notes.generate", "ask", "translate", "import", "transcribe", "rename", "move", "archive", "restore",
-        "delete", "todo.done", "todo.undone", "group.create", "group.rename", "group.delete",
+        "delete", "todo.done", "todo.undone", "group.create", "group.rename", "group.delete", "publish",
     };
 
     /// True for the commands that need the app to do work, so a missing app is started for them. `status`, `stop` and
@@ -99,6 +99,10 @@ internal static class CliRequests
                 break;
             case "group.delete":
                 a["group"] = Need(0, "group");
+                break;
+            case "publish":
+                a["id"] = Need(0, "meeting id");
+                a["to"] = p.Value("to");
                 break;
         }
         var args = a.Where(kv => kv.Value != null).ToDictionary(kv => kv.Key, kv => JsonSerializer.SerializeToElement(kv.Value));

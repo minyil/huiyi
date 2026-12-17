@@ -531,6 +531,13 @@ public partial class App : Application
         });
     }
 
+    /// Settings, on its 发布 page.
+    public void OpenPublishSettings()
+    {
+        OpenSettings();
+        settingsWindow?.ShowPublishPage();
+    }
+
     public void OpenSetup()
     {
         setupWindow ??= new SetupWindow(Model);
