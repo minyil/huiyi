@@ -5487,4 +5487,169 @@ Merge misheard forms and keep the target translations and note if they conflict.
   <data name="生成整理稿时发生异常，请重试" xml:space="preserve">
     <value>Something went wrong creating the clean copy. Please retry.</value>
   </data>
+  <data name="发布失败：{0}" xml:space="preserve">
+    <value>Publish failed: {0}</value>
+  </data>
+  <data name="还没有在设置 › 发布 里配置" xml:space="preserve">
+    <value>not set up in Settings › Publish yet</value>
+  </data>
+  <data name="令牌无效，请在设置 › 发布 里重新填写" xml:space="preserve">
+    <value>the token is invalid; enter it again in Settings › Publish</value>
+  </data>
+  <data name="找不到这个 Webhook，请检查链接" xml:space="preserve">
+    <value>webhook not found; check the link</value>
+  </data>
+  <data name="找不到页面或数据库，请确认已在 Notion 里把它连接到你的集成" xml:space="preserve">
+    <value>page or database not found; make sure it is connected to your integration in Notion</value>
+  </data>
+  <data name="请求太频繁，请稍后再试" xml:space="preserve">
+    <value>too many requests; try again later</value>
+  </data>
+  <data name="网络连接失败" xml:space="preserve">
+    <value>network connection failed</value>
+  </data>
+  <data name="服务返回错误（{0}）" xml:space="preserve">
+    <value>the service returned an error ({0})</value>
+  </data>
+  <data name="发布到 Notion" xml:space="preserve">
+    <value>Publish to Notion</value>
+  </data>
+  <data name="发送到 Slack：{0}" xml:space="preserve">
+    <value>Send to Slack: {0}</value>
+  </data>
+  <data name="按规则发布到 Notion 和 Slack" xml:space="preserve">
+    <value>Publish to Notion and Slack by rule</value>
+  </data>
+  <data name="发布设置…" xml:space="preserve">
+    <value>Publish settings…</value>
+  </data>
+  <data name="正在发布…" xml:space="preserve">
+    <value>Publishing…</value>
+  </data>
+  <data name="已发布到 Notion（{0:M月d日 HH:mm}）" xml:space="preserve">
+    <value>Published to Notion ({0:MMM d HH:mm})</value>
+  </data>
+  <data name="已发送到 Slack（{0:M月d日 HH:mm}）" xml:space="preserve">
+    <value>Sent to Slack ({0:MMM d HH:mm})</value>
+  </data>
+  <data name="发布" xml:space="preserve">
+    <value>Publish</value>
+  </data>
+  <data name="集成令牌" xml:space="preserve">
+    <value>Integration token</value>
+  </data>
+  <data name="页面或数据库链接" xml:space="preserve">
+    <value>Page or database link</value>
+  </data>
+  <data name="在 Notion 的「设置 › 集成」新建内部集成并复制令牌，再在页面的「⋯ › 连接」里加上它。填页面链接后点「建立数据库」，或填已有数据库的链接后点「使用此数据库」。" xml:space="preserve">
+    <value>In Notion, create an internal integration (Settings › Integrations) and copy its token, then add it to a page under ⋯ › Connections. Enter the page link and click Create database, or an existing database's link and click Use this database.</value>
+  </data>
+  <data name="已保存 {0}" xml:space="preserve">
+    <value>Saved {0}</value>
+  </data>
+  <data name="还没有令牌" xml:space="preserve">
+    <value>No token yet</value>
+  </data>
+  <data name="会议写入数据库 {0}" xml:space="preserve">
+    <value>Meetings go to database {0}</value>
+  </data>
+  <data name="还没有选择数据库" xml:space="preserve">
+    <value>No database chosen yet</value>
+  </data>
+  <data name="请先填写 Notion 集成令牌" xml:space="preserve">
+    <value>Enter the Notion integration token first</value>
+  </data>
+  <data name="正在连接 Notion…" xml:space="preserve">
+    <value>Connecting to Notion…</value>
+  </data>
+  <data name="请填写 Notion 页面链接" xml:space="preserve">
+    <value>Enter a Notion page link</value>
+  </data>
+  <data name="已建立「会议记录」数据库" xml:space="preserve">
+    <value>Created the 会议记录 database</value>
+  </data>
+  <data name="请填写 Notion 数据库链接" xml:space="preserve">
+    <value>Enter a Notion database link</value>
+  </data>
+  <data name="已连接数据库，会议将写入这里" xml:space="preserve">
+    <value>Database connected; meetings will go here</value>
+  </data>
+  <data name="连接正常" xml:space="preserve">
+    <value>Connection OK</value>
+  </data>
+  <data name="频道名称" xml:space="preserve">
+    <value>Channel name</value>
+  </data>
+  <data name="Webhook 链接" xml:space="preserve">
+    <value>Webhook link</value>
+  </data>
+  <data name="在 Slack 应用的 Incoming Webhooks 里为频道生成链接（https://hooks.slack.com/…）。链接只存在本机的密钥库里。" xml:space="preserve">
+    <value>Create a link for the channel under Incoming Webhooks in a Slack app (https://hooks.slack.com/…). It is kept only in this PC's key store.</value>
+  </data>
+  <data name="还没有添加频道" xml:space="preserve">
+    <value>No channels yet</value>
+  </data>
+  <data name="{0}（缺少链接）" xml:space="preserve">
+    <value>{0} (link missing)</value>
+  </data>
+  <data name="请填写频道名称" xml:space="preserve">
+    <value>Enter a channel name</value>
+  </data>
+  <data name="请填写 Slack Webhook 链接（https://hooks.slack.com/…）" xml:space="preserve">
+    <value>Enter a Slack webhook link (https://hooks.slack.com/…)</value>
+  </data>
+  <data name="无法保存到密钥库" xml:space="preserve">
+    <value>Couldn't save to the key store</value>
+  </data>
+  <data name="已添加 {0}" xml:space="preserve">
+    <value>Added {0}</value>
+  </data>
+  <data name="删除频道" xml:space="preserve">
+    <value>Remove channel</value>
+  </data>
+  <data name="不再发送到 {0}？" xml:space="preserve">
+    <value>Stop sending to {0}?</value>
+  </data>
+  <data name="缺少 Webhook 链接，请删除后重新添加" xml:space="preserve">
+    <value>The webhook link is missing; remove it and add it again</value>
+  </data>
+  <data name="{0} · 测试消息" xml:space="preserve">
+    <value>{0} · Test message</value>
+  </data>
+  <data name="这个频道会收到会议纪要和待办。" xml:space="preserve">
+    <value>This channel will receive meeting notes and to-dos.</value>
+  </data>
+  <data name="已发送测试消息到 {0}" xml:space="preserve">
+    <value>Sent a test message to {0}</value>
+  </data>
+  <data name="每个分组可以单独设置发到哪里；勾选「自动」后，会议结束、纪要写好就会在后台发布，Slack 每场只自动发一次。" xml:space="preserve">
+    <value>Each group can go somewhere of its own. With Auto on, a meeting is published in the background once it ends and its notes are written; Slack gets each meeting once by itself.</value>
+  </data>
+  <data name="默认（未分组或未单独设置的会议）" xml:space="preserve">
+    <value>Default (meetings in no group or a group without its own rule)</value>
+  </data>
+  <data name="不发 Slack" xml:space="preserve">
+    <value>No Slack</value>
+  </data>
+  <data name="单独设置" xml:space="preserve">
+    <value>Own rule</value>
+  </data>
+  <data name="建立数据库" xml:space="preserve">
+    <value>Create database</value>
+  </data>
+  <data name="使用此数据库" xml:space="preserve">
+    <value>Use this database</value>
+  </data>
+  <data name="测试" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="发布规则" xml:space="preserve">
+    <value>Publishing rules</value>
+  </data>
+  <data name="发布 ▾" xml:space="preserve">
+    <value>Publish ▾</value>
+  </data>
+  <data name="把纪要和待办发布到 Notion 或 Slack" xml:space="preserve">
+    <value>Publish notes and to-dos to Notion or Slack</value>
+  </data>
 </root>

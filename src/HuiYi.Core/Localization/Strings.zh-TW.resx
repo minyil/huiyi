@@ -5487,4 +5487,169 @@
   <data name="生成整理稿时发生异常，请重试" xml:space="preserve">
     <value>生成整理稿時發生異常，請重試</value>
   </data>
+  <data name="发布失败：{0}" xml:space="preserve">
+    <value>發佈失敗：{0}</value>
+  </data>
+  <data name="还没有在设置 › 发布 里配置" xml:space="preserve">
+    <value>還沒有在設定 › 發佈 裡設定</value>
+  </data>
+  <data name="令牌无效，请在设置 › 发布 里重新填写" xml:space="preserve">
+    <value>權杖無效，請在設定 › 發佈 裡重新填寫</value>
+  </data>
+  <data name="找不到这个 Webhook，请检查链接" xml:space="preserve">
+    <value>找不到這個 Webhook，請檢查連結</value>
+  </data>
+  <data name="找不到页面或数据库，请确认已在 Notion 里把它连接到你的集成" xml:space="preserve">
+    <value>找不到頁面或資料庫，請確認已在 Notion 裡把它連接到你的整合</value>
+  </data>
+  <data name="请求太频繁，请稍后再试" xml:space="preserve">
+    <value>請求太頻繁，請稍後再試</value>
+  </data>
+  <data name="网络连接失败" xml:space="preserve">
+    <value>網路連線失敗</value>
+  </data>
+  <data name="服务返回错误（{0}）" xml:space="preserve">
+    <value>服務回傳錯誤（{0}）</value>
+  </data>
+  <data name="发布到 Notion" xml:space="preserve">
+    <value>發佈到 Notion</value>
+  </data>
+  <data name="发送到 Slack：{0}" xml:space="preserve">
+    <value>傳送到 Slack：{0}</value>
+  </data>
+  <data name="按规则发布到 Notion 和 Slack" xml:space="preserve">
+    <value>按規則發佈到 Notion 和 Slack</value>
+  </data>
+  <data name="发布设置…" xml:space="preserve">
+    <value>發佈設定…</value>
+  </data>
+  <data name="正在发布…" xml:space="preserve">
+    <value>正在發佈…</value>
+  </data>
+  <data name="已发布到 Notion（{0:M月d日 HH:mm}）" xml:space="preserve">
+    <value>已發佈到 Notion（{0:M月d日 HH:mm}）</value>
+  </data>
+  <data name="已发送到 Slack（{0:M月d日 HH:mm}）" xml:space="preserve">
+    <value>已傳送到 Slack（{0:M月d日 HH:mm}）</value>
+  </data>
+  <data name="发布" xml:space="preserve">
+    <value>發佈</value>
+  </data>
+  <data name="集成令牌" xml:space="preserve">
+    <value>整合權杖</value>
+  </data>
+  <data name="页面或数据库链接" xml:space="preserve">
+    <value>頁面或資料庫連結</value>
+  </data>
+  <data name="在 Notion 的「设置 › 集成」新建内部集成并复制令牌，再在页面的「⋯ › 连接」里加上它。填页面链接后点「建立数据库」，或填已有数据库的链接后点「使用此数据库」。" xml:space="preserve">
+    <value>在 Notion 的「設定 › 整合」新建內部整合並複製權杖，再在頁面的「⋯ › 連接」裡加上它。填頁面連結後點「建立資料庫」，或填已有資料庫的連結後點「使用此資料庫」。</value>
+  </data>
+  <data name="已保存 {0}" xml:space="preserve">
+    <value>已儲存 {0}</value>
+  </data>
+  <data name="还没有令牌" xml:space="preserve">
+    <value>還沒有權杖</value>
+  </data>
+  <data name="会议写入数据库 {0}" xml:space="preserve">
+    <value>會議寫入資料庫 {0}</value>
+  </data>
+  <data name="还没有选择数据库" xml:space="preserve">
+    <value>還沒有選擇資料庫</value>
+  </data>
+  <data name="请先填写 Notion 集成令牌" xml:space="preserve">
+    <value>請先填寫 Notion 整合權杖</value>
+  </data>
+  <data name="正在连接 Notion…" xml:space="preserve">
+    <value>正在連線 Notion…</value>
+  </data>
+  <data name="请填写 Notion 页面链接" xml:space="preserve">
+    <value>請填寫 Notion 頁面連結</value>
+  </data>
+  <data name="已建立「会议记录」数据库" xml:space="preserve">
+    <value>已建立「會議記錄」資料庫</value>
+  </data>
+  <data name="请填写 Notion 数据库链接" xml:space="preserve">
+    <value>請填寫 Notion 資料庫連結</value>
+  </data>
+  <data name="已连接数据库，会议将写入这里" xml:space="preserve">
+    <value>已連接資料庫，會議將寫入這裡</value>
+  </data>
+  <data name="连接正常" xml:space="preserve">
+    <value>連線正常</value>
+  </data>
+  <data name="频道名称" xml:space="preserve">
+    <value>頻道名稱</value>
+  </data>
+  <data name="Webhook 链接" xml:space="preserve">
+    <value>Webhook 連結</value>
+  </data>
+  <data name="在 Slack 应用的 Incoming Webhooks 里为频道生成链接（https://hooks.slack.com/…）。链接只存在本机的密钥库里。" xml:space="preserve">
+    <value>在 Slack 應用程式的 Incoming Webhooks 裡為頻道產生連結（https://hooks.slack.com/…）。連結只存在本機的金鑰庫裡。</value>
+  </data>
+  <data name="还没有添加频道" xml:space="preserve">
+    <value>還沒有新增頻道</value>
+  </data>
+  <data name="{0}（缺少链接）" xml:space="preserve">
+    <value>{0}（缺少連結）</value>
+  </data>
+  <data name="请填写频道名称" xml:space="preserve">
+    <value>請填寫頻道名稱</value>
+  </data>
+  <data name="请填写 Slack Webhook 链接（https://hooks.slack.com/…）" xml:space="preserve">
+    <value>請填寫 Slack Webhook 連結（https://hooks.slack.com/…）</value>
+  </data>
+  <data name="无法保存到密钥库" xml:space="preserve">
+    <value>無法儲存到金鑰庫</value>
+  </data>
+  <data name="已添加 {0}" xml:space="preserve">
+    <value>已新增 {0}</value>
+  </data>
+  <data name="删除频道" xml:space="preserve">
+    <value>刪除頻道</value>
+  </data>
+  <data name="不再发送到 {0}？" xml:space="preserve">
+    <value>不再傳送到 {0}？</value>
+  </data>
+  <data name="缺少 Webhook 链接，请删除后重新添加" xml:space="preserve">
+    <value>缺少 Webhook 連結，請刪除後重新新增</value>
+  </data>
+  <data name="{0} · 测试消息" xml:space="preserve">
+    <value>{0} · 測試訊息</value>
+  </data>
+  <data name="这个频道会收到会议纪要和待办。" xml:space="preserve">
+    <value>這個頻道會收到會議紀要和待辦。</value>
+  </data>
+  <data name="已发送测试消息到 {0}" xml:space="preserve">
+    <value>已傳送測試訊息到 {0}</value>
+  </data>
+  <data name="每个分组可以单独设置发到哪里；勾选「自动」后，会议结束、纪要写好就会在后台发布，Slack 每场只自动发一次。" xml:space="preserve">
+    <value>每個分組可以單獨設定發到哪裡；勾選「自動」後，會議結束、紀要寫好就會在背景發佈，Slack 每場只自動發一次。</value>
+  </data>
+  <data name="默认（未分组或未单独设置的会议）" xml:space="preserve">
+    <value>預設（未分組或未單獨設定的會議）</value>
+  </data>
+  <data name="不发 Slack" xml:space="preserve">
+    <value>不發 Slack</value>
+  </data>
+  <data name="单独设置" xml:space="preserve">
+    <value>單獨設定</value>
+  </data>
+  <data name="建立数据库" xml:space="preserve">
+    <value>建立資料庫</value>
+  </data>
+  <data name="使用此数据库" xml:space="preserve">
+    <value>使用此資料庫</value>
+  </data>
+  <data name="测试" xml:space="preserve">
+    <value>測試</value>
+  </data>
+  <data name="发布规则" xml:space="preserve">
+    <value>發佈規則</value>
+  </data>
+  <data name="发布 ▾" xml:space="preserve">
+    <value>發佈 ▾</value>
+  </data>
+  <data name="把纪要和待办发布到 Notion 或 Slack" xml:space="preserve">
+    <value>把紀要和待辦發佈到 Notion 或 Slack</value>
+  </data>
 </root>

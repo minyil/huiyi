@@ -51,4 +51,7 @@ public interface ICliApp
     /// Deletes meetings the way the app's own delete does (letting go of players, deleting recordings). A refusal or failure
     /// throws InvalidOperationException with an English message, which the tool prints.
     Task DeleteMeetings(IReadOnlyList<string> ids);
+
+    /// Publishes meetings to Notion and Slack as set up in the app's settings; null where the app can't (the Mac app).
+    Publishing.PublishService? Publisher => null;
 }

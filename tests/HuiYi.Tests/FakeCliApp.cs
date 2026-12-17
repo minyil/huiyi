@@ -26,6 +26,8 @@ internal sealed class FakeCliApp : ICliApp, IDisposable
     public string? LiveId => Store.LiveId;
     public event Action<string>? LineChanged;
     public List<string> Imported { get; } = [];
+    /// The publisher `publish` uses; null like the Mac app.
+    public Publishing.PublishService? Publisher { get; set; }
 
     /// When set, ImportMedia and Transcribe throw what it makes instead of succeeding.
     public Func<Exception>? MediaFailure { get; set; }

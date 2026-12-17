@@ -143,8 +143,17 @@ internal sealed partial class CliRun
                 break;
             case "group.create": Out($"{Str(data, "id")}\t{Str(data, "name")}"); break;
             case "group.rename": Out($"renamed group {Str(data, "id")} to {Str(data, "name")}"); break;
+            case "publish": PrintPublished(data); break;
             default: Out($"deleted group {Str(data, "name")}"); break;
         }
+    }
+
+    private static void PrintPublished(JsonElement d)
+    {
+        if (Str(d, "notionUrl") is { Length: > 0 } url) Out("notion: " + url);
+        if (d.TryGetProperty("slack", out var slack) && slack.ValueKind == JsonValueKind.True) Out("slack: sent");
+        if (d.TryGetProperty("errors", out var errors) && errors.ValueKind == JsonValueKind.Array)
+            foreach (var e in errors.EnumerateArray()) Console.Error.WriteLine("huiyi: " + e.GetString());
     }
 
     private static int Count(JsonElement e, string name) =>

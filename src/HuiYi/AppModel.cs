@@ -557,6 +557,7 @@ public sealed partial class AppModel
     private async Task OnFinalNotesAsync(string id)
     {
         await ExportFinalNotesAsync(id);
+        Ui(() => AutoPublish(id));
         // 生成纪要时一并生成整理稿: only when there is none yet or the transcript has grown since.
         if (Settings.CleanupWithNotes && Store.Get(id) is { } s && (s.Cleaned == null || s.Cleaned.Covered < Store.LinesOf(id).Count))
             Cleanup.Generate(id);

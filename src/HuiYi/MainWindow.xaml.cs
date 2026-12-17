@@ -71,6 +71,8 @@ public partial class MainWindow : Window
         model.StateChanged += () => Dispatcher.BeginInvoke(RefreshSelectedDetails);
         model.NotesChanged += OnNotesChanged;
         model.CleanupChanged += OnCleanupChanged;
+        model.PublishChanged += OnPublishChanged;
+        Closed += (_, _) => model.PublishChanged -= OnPublishChanged;
         Closed += (_, _) => model.CleanupChanged -= OnCleanupChanged;
         // Deletes also come from the command-line tool: let go of the audio before, refresh after.
         void BeforeDelete(IReadOnlyList<string> ids) { if (selected != null && ids.Contains(selected)) ApplyAudioPath(null); }
@@ -215,6 +217,7 @@ public partial class MainWindow : Window
         }
         RenderSpeakerDisplayBox(s);
         RenderTemplateBox(s);
+        RenderPublishStatus(s.Id);
         var generating = model.Notes.GeneratingId == id;
         var notesErr = !generating && model.Notes.LastFailedId == id ? model.Notes.LastError : null;
         UiText.Set(NotesBtn, "Content", () => generating ? L.T("整理中…") : s.Notes is { IsEmpty: false } ? L.T("重新整理纪要") : L.T("生成纪要"));

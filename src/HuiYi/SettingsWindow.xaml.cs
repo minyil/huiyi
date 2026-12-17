@@ -35,6 +35,7 @@ public partial class SettingsWindow : Window
         Icon = Icons.Mark(64, false);
         var s = model.Settings;
         FillUiLanguages();
+        BuildPublishPage();
         PropertyChangedEventManager.AddHandler(L.Instance, LanguageChanged, "Item[]");
 
         Fill(TargetBox, [("auto", L.T("自动")), .. Languages.Target.Select(l => (l.Code, l.Name))], s.Target);

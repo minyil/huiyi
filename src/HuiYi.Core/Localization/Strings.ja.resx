@@ -5487,4 +5487,169 @@ D:\Apps\HuiYi など、別の場所を選んでください。</value>
   <data name="生成整理稿时发生异常，请重试" xml:space="preserve">
     <value>整理稿の作成中にエラーが発生しました。再試行してください</value>
   </data>
+  <data name="发布失败：{0}" xml:space="preserve">
+    <value>公開に失敗しました：{0}</value>
+  </data>
+  <data name="还没有在设置 › 发布 里配置" xml:space="preserve">
+    <value>設定 › 公開 でまだ設定されていません</value>
+  </data>
+  <data name="令牌无效，请在设置 › 发布 里重新填写" xml:space="preserve">
+    <value>トークンが無効です。設定 › 公開 で入力し直してください</value>
+  </data>
+  <data name="找不到这个 Webhook，请检查链接" xml:space="preserve">
+    <value>Webhook が見つかりません。リンクを確認してください</value>
+  </data>
+  <data name="找不到页面或数据库，请确认已在 Notion 里把它连接到你的集成" xml:space="preserve">
+    <value>ページまたはデータベースが見つかりません。Notion でインテグレーションに接続済みか確認してください</value>
+  </data>
+  <data name="请求太频繁，请稍后再试" xml:space="preserve">
+    <value>リクエストが多すぎます。しばらくしてから再試行してください</value>
+  </data>
+  <data name="网络连接失败" xml:space="preserve">
+    <value>ネットワーク接続に失敗しました</value>
+  </data>
+  <data name="服务返回错误（{0}）" xml:space="preserve">
+    <value>サービスがエラーを返しました（{0}）</value>
+  </data>
+  <data name="发布到 Notion" xml:space="preserve">
+    <value>Notion に公開</value>
+  </data>
+  <data name="发送到 Slack：{0}" xml:space="preserve">
+    <value>Slack に送信：{0}</value>
+  </data>
+  <data name="按规则发布到 Notion 和 Slack" xml:space="preserve">
+    <value>ルールどおり Notion と Slack に公開</value>
+  </data>
+  <data name="发布设置…" xml:space="preserve">
+    <value>公開の設定…</value>
+  </data>
+  <data name="正在发布…" xml:space="preserve">
+    <value>公開中…</value>
+  </data>
+  <data name="已发布到 Notion（{0:M月d日 HH:mm}）" xml:space="preserve">
+    <value>Notion に公開済み（{0:M月d日 HH:mm}）</value>
+  </data>
+  <data name="已发送到 Slack（{0:M月d日 HH:mm}）" xml:space="preserve">
+    <value>Slack に送信済み（{0:M月d日 HH:mm}）</value>
+  </data>
+  <data name="发布" xml:space="preserve">
+    <value>公開</value>
+  </data>
+  <data name="集成令牌" xml:space="preserve">
+    <value>インテグレーションのトークン</value>
+  </data>
+  <data name="页面或数据库链接" xml:space="preserve">
+    <value>ページまたはデータベースのリンク</value>
+  </data>
+  <data name="在 Notion 的「设置 › 集成」新建内部集成并复制令牌，再在页面的「⋯ › 连接」里加上它。填页面链接后点「建立数据库」，或填已有数据库的链接后点「使用此数据库」。" xml:space="preserve">
+    <value>Notion の「設定 › インテグレーション」で内部インテグレーションを作成してトークンをコピーし、ページの「⋯ › 接続」で追加します。ページのリンクを入れて「データベースを作成」、または既存データベースのリンクを入れて「このデータベースを使う」を押します。</value>
+  </data>
+  <data name="已保存 {0}" xml:space="preserve">
+    <value>保存済み {0}</value>
+  </data>
+  <data name="还没有令牌" xml:space="preserve">
+    <value>トークンはまだありません</value>
+  </data>
+  <data name="会议写入数据库 {0}" xml:space="preserve">
+    <value>会議はデータベース {0} に書き込まれます</value>
+  </data>
+  <data name="还没有选择数据库" xml:space="preserve">
+    <value>データベースがまだ選ばれていません</value>
+  </data>
+  <data name="请先填写 Notion 集成令牌" xml:space="preserve">
+    <value>先に Notion のインテグレーショントークンを入力してください</value>
+  </data>
+  <data name="正在连接 Notion…" xml:space="preserve">
+    <value>Notion に接続中…</value>
+  </data>
+  <data name="请填写 Notion 页面链接" xml:space="preserve">
+    <value>Notion ページのリンクを入力してください</value>
+  </data>
+  <data name="已建立「会议记录」数据库" xml:space="preserve">
+    <value>「会议记录」データベースを作成しました</value>
+  </data>
+  <data name="请填写 Notion 数据库链接" xml:space="preserve">
+    <value>Notion データベースのリンクを入力してください</value>
+  </data>
+  <data name="已连接数据库，会议将写入这里" xml:space="preserve">
+    <value>データベースに接続しました。会議はここに書き込まれます</value>
+  </data>
+  <data name="连接正常" xml:space="preserve">
+    <value>接続は正常です</value>
+  </data>
+  <data name="频道名称" xml:space="preserve">
+    <value>チャンネル名</value>
+  </data>
+  <data name="Webhook 链接" xml:space="preserve">
+    <value>Webhook のリンク</value>
+  </data>
+  <data name="在 Slack 应用的 Incoming Webhooks 里为频道生成链接（https://hooks.slack.com/…）。链接只存在本机的密钥库里。" xml:space="preserve">
+    <value>Slack アプリの Incoming Webhooks でチャンネル用のリンク（https://hooks.slack.com/…）を作成します。リンクはこの PC のキーストアにだけ保存されます。</value>
+  </data>
+  <data name="还没有添加频道" xml:space="preserve">
+    <value>チャンネルはまだありません</value>
+  </data>
+  <data name="{0}（缺少链接）" xml:space="preserve">
+    <value>{0}（リンクなし）</value>
+  </data>
+  <data name="请填写频道名称" xml:space="preserve">
+    <value>チャンネル名を入力してください</value>
+  </data>
+  <data name="请填写 Slack Webhook 链接（https://hooks.slack.com/…）" xml:space="preserve">
+    <value>Slack の Webhook リンク（https://hooks.slack.com/…）を入力してください</value>
+  </data>
+  <data name="无法保存到密钥库" xml:space="preserve">
+    <value>キーストアに保存できませんでした</value>
+  </data>
+  <data name="已添加 {0}" xml:space="preserve">
+    <value>{0} を追加しました</value>
+  </data>
+  <data name="删除频道" xml:space="preserve">
+    <value>チャンネルを削除</value>
+  </data>
+  <data name="不再发送到 {0}？" xml:space="preserve">
+    <value>{0} への送信をやめますか？</value>
+  </data>
+  <data name="缺少 Webhook 链接，请删除后重新添加" xml:space="preserve">
+    <value>Webhook のリンクがありません。削除して追加し直してください</value>
+  </data>
+  <data name="{0} · 测试消息" xml:space="preserve">
+    <value>{0} · テストメッセージ</value>
+  </data>
+  <data name="这个频道会收到会议纪要和待办。" xml:space="preserve">
+    <value>このチャンネルに会議メモと ToDo が届きます。</value>
+  </data>
+  <data name="已发送测试消息到 {0}" xml:space="preserve">
+    <value>{0} にテストメッセージを送信しました</value>
+  </data>
+  <data name="每个分组可以单独设置发到哪里；勾选「自动」后，会议结束、纪要写好就会在后台发布，Slack 每场只自动发一次。" xml:space="preserve">
+    <value>グループごとに公開先を設定できます。「自動」をオンにすると、会議が終わりメモができた時点でバックグラウンドで公開します。Slack へは会議ごとに一度だけ自動送信します。</value>
+  </data>
+  <data name="默认（未分组或未单独设置的会议）" xml:space="preserve">
+    <value>既定（グループなし、または個別設定のない会議）</value>
+  </data>
+  <data name="不发 Slack" xml:space="preserve">
+    <value>Slack に送らない</value>
+  </data>
+  <data name="单独设置" xml:space="preserve">
+    <value>個別に設定</value>
+  </data>
+  <data name="建立数据库" xml:space="preserve">
+    <value>データベースを作成</value>
+  </data>
+  <data name="使用此数据库" xml:space="preserve">
+    <value>このデータベースを使う</value>
+  </data>
+  <data name="测试" xml:space="preserve">
+    <value>テスト</value>
+  </data>
+  <data name="发布规则" xml:space="preserve">
+    <value>公開ルール</value>
+  </data>
+  <data name="发布 ▾" xml:space="preserve">
+    <value>公開 ▾</value>
+  </data>
+  <data name="把纪要和待办发布到 Notion 或 Slack" xml:space="preserve">
+    <value>メモと ToDo を Notion や Slack に公開</value>
+  </data>
 </root>

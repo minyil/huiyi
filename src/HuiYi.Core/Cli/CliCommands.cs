@@ -12,7 +12,7 @@ namespace HuiYi.Cli;
 /// `ask` question and id or group; `translate` text [to] [from]; `import` file [keepAudio] [group] [title] [notes] [noWait];
 /// `transcribe` file; `rename` id title; `move` ids group ("" takes them out of their group); `archive` ids; `restore` ids;
 /// `delete` ids yes; `todo` id index done (true marks it done, false undone); `group.create` name;
-/// `group.rename` group name; `group.delete` group. `ids` is an array (a single `id` also works); `file` is an absolute path
+/// `group.rename` group name; `group.delete` group; `publish` id [to] (notion, slack or all; default: the group's rule). `ids` is an array (a single `id` also works); `file` is an absolute path
 /// (import also takes an http(s) link), because the app does not share the tool's working folder.
 ///
 /// A request ends with one `result` or `error`: code 2 for an unknown command or a missing/invalid arg, 4 for an unknown
@@ -106,6 +106,7 @@ public sealed class CliCommands(ICliApp app)
         "group.create" => CreateGroup(a),
         "group.rename" => RenameGroup(a),
         "group.delete" => DeleteGroup(a),
+        "publish" => Publish(a, ct),
         _ => throw CliFail.Usage($"unknown command: {command}"),
     };
 
@@ -501,6 +502,35 @@ public sealed class CliCommands(ICliApp app)
     }
 
     /// A meeting by id, prefix, `latest` or `live`, looked up in the app's in-memory store.
+    private async Task<object?> Publish(CliArgs a, CancellationToken ct)
+    {
+        var publisher = app.Publisher ?? throw new CliFail(CliExit.Failed, "publishing is not available in this app");
+        var to = a.Str("to")?.Trim().ToLowerInvariant();
+        if (to is not (null or "notion" or "slack" or "all")) throw CliFail.Usage("--to takes notion, slack or all");
+        var s = await Meeting(a.Need("id"));
+        var (content, groupId) = await Ui(() =>
+        {
+            var snapshot = app.Store.Snapshot(s.Id) ?? s;
+            var groupId = app.Store.GroupOf(s.Id);
+            var groupName = app.Store.Groups.FirstOrDefault(g => g.Id == groupId)?.Name;
+            return (Publishing.PublishContent.From(snapshot, app.Settings.SpeakerDisplay, groupName), groupId);
+        });
+        var (ruleTargets, webhook) = await Ui(() => publisher.DefaultTargets(groupId));
+        var targets = to switch
+        {
+            "notion" => Publishing.PublishTargets.Notion,
+            "slack" => Publishing.PublishTargets.Slack,
+            "all" => Publishing.PublishTargets.All,
+            _ => ruleTargets,
+        };
+        if (targets == Publishing.PublishTargets.None)
+            throw new CliFail(CliExit.Failed, "nothing to publish to: set up Notion or Slack in the app's settings (发布)");
+        var outcome = await publisher.PublishAsync(content, targets, webhook, ct);
+        var errors = outcome.Errors.Select(e => $"{e.Target.ToString().ToLowerInvariant()}: {e.Error.Message}").ToList();
+        if (outcome.NotionUrl == null && !outcome.SlackSent) throw new CliFail(CliExit.Failed, string.Join("; ", errors));
+        return new { id = s.Id, notionUrl = outcome.NotionUrl, slack = outcome.SlackSent, errors };
+    }
+
     private async Task<Session> Meeting(string key)
     {
         var (all, live) = await Ui(() => (app.Store.All, app.LiveId ?? app.Store.LiveId));
