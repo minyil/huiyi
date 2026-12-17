@@ -5525,6 +5525,7 @@
   </data>
   <data name="pi 的 model-proxy 扩展（Codex / Copilot 订阅）。填 http://主机:9876，key 是 ~/.pi/model-proxy.json 里的 apiKey；点「获取模型列表」选模型，例如 openai-codex/gpt-6-luna。" xml:space="preserve">
     <value>pi 的 model-proxy 扩展（Codex / Copilot 订阅）。填 http://主机:9876，key 是 ~/.pi/model-proxy.json 里的 apiKey；点「获取模型列表」选模型，例如 openai-codex/gpt-6-luna。</value>
+  </data>
   <data name="会中助理：按议程提醒你该追问的问题" xml:space="preserve">
     <value>会中助理：按议程提醒你该追问的问题</value>
   </data>
@@ -5605,6 +5606,7 @@
   </data>
   <data name="还有 {0} 项" xml:space="preserve">
     <value>还有 {0} 项</value>
+  </data>
   <data name="发布失败：{0}" xml:space="preserve">
     <value>发布失败：{0}</value>
   </data>
@@ -5769,5 +5771,50 @@
   </data>
   <data name="把纪要和待办发布到 Notion 或 Slack" xml:space="preserve">
     <value>把纪要和待办发布到 Notion 或 Slack</value>
+  </data>
+  <data name="生成演示文稿" xml:space="preserve">
+    <value>生成演示文稿</value>
+  </data>
+  <data name="生成演示文稿…" xml:space="preserve">
+    <value>生成演示文稿…</value>
+  </data>
+  <data name="AI 根据纪要和逐字稿写出幻灯片，含讲者备注和会中截图。" xml:space="preserve">
+    <value>AI 根据纪要和逐字稿写出幻灯片，含讲者备注和会中截图。</value>
+  </data>
+  <data name="会议回顾" xml:space="preserve">
+    <value>会议回顾</value>
+  </data>
+  <data name="决策汇报" xml:space="preserve">
+    <value>决策汇报</value>
+  </data>
+  <data name="对外分享" xml:space="preserve">
+    <value>对外分享</value>
+  </data>
+  <data name="按议题回顾讨论、结论和下一步" xml:space="preserve">
+    <value>按议题回顾讨论、结论和下一步</value>
+  </data>
+  <data name="先讲决定和需要支持的事，再讲依据与风险" xml:space="preserve">
+    <value>先讲决定和需要支持的事，再讲依据与风险</value>
+  </data>
+  <data name="去掉人名和内部数字，适合发给外部" xml:space="preserve">
+    <value>去掉人名和内部数字，适合发给外部</value>
+  </data>
+  <data name="正在生成，通常需要半分钟左右…" xml:space="preserve">
+    <value>正在生成，通常需要半分钟左右…</value>
+  </data>
+  <data name="生成" xml:space="preserve">
+    <value>生成</value>
+  </data>
+  <data name="还没有配置 AI 服务，请先到设置里添加。" xml:space="preserve">
+    <value>还没有配置 AI 服务，请先到设置里添加。</value>
+  </data>
+  <data name="AI 返回的内容无法读取，请再试一次。" xml:space="preserve">
+    <value>AI 返回的内容无法读取，请再试一次。</value>
+  </data>
+  <data name="这场会议还没有逐字稿，无法生成。" xml:space="preserve">
+    <value>这场会议还没有逐字稿，无法生成。</value>
+  </data>
+  <data name="演示文稿 (.pptx)" xml:space="preserve">
+    <value>演示文稿 (.pptx)</value>
   </data>
 </root>

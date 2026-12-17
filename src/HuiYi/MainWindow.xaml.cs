@@ -958,6 +958,11 @@ public partial class MainWindow : Window
             menu.Items.Add(item);
         }
         AddRecordingExport(menu, selected);
+        menu.Items.Add(new Separator());
+        var slides = UiText.Bind(new MenuItem(), ("Header", () => L.T("生成演示文稿…")));
+        var meetingId = selected;
+        slides.Click += (_, _) => new SlidesWindow(model, meetingId) { Owner = this }.ShowDialog();
+        menu.Items.Add(slides);
         button.ContextMenu = menu;
         menu.IsOpen = true;
     }

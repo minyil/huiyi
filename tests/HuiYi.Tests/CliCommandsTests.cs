@@ -155,6 +155,17 @@ public sealed class CliCommandsTests : IDisposable
         Assert.Equal("no AI service configured", (await Last("ask", new { id = A, question = "说了什么" })).Text);
 
     [Fact]
+    public async Task SlidesCheckArgsBeforeAskingTheAi()
+    {
+        var output = Path.Combine(Path.GetTempPath(), "huiyi-slides-cli.pptx");
+        Assert.Equal("no AI service configured", (await Last("slides", new { id = A, @out = output })).Text);
+        Assert.Equal(2, (await Last("slides", new { id = A, @out = "deck.pptx" })).Code);
+        Assert.Equal(2, (await Last("slides", new { id = A, @out = output, style = "pitch" })).Code);
+        Assert.Equal(4, (await Last("slides", new { id = "nope", @out = output })).Code);
+        Assert.False(File.Exists(output));
+    }
+
+    [Fact]
     public async Task GroupsMoveArchiveRestore()
     {
         Assert.Equal("result", (await Last("group.create", new { name = "项目" })).Kind);

@@ -8,7 +8,7 @@ internal static class CliRequests
 {
     private static readonly HashSet<string> Launching = new(StringComparer.Ordinal)
     {
-        "start", "notes.generate", "ask", "translate", "import", "transcribe", "rename", "move", "archive", "restore",
+        "start", "notes.generate", "ask", "slides", "translate", "import", "transcribe", "rename", "move", "archive", "restore",
         "delete", "todo.done", "todo.undone", "group.create", "group.rename", "group.delete", "publish",
     };
 
@@ -49,6 +49,11 @@ internal static class CliRequests
                     a["id"] = Need(0, "meeting id");
                     a["question"] = Need(1, "question");
                 }
+                break;
+            case "slides":
+                a["id"] = Need(0, "meeting id");
+                a["out"] = Path.GetFullPath(p.Value("o") ?? throw Usage("slides needs -o PATH"), cwd);
+                a["style"] = p.Value("style");
                 break;
             case "translate":
                 a["text"] = Need(0, "text");

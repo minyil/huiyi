@@ -13,7 +13,7 @@ internal static class Program
 
     private static readonly HashSet<string> AppCommands = new(StringComparer.Ordinal)
     {
-        "status", "start", "stop", "follow", "notes.generate", "ask", "translate", "import", "transcribe", "rename", "move",
+        "status", "start", "stop", "follow", "notes.generate", "ask", "slides", "translate", "import", "transcribe", "rename", "move",
         "archive", "restore", "delete", "todo.done", "todo.undone", "group.create", "group.rename", "group.delete", "publish",
     };
 

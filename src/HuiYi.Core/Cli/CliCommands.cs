@@ -9,7 +9,7 @@ namespace HuiYi.Cli;
 ///
 /// Commands and their args (option names without dashes; `id` takes a full id, unique prefix, `latest` or `live`):
 /// `status`; `start` [id]; `stop`; `follow` [fromStart]; `notes.generate` id [template] [noWait];
-/// `ask` question and id or group; `translate` text [to] [from]; `import` file [keepAudio] [group] [title] [notes] [noWait];
+/// `ask` question and id or group; `slides` id out [style]; `translate` text [to] [from]; `import` file [keepAudio] [group] [title] [notes] [noWait];
 /// `transcribe` file; `rename` id title; `move` ids group ("" takes them out of their group); `archive` ids; `restore` ids;
 /// `delete` ids yes; `todo` id index done (true marks it done, false undone); `group.create` name;
 /// `group.rename` group name; `group.delete` group; `publish` id [to] (notion, slack or all; default: the group's rule). `ids` is an array (a single `id` also works); `file` is an absolute path
@@ -94,6 +94,7 @@ public sealed class CliCommands(ICliApp app)
         "follow" => Follow(a, send, ct),
         "notes.generate" => GenerateNotes(a, ct),
         "ask" => Ask(a, ct),
+        "slides" => Slides(a, ct),
         "translate" => Translate(a),
         "import" => Import(a, send, ct),
         "transcribe" => Transcribe(a, send, ct),
@@ -302,6 +303,31 @@ public sealed class CliCommands(ICliApp app)
         {
             throw new CliFail(CliExit.Failed, "AI request failed: " + e.GetType().Name);
         }
+    }
+
+    /// Writes a deck for one meeting to `out` (an absolute path; the app does not share the tool's working folder).
+    private async Task<object?> Slides(CliArgs a, CancellationToken ct)
+    {
+        var s = await Meeting(a.Need("id"));
+        var output = a.Need("out");
+        if (!Path.IsPathFullyQualified(output)) throw CliFail.Usage($"output path must be absolute: {output}");
+        var style = SlidesPrompt.ParseStyle(a.Str("style")) ?? throw CliFail.Usage("style must be review, decision or external");
+        var (hasKey, display, language, empty) = await Ui(() => (app.SlidesAi.HasKey, app.Settings.SpeakerDisplay, app.Notes.Language(),
+            app.Store.LinesOf(s.Id).Count == 0 && app.Store.Get(s.Id)?.Notes is null or { IsEmpty: true }));
+        if (!hasKey) throw new CliFail(CliExit.Failed, "no AI service configured");
+        if (empty) throw new CliFail(CliExit.Failed, NoTranscript);
+        var engine = new SlidesEngine(app.Store);
+        SlidesOutline outline;
+        try
+        {
+            outline = await engine.GenerateOutlineAsync(app.SlidesAi, s.Id, style, language, ct, display);
+        }
+        catch (Exception e) when (e is not (CliFail or AiException or OperationCanceledException))
+        {
+            throw new CliFail(CliExit.Failed, "AI request failed: " + e.GetType().Name);
+        }
+        engine.Export(s.Id, outline, output, language);
+        return new { id = s.Id, file = output, style = SlidesPrompt.StyleKey(style), title = outline.Title, slides = outline.Slides.Count + 1 };
     }
 
     private async Task<object?> Translate(CliArgs a)

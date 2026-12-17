@@ -26,6 +26,7 @@ internal static class Help
           follow [--from-start]
           notes generate ID [--template T] [--no-wait]
           ask ID "QUESTION" | ask --group G "QUESTION"
+          slides ID -o PATH [--style review|decision|external]
           translate "TEXT" --to LANG [--from LANG]
           import FILE|URL [--title T] [--group G] [--keep-audio] [--notes]
           transcribe FILE [--format txt|srt|vtt|json]
@@ -61,6 +62,7 @@ internal static class Help
         ["follow"] = "follow [--from-start]\n  Stream live lines until the meeting ends or Ctrl-C.",
         ["notes.generate"] = "notes generate ID [--template T] [--no-wait] [--format md|txt|json]\n  Regenerate notes and print them.",
         ["ask"] = "ask ID \"QUESTION\"  |  ask --group G \"QUESTION\"\n  An AI answer about one meeting or a group.",
+        ["slides"] = "slides ID -o PATH [--style review|decision|external]\n  An AI-written PowerPoint deck (.pptx) of one meeting, with speaker notes.",
         ["translate"] = "translate \"TEXT\" --to LANG [--from LANG]\n  Translate with the app's translator.",
         ["import"] = "import FILE|URL [--title T] [--group G] [--keep-audio] [--notes]\n  Import media as a meeting; prints the new id.",
         ["transcribe"] = "transcribe FILE [--format txt|srt|vtt|json]\n  Recognize a file without saving a meeting.",

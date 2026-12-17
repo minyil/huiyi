@@ -130,6 +130,7 @@ internal sealed partial class CliRun
             case "follow": break;
             case "notes.generate": PrintGeneratedNotes(data); break;
             case "ask": Out(Str(data, "answer")); break;
+            case "slides": Out(Str(data, "file")); break;
             case "translate": Out(Str(data, "text")); break;
             case "import": Out(Str(data, "id")); break;
             case "transcribe": PrintTranscription(data); break;

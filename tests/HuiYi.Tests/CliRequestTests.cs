@@ -74,6 +74,19 @@ public class CliRequestTests
     }
 
     [Fact]
+    public void SlidesSendAnAbsoluteOutputAndTheStyle()
+    {
+        var r = Build("slides", "latest", "-o", "deck.pptx", "--style", "decision");
+        Assert.Equal("slides", r.Command);
+        Assert.Equal("latest", r.Args["id"].GetString());
+        Assert.Equal(Path.Combine(Cwd, "deck.pptx"), r.Args["out"].GetString());
+        Assert.Equal("decision", r.Args["style"].GetString());
+        Assert.False(Build("slides", "latest", "-o", "deck.pptx").Args.ContainsKey("style"));
+        Assert.Equal(CliExitCodes.Usage, Usage("slides", "latest").Code);
+        Assert.True(CliRequests.StartsApp("slides"));
+    }
+
+    [Fact]
     public void OnlyWorkCommandsStartTheApp()
     {
         foreach (var c in new[] { "status", "stop", "follow" }) Assert.False(CliRequests.StartsApp(c));
