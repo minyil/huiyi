@@ -15,6 +15,9 @@ public interface ICliApp
     /// The app's AI service (keys stay in the app; nothing about them crosses the channel).
     AiClient Ai { get; }
 
+    /// The AI service that writes slide decks; the app's own service unless the app names another.
+    AiClient SlidesAi => Ai;
+
     /// The app's translator, as set up in its settings.
     TranslationService Translator { get; }
 

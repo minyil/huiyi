@@ -47,6 +47,7 @@ public static class Snapshot
         Save(LineEditWindow.ForSnapshot("发言人 1", "14:05", "超时的问题定位到了，是网关的配置不对。", "We found the timeout: the gateway was misconfigured."), folder, "line-edit");
         if (latest != null) Save(new SpeakersWindow(model, latest.Id), folder, "speakers");
         if (latest != null) Save(new AskMeetingWindow(model, latest.Id), folder, "ask-meeting");
+        if (latest != null) Save(new SlidesWindow(model, latest.Id), folder, "slides");
         if (latest != null) Save(new ScratchpadWindow(latest, _ => { }), folder, "scratchpad");
         Save(StickyNotesWindow.ForSnapshot(preview: false), folder, "sticky-notes-edit");
         Save(StickyNotesWindow.ForSnapshot(preview: true), folder, "sticky-notes-preview");

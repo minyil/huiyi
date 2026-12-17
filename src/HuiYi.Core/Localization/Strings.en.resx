@@ -5487,4 +5487,49 @@ Merge misheard forms and keep the target translations and note if they conflict.
   <data name="生成整理稿时发生异常，请重试" xml:space="preserve">
     <value>Something went wrong creating the clean copy. Please retry.</value>
   </data>
+  <data name="生成演示文稿" xml:space="preserve">
+    <value>Make slides</value>
+  </data>
+  <data name="生成演示文稿…" xml:space="preserve">
+    <value>Make slides…</value>
+  </data>
+  <data name="AI 根据纪要和逐字稿写出幻灯片，含讲者备注和会中截图。" xml:space="preserve">
+    <value>The AI writes slides from the notes and transcript, with speaker notes and screenshots from the meeting.</value>
+  </data>
+  <data name="会议回顾" xml:space="preserve">
+    <value>Meeting review</value>
+  </data>
+  <data name="决策汇报" xml:space="preserve">
+    <value>Decision brief</value>
+  </data>
+  <data name="对外分享" xml:space="preserve">
+    <value>External sharing</value>
+  </data>
+  <data name="按议题回顾讨论、结论和下一步" xml:space="preserve">
+    <value>Topic by topic: discussion, conclusions, next steps</value>
+  </data>
+  <data name="先讲决定和需要支持的事，再讲依据与风险" xml:space="preserve">
+    <value>Decisions and asks first, then reasons and risks</value>
+  </data>
+  <data name="去掉人名和内部数字，适合发给外部" xml:space="preserve">
+    <value>No names or internal figures; fit to send outside</value>
+  </data>
+  <data name="正在生成，通常需要半分钟左右…" xml:space="preserve">
+    <value>Working on it, usually about half a minute…</value>
+  </data>
+  <data name="生成" xml:space="preserve">
+    <value>Make</value>
+  </data>
+  <data name="还没有配置 AI 服务，请先到设置里添加。" xml:space="preserve">
+    <value>No AI service yet. Add one in Settings first.</value>
+  </data>
+  <data name="AI 返回的内容无法读取，请再试一次。" xml:space="preserve">
+    <value>The AI's reply couldn't be read. Please try again.</value>
+  </data>
+  <data name="这场会议还没有逐字稿，无法生成。" xml:space="preserve">
+    <value>This meeting has no transcript yet.</value>
+  </data>
+  <data name="演示文稿 (.pptx)" xml:space="preserve">
+    <value>PowerPoint (.pptx)</value>
+  </data>
 </root>

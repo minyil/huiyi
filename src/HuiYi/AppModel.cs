@@ -24,6 +24,8 @@ public sealed partial class AppModel
     public AppSettings Settings { get; } = AppSettings.Load();
     public SessionStore Store { get; } = new();
     public AiClient Ai { get; } = new();
+    /// The AI service that writes slide decks (生成演示文稿); one place to point it at another service.
+    public AiClient SlidesAi => Ai;
     public ModelStore Models { get; } = new();
     public TranslationService Translator { get; }
     public NotesEngine Notes { get; }

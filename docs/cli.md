@@ -21,7 +21,7 @@ Windows PowerShell 5.1 里中文显示成乱码时，先运行 `[Console]::Outpu
 
 **直接读**：`list` `show` `transcript` `notes` `search` `todos` `groups` `templates` `export` `audio`。直接读数据文件夹，会译没开也能用，也不会改任何东西（`export` 只写你用 `-o` 指定的文件）。
 
-**交给 App**：`status` `start` `stop` `follow` `notes generate` `ask` `translate` `import` `transcribe` `rename` `move` `archive` `restore` `delete` `todo` `group`。这些要用到识别、翻译、AI，或者要改数据，所以由会译 App 来做；**只有 App 写数据**，命令行从不自己改文件。App 没开时会自动在后台启动（不弹窗口），`status`、`stop`、`follow` 除外：`status` 只回答"现在有没有在跑"，`stop` 和 `follow` 只对正在进行的会有意义，这三个都不会把 App 拉起来。
+**交给 App**：`status` `start` `stop` `follow` `notes generate` `ask` `slides` `translate` `import` `transcribe` `rename` `move` `archive` `restore` `delete` `todo` `group`。这些要用到识别、翻译、AI，或者要改数据，所以由会译 App 来做；**只有 App 写数据**，命令行从不自己改文件（`slides` 由 App 写出你用 `-o` 指定的那个文件）。App 没开时会自动在后台启动（不弹窗口），`status`、`stop`、`follow` 除外：`status` 只回答"现在有没有在跑"，`stop` 和 `follow` 只对正在进行的会有意义，这三个都不会把 App 拉起来。
 
 同一台电脑上、以你的用户身份运行的程序都能通过 `huiyi` 让会译开始录音、调用 AI、删除会议，这是有意的设计（脚本和 AI 助手就是这样用它的）；别的用户连不上。
 
@@ -57,6 +57,7 @@ Windows PowerShell 5.1 里中文显示成乱码时，先运行 `[Console]::Outpu
 | `follow [--from-start]` | 实时输出字幕，会议结束或 Ctrl-C 退出 |
 | `notes generate ID [--template T] [--no-wait]` | 重新生成纪要并打印，要先在设置里配好 AI 服务 |
 | `ask ID "问题"` / `ask --group G "问题"` | 对一场会议或一个分组追问 |
+| `slides ID -o PATH [--style review\|decision\|external]` | AI 把一场会议做成演示文稿（.pptx，含讲者备注和会中截图），打印文件路径；风格默认 `review`（会议回顾），`decision` 决策汇报，`external` 对外分享（去掉人名和内部数字） |
 | `translate "文字" --to LANG [--from LANG]` | 用 App 里的翻译源翻译 |
 | `import FILE\|URL [--title T] [--group G] [--keep-audio] [--notes]` | 把音视频导入成一场会议，打印新 id |
 | `transcribe FILE [--format txt\|srt\|vtt\|json]` | 只识别文件，不保存会议 |
@@ -319,6 +320,7 @@ $ huiyi stop
 - 待办：`huiyi todos --json`
 - 纪要还没生成时：`huiyi notes generate ID`
 - 针对一场会议提问：`huiyi ask ID "问题"`
+- 做成演示文稿：`huiyi slides ID -o 文件.pptx [--style decision]`
 - ID 可以写完整 id、唯一前缀、`latest`（最近一场）、`live`（正在进行的）。
 - 退出码 4 表示没找到，3 表示会译没法启动，不要重试。
 - 不要运行 `delete`、`move`、`archive`、`rename`，除非用户明确要求。

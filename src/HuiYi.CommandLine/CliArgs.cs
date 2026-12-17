@@ -17,7 +17,7 @@ public static class CliArgs
 {
     private static readonly HashSet<string> ValueOptions = new(StringComparer.Ordinal)
     {
-        "data", "group", "format", "o", "search", "since", "limit", "template", "resume", "title", "to", "from",
+        "data", "group", "format", "o", "search", "since", "limit", "template", "resume", "title", "to", "from", "style",
     };
 
     private static readonly HashSet<string> Flags = new(StringComparer.Ordinal)
