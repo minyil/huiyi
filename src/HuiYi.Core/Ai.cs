@@ -370,6 +370,28 @@ public sealed class AiClient
     public async Task<string> Chat(string content, string instruction, Priority priority, bool json = false,
         int? maxTokens = null, TimeSpan? timeout = null, CancellationToken ct = default, double temperature = 0.2)
     {
+        try
+        {
+            return await ChatOnce(content, instruction, priority, json, maxTokens, timeout, ct, temperature);
+        }
+        catch (AiException e) when (!ct.IsCancellationRequested && Fallback is { HasKey: true } backup
+            && backup.State != KeyState.Invalid && !backup.SameService(Current))
+        {
+            // The role's backup service: the main one is down, out of quota or misconfigured.
+            Log.Debug($"ai: {priority} {e.Failure}, trying backup {backup.Current?.Preset}");
+            return await backup.ChatOnce(content, instruction, priority, json, maxTokens, timeout, ct, temperature);
+        }
+    }
+
+    /// Used by `Chat` when this client's service fails; set per AI role (`AiRoles`).
+    public AiClient? Fallback { get; set; }
+
+    private bool SameService(AiProvider? other) =>
+        Current is { } p && other != null && p.Id == other.Id && p.Model == other.Model;
+
+    private async Task<string> ChatOnce(string content, string instruction, Priority priority, bool json,
+        int? maxTokens, TimeSpan? timeout, CancellationToken ct, double temperature)
+    {
         if (Current is not { } p || !HasKey) throw new AiException(AiFailure.NoKey);
         if (State == KeyState.Invalid) throw new AiException(AiFailure.InvalidKey);
         var body = Body(p, new JsonArray(

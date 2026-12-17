@@ -316,6 +316,13 @@
                             <TextBlock Style="{StaticResource Helper}" Text="{local:Loc Key='整理稿接近逐字稿的长度，会额外消耗与逐字稿相当的 AI 用量。'}"/>
                         </StackPanel>
                     </Border>
+                    <Border Style="{StaticResource Panel}">
+                        <StackPanel>
+                            <TextBlock Text="{local:Loc Key='按用途分配'}" Style="{StaticResource Overline}"/>
+                            <TextBlock Style="{StaticResource Helper}" Margin="0,0,0,4" Text="{local:Loc Key='会中助理要快，会后整理要准：每种用途可以选不同的服务和模型，并设一个备用服务，主服务连不上时自动改用。改完下一次请求就生效。'}"/>
+                            <StackPanel x:Name="RolesPanel"/>
+                        </StackPanel>
+                    </Border>
                 </StackPanel>
             </ScrollViewer>
         </TabItem>

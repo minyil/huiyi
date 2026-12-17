@@ -609,7 +609,7 @@ public sealed class AskMeetingWindow : Window
             {
                 var sessions = GroupSessions();
                 if (sessions.Count == 0 && model.Store.Snapshot(sessionId) is { } single) sessions = [single];
-                answer = await MeetingQa.AskGroupAsync(model.Ai, sessions, groupName ?? "", q, history, model.Settings.SpeakerDisplay);
+                answer = await MeetingQa.AskGroupAsync(model.FinalAi, sessions, groupName ?? "", q, history, model.Settings.SpeakerDisplay);
             }
             else
             {
@@ -620,7 +620,7 @@ public sealed class AskMeetingWindow : Window
                     ShowError(L.T("会议不存在或已被删除"));
                     return;
                 }
-                answer = await MeetingQa.AskSessionAsync(model.Ai, snap, q, history, model.Settings.SpeakerDisplay);
+                answer = await MeetingQa.AskSessionAsync(model.FinalAi, snap, q, history, model.Settings.SpeakerDisplay);
             }
 
             RemoveThinkingCard();

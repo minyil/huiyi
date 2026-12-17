@@ -456,6 +456,9 @@ public sealed class NotesEngine
         }
     }
 
+    /// The client for the notes written when a meeting ends (`AiRole.Final`); null uses the live one.
+    public AiClient? FinalAi { get; set; }
+
     public NotesEngine(AiClient ai, SessionStore store)
     {
         this.ai = ai;
@@ -622,6 +625,8 @@ public sealed class NotesEngine
             var mergedUserNotes = userNotesParts.Count > 0 ? string.Join("\n\n", userNotesParts) : null;
             var userNotesExtra = mergedUserNotes == null ? ""
                 : $"\n\nUser's own scratchpad notes (HIGH PRIORITY — preserve and integrate these points, questions, and follow-ups while staying grounded in the transcript):\n{mergedUserNotes}";
+            // The end-of-meeting pass may use a stronger model than the live updates (AI roles).
+            var chat = final && FinalAi is { HasKey: true } f && f.State != AiClient.KeyState.Invalid ? f : ai;
             var prompt = estimate <= NotesBatch.MaxPromptChars
                 ? NotesPrompt.Build(based, lines, from, lang, final, names, template, session.StartedAt, userNotes: mergedUserNotes) + glossary : null;
             MeetingNotes? next = null;
@@ -630,16 +635,16 @@ public sealed class NotesEngine
                 next = await NotesBatch.Generate(lines, lang, names, template, session.StartedAt,
                     // No token limit: notes are used however long they come. A limit cut long replies off
                     // mid-JSON, and a cut-off reply is no notes at all (issue #4).
-                    p => ai.Chat(p + glossary + userNotesExtra, $"Update the notes. Write them in {lang}. Keep the entire JSON under 4500 characters.",
+                    p => chat.Chat(p + glossary + userNotesExtra, $"Update the notes. Write them in {lang}. Keep the entire JSON under 4500 characters.",
                         AiClient.Priority.Notes, json: true, maxTokens: null, timeout: NotesTimeout),
-                    finalChat: p => ai.Chat(p + glossary + userNotesExtra, $"Update the notes. Write them in {lang}.",
+                    finalChat: p => chat.Chat(p + glossary + userNotesExtra, $"Update the notes. Write them in {lang}.",
                         AiClient.Priority.Notes, json: true, maxTokens: null, timeout: NotesTimeout));
             }
             else
             {
                 for (var attempt = 1; attempt <= (final ? 2 : 1); attempt++)
                 {
-                    var raw = await ai.Chat(prompt, $"Update the notes. Write them in {lang}.", AiClient.Priority.Notes,
+                    var raw = await chat.Chat(prompt, $"Update the notes. Write them in {lang}.", AiClient.Priority.Notes,
                         json: true, maxTokens: null, timeout: NotesTimeout);
                     var parsed = NotesPrompt.Parse(raw, lines.Select(l => l.T).ToList(), lines.FirstOrDefault()?.T ?? 0, template);
                     if (parsed == null) break;

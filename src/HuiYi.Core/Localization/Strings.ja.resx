@@ -5487,6 +5487,42 @@ D:\Apps\HuiYi など、別の場所を選んでください。</value>
   <data name="生成整理稿时发生异常，请重试" xml:space="preserve">
     <value>整理稿の作成中にエラーが発生しました。再試行してください</value>
   </data>
+  <data name="按用途分配" xml:space="preserve">
+    <value>用途別の割り当て</value>
+  </data>
+  <data name="会中助理要快，会后整理要准：每种用途可以选不同的服务和模型，并设一个备用服务，主服务连不上时自动改用。改完下一次请求就生效。" xml:space="preserve">
+    <value>会議中のアシスタントは速さ、会議後の整理は正確さが大切です。用途ごとにサービスとモデルを選び、メインに接続できないときの予備も設定できます。変更は次のリクエストから反映されます。</value>
+  </data>
+  <data name="会中助理" xml:space="preserve">
+    <value>会議中アシスタント</value>
+  </data>
+  <data name="会中纪要" xml:space="preserve">
+    <value>会議中の議事録</value>
+  </data>
+  <data name="会后整理" xml:space="preserve">
+    <value>会議後の整理</value>
+  </data>
+  <data name="开会时每一两分钟给出该追问的问题和提醒，选响应最快的模型。" xml:space="preserve">
+    <value>会議中、1〜2 分ごとに聞くべき質問や注意点を出します。応答が最も速いモデルを選んでください。</value>
+  </data>
+  <data name="开会时大约每 45 秒更新一次纪要。" xml:space="preserve">
+    <value>会議中、約 45 秒ごとに議事録を更新します。</value>
+  </data>
+  <data name="会议结束后的纪要、整理稿、追问和演示文稿，选最准的模型。" xml:space="preserve">
+    <value>会議後の議事録、整理稿、質問、スライドに使います。最も正確なモデルを選んでください。</value>
+  </data>
+  <data name="使用" xml:space="preserve">
+    <value>使用</value>
+  </data>
+  <data name="备用" xml:space="preserve">
+    <value>予備</value>
+  </data>
+  <data name="跟随当前服务" xml:space="preserve">
+    <value>使用中のサービスに従う</value>
+  </data>
+  <data name="不用备用" xml:space="preserve">
+    <value>予備なし</value>
+  </data>
   <data name="pi 的 model-proxy 扩展（Codex / Copilot 订阅）。填 http://主机:9876，key 是 ~/.pi/model-proxy.json 里的 apiKey；点「获取模型列表」选模型，例如 openai-codex/gpt-6-luna。" xml:space="preserve">
     <value>pi の model-proxy 拡張（Codex / Copilot サブスクリプション）。http://ホスト:9876 を入力し、key は ~/.pi/model-proxy.json の apiKey です。「モデル一覧を取得」で例えば openai-codex/gpt-6-luna を選びます。</value>
   </data>

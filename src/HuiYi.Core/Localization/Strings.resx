@@ -5487,6 +5487,42 @@
   <data name="生成整理稿时发生异常，请重试" xml:space="preserve">
     <value>生成整理稿时发生异常，请重试</value>
   </data>
+  <data name="按用途分配" xml:space="preserve">
+    <value>按用途分配</value>
+  </data>
+  <data name="会中助理要快，会后整理要准：每种用途可以选不同的服务和模型，并设一个备用服务，主服务连不上时自动改用。改完下一次请求就生效。" xml:space="preserve">
+    <value>会中助理要快，会后整理要准：每种用途可以选不同的服务和模型，并设一个备用服务，主服务连不上时自动改用。改完下一次请求就生效。</value>
+  </data>
+  <data name="会中助理" xml:space="preserve">
+    <value>会中助理</value>
+  </data>
+  <data name="会中纪要" xml:space="preserve">
+    <value>会中纪要</value>
+  </data>
+  <data name="会后整理" xml:space="preserve">
+    <value>会后整理</value>
+  </data>
+  <data name="开会时每一两分钟给出该追问的问题和提醒，选响应最快的模型。" xml:space="preserve">
+    <value>开会时每一两分钟给出该追问的问题和提醒，选响应最快的模型。</value>
+  </data>
+  <data name="开会时大约每 45 秒更新一次纪要。" xml:space="preserve">
+    <value>开会时大约每 45 秒更新一次纪要。</value>
+  </data>
+  <data name="会议结束后的纪要、整理稿、追问和演示文稿，选最准的模型。" xml:space="preserve">
+    <value>会议结束后的纪要、整理稿、追问和演示文稿，选最准的模型。</value>
+  </data>
+  <data name="使用" xml:space="preserve">
+    <value>使用</value>
+  </data>
+  <data name="备用" xml:space="preserve">
+    <value>备用</value>
+  </data>
+  <data name="跟随当前服务" xml:space="preserve">
+    <value>跟随当前服务</value>
+  </data>
+  <data name="不用备用" xml:space="preserve">
+    <value>不用备用</value>
+  </data>
   <data name="pi 的 model-proxy 扩展（Codex / Copilot 订阅）。填 http://主机:9876，key 是 ~/.pi/model-proxy.json 里的 apiKey；点「获取模型列表」选模型，例如 openai-codex/gpt-6-luna。" xml:space="preserve">
     <value>pi 的 model-proxy 扩展（Codex / Copilot 订阅）。填 http://主机:9876，key 是 ~/.pi/model-proxy.json 里的 apiKey；点「获取模型列表」选模型，例如 openai-codex/gpt-6-luna。</value>
   </data>

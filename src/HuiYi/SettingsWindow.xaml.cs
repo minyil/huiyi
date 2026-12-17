@@ -611,6 +611,7 @@ public partial class SettingsWindow : Window
         loading = was;
         FillMachines();
         LoadEditor(s.ActiveProvider());
+        RenderRoles();
     }
 
     private void LoadEditor(AiProvider? p)

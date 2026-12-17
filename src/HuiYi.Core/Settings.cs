@@ -20,6 +20,12 @@ public sealed class AppSettings
     public AiProvider? ActiveProvider() =>
         Providers.FirstOrDefault(p => p.Id == ActiveProviderId) ?? Providers.FirstOrDefault();
 
+    /// Per-role service, model and backup (会中助理 / 会中纪要 / 会后整理), keyed by `AiRoles.Key`.
+    /// Empty: every role uses the service in use.
+    public Dictionary<string, AiRoleChoice> AiRoles { get; set; } = [];
+
+    public AiProvider? RoleProvider(AiRole role, bool fallback = false) => HuiYi.AiRoles.Resolve(this, role, fallback);
+
     public AiProvider? SelectedTranslationProvider() => MachineTranslators.AiSourceServiceId(MachineTranslator) is { } id
         ? Providers.FirstOrDefault(p => p.Id == id) : null;
 

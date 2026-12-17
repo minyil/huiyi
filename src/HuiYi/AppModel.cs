@@ -128,8 +128,13 @@ public sealed partial class AppModel
         translationAiProviderId = Settings.SelectedTranslationProvider()?.Id;
         Translator = new TranslationService(Ai, translationAi);
         Glossary = new(projectExists: Store.HasGroup);
-        Notes = new NotesEngine(Ai, Store)
+        NotesAi = RoleClient(AiRole.LiveNotes);
+        FinalAi = RoleClient(AiRole.Final);
+        CoachAi = RoleClient(AiRole.Coach);
+        aiRolesSeen = AiRolesSignature();
+        Notes = new NotesEngine(NotesAi, Store)
         {
+            FinalAi = FinalAi,
             Template = TemplateFor,
             SpeakerDisplay = SpeakerDisplayFor,
             Terms = Glossary,
@@ -141,7 +146,7 @@ public sealed partial class AppModel
                 : Settings.Target != "auto" ? Settings.Target : Languages.MyLanguage(SystemLanguages())),
             OnFinalNotes = OnFinalNotesAsync,
         };
-        Cleanup = new CleanupEngine(Ai, Store)
+        Cleanup = new CleanupEngine(FinalAi, Store)
         {
             Terms = Glossary,
             UseGlossary = () => Settings.GlossaryOn,
@@ -717,6 +722,36 @@ public sealed partial class AppModel
         return removed;
     }
 
+    /// One client per AI role (`AiRoles`), each with its backup. They share `Ai`'s request gate, and
+    /// read settings on every call, so a change in 设置 applies to the next request.
+    public AiClient NotesAi { get; private set; } = null!;
+    public AiClient FinalAi { get; private set; } = null!;
+    public AiClient CoachAi { get; private set; } = null!;
+    private string aiRolesSeen = "";
+
+    private AiClient RoleClient(AiRole role)
+    {
+        var client = Ai.CreateSibling(() => Settings.RoleProvider(role));
+        client.Fallback = Ai.CreateSibling(() => Settings.RoleProvider(role, fallback: true));
+        return client;
+    }
+
+    private string AiRolesSignature() => string.Join("|", AiRoles.All.SelectMany(r => new[] { Settings.RoleProvider(r), Settings.RoleProvider(r, true) })
+        .Select(p => p == null ? "-" : $"{p.Id}/{p.Model}/{p.BaseUrl}"));
+
+    /// A role now names another service or model, or its service was edited: check it afresh.
+    private void RefreshAiRoles(string? editedProviderId)
+    {
+        var now = AiRolesSignature();
+        if (now == aiRolesSeen && editedProviderId == null) return;
+        aiRolesSeen = now;
+        foreach (var c in new[] { NotesAi, FinalAi, CoachAi })
+        {
+            c.Refresh();
+            c.Fallback?.Refresh();
+        }
+    }
+
     internal bool TranslationSourceWasRemoved { get; set; }
     private readonly AiClient translationAi;
     private string? translationAiProviderId;
@@ -730,6 +765,8 @@ public sealed partial class AppModel
             translationAiProviderId = id;
             translationAi.Refresh();
         }
+        AiRoles.Prune(Settings);
+        RefreshAiRoles(editedProviderId);
         Settings.Save();
         if (micSwitch != null) micSwitch.On = Settings.ListenMic;
         // Checking the system mic asks Windows about every audio device (half a second or more): only
