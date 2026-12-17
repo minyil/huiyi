@@ -172,6 +172,8 @@ Windows 导入本地文件时先用系统自带解码器。若系统在送出任
 
 使用本地模型时，在「设置 › AI 服务」添加服务，平台选择「本地 Ollama」。Base URL 可以填 `http://localhost:11434`、局域网地址（例如 `http://192.168.1.20:11434`），或完整的兼容接口地址。根地址会自动补全 `/v1`，已有路径保持填写值。API key 可留空，点击「获取模型列表」选择已下载的模型，再点「保存并验证」。
 
+也可以选「pi 模型代理」，经由 pi 的 model-proxy 扩展使用 Codex / Copilot 订阅（填 `http://主机:9876`）；会译不会发送 Codex 模型拒收的 temperature。Windows 端「设置 › AI 服务 › 按用途分配」可以让会中助理、会中纪要和会后整理（最终纪要、整理稿、追问、演示文稿）各用不同的服务和模型，并设一个备用服务，主服务连不上时自动改用。
+
 <p align="center">
   <img src="docs/images/settings-ai.png" width="560" alt="AI 服务设置">
 </p>

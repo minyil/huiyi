@@ -139,6 +139,8 @@ In a narrow meeting records window, the title, action buttons, date and duration
 
 - **Zero API Key Required**: Offline ASR, speaker diarization, 5 free built-in translators (Google, Bing, Yandex, Tencent, Volcano — automatic fallback), glossary correction, and transcript/subtitle exports work out of the box.
 - **15+ OpenAI-Compatible Presets**: OpenAI, OpenRouter, DeepSeek, Groq, SiliconFlow, Qwen, Doubao, Kimi, GLM, MiniMax, local **Ollama** (`http://localhost:11434`), or any OpenAI-compatible endpoint.
+- **pi model proxy**: use your Codex / Copilot subscriptions through pi's `model-proxy` extension (`http://host:9876`); HuiYi leaves out `temperature`, which Codex models reject.
+- **A model per purpose (Windows)**: `Settings › AI › By purpose` gives the live coach, the live notes and the after-meeting work (final notes, clean copy, Q&A, slides) each their own service and model, plus a backup used when the main one can't be reached.
 
 ---
 
