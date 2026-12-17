@@ -155,7 +155,10 @@ public sealed partial class SessionStore
         LoadOrganization();
     }
 
-    public string Folder(string id) => Path.Combine(root, id);
+    /// A meeting's folder. Ids come from session.json files and the sync server, so one that would point outside
+    /// the store (such as "..") is refused rather than resolved: deleting that meeting would delete its parent.
+    public string Folder(string id) =>
+        SafeNames.Child(root, id) ?? throw new ArgumentException("Not a valid meeting id.", nameof(id));
 
     public IReadOnlyList<Session> All
     {
@@ -190,6 +193,11 @@ public sealed partial class SessionStore
                 if (!File.Exists(file)) continue;
                 var s = JsonSerializer.Deserialize<Session>(File.ReadAllText(file), Json.Options);
                 if (s == null) continue;
+                if (!SafeNames.IsPlain(s.Id))
+                {
+                    Log.Debug($"store: skipped {Path.GetFileName(dir)}: invalid meeting id");
+                    continue;
+                }
                 s.EndedAt ??= s.Lines.Count > 0 ? s.StartedAt.AddSeconds(s.Lines[^1].T + 5) : s.StartedAt;
                 sessions.Add(s);
             }
@@ -682,7 +690,7 @@ public sealed partial class SessionStore
         ArgumentNullException.ThrowIfNull(session);
         if (string.IsNullOrWhiteSpace(session.Id) || session.EndedAt == null || session.Lines.Count == 0)
             return false;
-        if (session.Id.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 || session.Id.Contains('/') || session.Id.Contains('\\'))
+        if (!SafeNames.IsPlain(session.Id))
             return false;
 
         var copy = JsonSerializer.Deserialize<Session>(JsonSerializer.Serialize(session, Json.Options), Json.Options)!;
