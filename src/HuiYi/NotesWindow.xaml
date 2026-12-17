@@ -125,6 +125,13 @@
                         <StackPanel Orientation="Horizontal">
                             <RadioButton x:Name="TabLines" Content="{local:Loc Key='逐字稿'}" GroupName="tab" Style="{StaticResource SegNight}" IsChecked="True" Checked="Tab_Checked"/>
                             <RadioButton x:Name="TabNotes" Content="{local:Loc Key='纪要'}" GroupName="tab" Style="{StaticResource SegNight}" Checked="Tab_Checked"/>
+                            <RadioButton x:Name="TabTips" GroupName="tab" Style="{StaticResource SegNight}" Checked="Tab_Checked"
+                                         ToolTip="{local:Loc Key='会中助理：按议程提醒你该追问的问题'}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{local:Loc Key='提示'}"/>
+                                    <Ellipse x:Name="TipsDot" Width="5" Height="5" Fill="#22B07D" Margin="4,0,0,0" VerticalAlignment="Top" Visibility="Collapsed"/>
+                                </StackPanel>
+                            </RadioButton>
                         </StackPanel>
                     </Border>
                     <Button x:Name="ScratchpadBtn" Style="{StaticResource NightIconBtn}" Margin="6,0,0,0" Width="28" Height="26" Padding="0"
@@ -196,6 +203,24 @@
                 <ScrollViewer x:Name="NotesScroll" VerticalScrollBarVisibility="Auto" Padding="14,4,14,4" Visibility="Collapsed">
                     <ContentControl x:Name="NotesHost" LayoutTransform="{StaticResource LiveReadingTransform}"/>
                 </ScrollViewer>
+                <!-- 会中助理: tips while the meeting runs; the agenda opens in its own window (this panel never takes focus). -->
+                <DockPanel x:Name="TipsPanel" Visibility="Collapsed">
+                    <DockPanel DockPanel.Dock="Top" Margin="14,2,12,8">
+                        <Button x:Name="TipsRefreshBtn" DockPanel.Dock="Right" Style="{StaticResource NightBtn}" Padding="10,3" Margin="6,0,0,0"
+                                Content="{local:Loc Key='刷新'}" ToolTip="{local:Loc Key='现在就请 AI 看一眼，给出新的提示'}" Click="TipsRefresh_Click"/>
+                        <Button x:Name="AgendaBtn" DockPanel.Dock="Right" Style="{StaticResource NightBtn}" Padding="10,3"
+                                ToolTip="{local:Loc Key='贴上这场会的议程，提示会围绕它来'}" Click="Agenda_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE8FD;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="12" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="AgendaBtnText" Text="{local:Loc Key='议程'}" Margin="5,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <TextBlock x:Name="TipsState" Foreground="#8E94A8" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    </DockPanel>
+                    <ScrollViewer x:Name="TipsScroll" VerticalScrollBarVisibility="Auto" Padding="12,0,12,4">
+                        <StackPanel x:Name="TipsHost" LayoutTransform="{StaticResource LiveReadingTransform}"/>
+                    </ScrollViewer>
+                </DockPanel>
                 <!-- Opened from the tray before a meeting: nothing records until 开始会议. -->
                 <Border x:Name="ReadyPanel" Background="Transparent" Visibility="Collapsed">
                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="24,0,24,40">

@@ -67,6 +67,8 @@ public partial class SettingsWindow : Window
         RenderModels();
         LiveNotesOn.IsChecked = s.LiveNotes;
         CleanupWithNotesOn.IsChecked = s.CleanupWithNotes;
+        CoachOn.IsChecked = s.CoachOn;
+        FillCoachInterval();
         GlossaryOn.IsChecked = s.GlossaryOn;
         GlossaryAiOn.IsChecked = s.GlossaryAiCheck;
         UiText.Set(GlossaryHelp, "Text", () => L.F("词库里有 {0} 个词条。人名、产品名、术语被认错时会自动改对，翻译和纪要也按词库的写法和译法来。", model.Glossary.Terms.Count));
@@ -292,6 +294,9 @@ public partial class SettingsWindow : Window
         if (Enum.TryParse<SpeakerDisplayMode>(TagOf(SpeakerDisplayBox), out var spMode)) s.SpeakerDisplay = spMode;
         s.LiveNotes = LiveNotesOn.IsChecked == true;
         s.CleanupWithNotes = CleanupWithNotesOn.IsChecked == true;
+        s.CoachOn = CoachOn.IsChecked == true;
+        if (int.TryParse(TagOf(CoachIntervalBox), out var coachEvery)) s.CoachIntervalSeconds = CoachPrompt.ClampInterval(coachEvery);
+        CoachIntervalBox.IsEnabled = s.CoachOn;
         s.GlossaryOn = GlossaryOn.IsChecked == true;
         s.GlossaryAiCheck = GlossaryAiOn.IsChecked == true;
         s.HideFromCaptures = Capturable.IsChecked == true;
@@ -1591,6 +1596,14 @@ public partial class SettingsWindow : Window
     {
         var items = Languages.WhisperSource.Select(l => (l.Code, l.Code == "auto" ? L.T(l.Name) : l.Name)).ToArray();
         Fill(AsrLangBox, items, model.Settings.AsrLanguage);
+    }
+
+    private void FillCoachInterval()
+    {
+        var current = CoachPrompt.ClampInterval(model.Settings.CoachIntervalSeconds);
+        var options = new[] { 45, 60, 75, 90, 120, 180, 300 }.Append(current).Distinct().Order();
+        Fill(CoachIntervalBox, options.Select(n => (n.ToString(), L.F("{0} 秒", n))).ToArray(), current.ToString());
+        CoachIntervalBox.IsEnabled = model.Settings.CoachOn;
     }
 
     private void FillAsrThreads() => Fill(AsrThreadsBox,

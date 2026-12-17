@@ -27,6 +27,8 @@ public sealed partial class AppModel
     public ModelStore Models { get; } = new();
     public TranslationService Translator { get; }
     public NotesEngine Notes { get; }
+    /// 会中助理: short tips in the live panel's 提示 tab while a meeting runs.
+    public CoachEngine Coach { get; }
     /// 整理稿: the transcript cleaned up by the AI, written on request (or with the notes, if asked).
     public CleanupEngine Cleanup { get; }
     public MeetingController? Meeting { get; private set; }
@@ -81,6 +83,7 @@ public sealed partial class AppModel
     public event Action<MeetingController.Subtitle>? Subtitle;
     public event Action<string>? LineChanged;
     public event Action? NotesChanged;
+    public event Action? CoachChanged;
     public event Action? CleanupChanged;
     public event Action? SpeakChanged;
     public event Action<string>? Toast;
@@ -141,6 +144,15 @@ public sealed partial class AppModel
                 : Settings.Target != "auto" ? Settings.Target : Languages.MyLanguage(SystemLanguages())),
             OnFinalNotes = OnFinalNotesAsync,
         };
+        Coach = new CoachEngine(Ai, Store)
+        {
+            On = () => Settings.CoachOn,
+            IntervalSeconds = () => Settings.CoachIntervalSeconds,
+            // The notes' language, as the meeting set it.
+            Language = () => Notes.Language(),
+            Names = s => SpeakerDisplayFor(s) == SpeakerDisplayMode.NumberOnly ? new Dictionary<int, string>() : SpeakerLabels.Names(s),
+        };
+        Coach.Changed += () => Ui(() => CoachChanged?.Invoke());
         Cleanup = new CleanupEngine(Ai, Store)
         {
             Terms = Glossary,
@@ -275,6 +287,7 @@ public sealed partial class AppModel
         speak.GlossaryContextFor = () => GlossaryFor(meeting.SessionId);
         meeting.SubtitleChanged += s => Ui(() => Subtitle?.Invoke(s));
         meeting.LineChanged += id => Ui(() => LineChanged?.Invoke(id));
+        meeting.StateChanged += SyncCoach;
         meeting.StateChanged += () => Ui(() => StateChanged?.Invoke());
         meeting.Error += m => Ui(() => Toast?.Invoke(m));
         meeting.EndPending += p => Ui(() => EndPending?.Invoke(p));
@@ -295,6 +308,22 @@ public sealed partial class AppModel
         Log.Debug(useRemote
             ? $"app: remote recognizer ({Settings.RemoteAsr.Provider}/{Settings.RemoteAsr.Protocol}) ready in {watch.ElapsedMilliseconds} ms"
             : $"app: recognizer ({AsrModels.IdOf(asrModel)}, lang={asrLang}) loaded in {watch.ElapsedMilliseconds} ms");
+    }
+
+    private readonly object coachGate = new();
+    private string? coachSession;
+
+    /// The coach follows the meeting: it starts with it (and with a resumed one) and stops when it ends.
+    private void SyncCoach()
+    {
+        lock (coachGate)
+        {
+            var id = Meeting is { IsListening: true } m ? m.SessionId : null;
+            if (id == coachSession) return;
+            if (coachSession != null) Coach.Finish();
+            coachSession = id;
+            if (id != null) Coach.Begin(id);
+        }
     }
 
     private void UnloadEngines()

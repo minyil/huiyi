@@ -66,6 +66,10 @@ public sealed class AppSettings
     public List<string>? SpeakerNameKeywords { get; set; }
     /// Notes updated every ~45 s while the meeting runs; off, written once when it ends (issue #3: tokens).
     public bool LiveNotes { get; set; } = true;
+    /// 会中助理: short tips (questions to ask, risks, drifting off the agenda) in the live panel's 提示 tab.
+    public bool CoachOn { get; set; } = true;
+    /// Seconds between two automatic coach runs (45–300; see CoachPrompt.ClampInterval).
+    public int CoachIntervalSeconds { get; set; } = 75;
     /// 生成纪要时一并生成整理稿: off by default, as it costs about as much again as the transcript is long.
     public bool CleanupWithNotes { get; set; }
     /// Correct recognized text against the glossary (its misheard spellings and sound-alikes). On by default.

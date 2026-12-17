@@ -314,6 +314,12 @@
                             <TextBlock Style="{StaticResource Helper}" Text="{local:Loc Key='打开时，开会期间大约每 45 秒请 AI 更新一次纪要。关掉可以省下大部分 token：会议结束后整理一次，也可以随时点「生成纪要」。'}"/>
                             <CheckBox x:Name="CleanupWithNotesOn" Style="{StaticResource SwitchRow}" Content="{local:Loc Key='生成纪要时一并生成整理稿'}" Margin="0,10,0,0" Checked="Changed" Unchecked="Changed"/>
                             <TextBlock Style="{StaticResource Helper}" Text="{local:Loc Key='整理稿接近逐字稿的长度，会额外消耗与逐字稿相当的 AI 用量。'}"/>
+                            <CheckBox x:Name="CoachOn" Style="{StaticResource SwitchRow}" Content="{local:Loc Key='会中助理：开会时在实时面板给出提示'}" Margin="0,10,0,0" Checked="Changed" Unchecked="Changed"/>
+                            <DockPanel Style="{StaticResource Row}">
+                                <ComboBox x:Name="CoachIntervalBox" DockPanel.Dock="Right" MinWidth="120" SelectionChanged="Changed"/>
+                                <TextBlock Text="{local:Loc Key='提示刷新间隔'}" VerticalAlignment="Center"/>
+                            </DockPanel>
+                            <TextBlock Style="{StaticResource Helper}" Text="{local:Loc Key='有新的发言时，按议程和纪要提醒你该追问的问题、风险和跑题。关掉后不会发送任何内容。'}"/>
                         </StackPanel>
                     </Border>
                 </StackPanel>

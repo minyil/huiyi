@@ -5487,4 +5487,85 @@ Merge misheard forms and keep the target translations and note if they conflict.
   <data name="生成整理稿时发生异常，请重试" xml:space="preserve">
     <value>Something went wrong creating the clean copy. Please retry.</value>
   </data>
+  <data name="会中助理：按议程提醒你该追问的问题" xml:space="preserve">
+    <value>Meeting coach: what to ask next, based on the agenda</value>
+  </data>
+  <data name="提示" xml:space="preserve">
+    <value>Tips</value>
+  </data>
+  <data name="刷新" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="现在就请 AI 看一眼，给出新的提示" xml:space="preserve">
+    <value>Ask the AI for new tips now</value>
+  </data>
+  <data name="贴上这场会的议程，提示会围绕它来" xml:space="preserve">
+    <value>Paste this meeting's agenda; tips will follow it</value>
+  </data>
+  <data name="议程" xml:space="preserve">
+    <value>Agenda</value>
+  </data>
+  <data name="会中助理：开会时在实时面板给出提示" xml:space="preserve">
+    <value>Meeting coach: tips in the live panel during meetings</value>
+  </data>
+  <data name="提示刷新间隔" xml:space="preserve">
+    <value>Tip interval</value>
+  </data>
+  <data name="有新的发言时，按议程和纪要提醒你该追问的问题、风险和跑题。关掉后不会发送任何内容。" xml:space="preserve">
+    <value>When new things are said, suggests questions to ask, risks and drift from the agenda. Off, nothing is sent.</value>
+  </data>
+  <data name="追问" xml:space="preserve">
+    <value>Ask</value>
+  </data>
+  <data name="跑题" xml:space="preserve">
+    <value>Off topic</value>
+  </data>
+  <data name="建议" xml:space="preserve">
+    <value>Idea</value>
+  </data>
+  <data name="议程 ✓" xml:space="preserve">
+    <value>Agenda ✓</value>
+  </data>
+  <data name="会中助理已关闭（设置 › AI 服务）" xml:space="preserve">
+    <value>Meeting coach is off (Settings › AI services)</value>
+  </data>
+  <data name="接入大模型后才有提示" xml:space="preserve">
+    <value>Connect an AI model to get tips</value>
+  </data>
+  <data name="正在看会议进展…" xml:space="preserve">
+    <value>Looking at the meeting…</value>
+  </data>
+  <data name="这次没拿到提示，稍后会再试" xml:space="preserve">
+    <value>No tips this time; will try again</value>
+  </data>
+  <data name="聊上几句后，这里会给出该追问的问题、风险和跑题提醒，大约每 {0} 秒看一次。" xml:space="preserve">
+    <value>Once the talk gets going, questions to ask, risks and off-topic alerts show here, checked about every {0} seconds.</value>
+  </data>
+  <data name="在逐字稿里看这一段" xml:space="preserve">
+    <value>Show in transcript</value>
+  </data>
+  <data name="已用 ✓" xml:space="preserve">
+    <value>Used ✓</value>
+  </data>
+  <data name="用了" xml:space="preserve">
+    <value>Used</value>
+  </data>
+  <data name="已忽略" xml:space="preserve">
+    <value>Ignored</value>
+  </data>
+  <data name="忽略" xml:space="preserve">
+    <value>Ignore</value>
+  </data>
+  <data name="这场会的议程" xml:space="preserve">
+    <value>Agenda for this meeting</value>
+  </data>
+  <data name="贴上议程或想达成的目标，会中提示会围绕它来" xml:space="preserve">
+    <value>Paste the agenda or your goals; tips will follow them</value>
+  </data>
+  <data name="上次未完成（同分组的会议，提示会参考）" xml:space="preserve">
+    <value>Unfinished from earlier (same group; tips use these)</value>
+  </data>
+  <data name="还有 {0} 项" xml:space="preserve">
+    <value>{0} more</value>
+  </data>
 </root>
