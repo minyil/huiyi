@@ -1106,8 +1106,6 @@ public sealed partial class SessionDetailActivity : AppCompatActivity
                 },
             };
             var strip = new LinearLayout(this) { Orientation = Orientation.Horizontal };
-            var folder = System.IO.Path.Combine(Model.Store.SessionFolder(session.Id), "snapshots");
-
             foreach (var snap in snaps)
             {
                 var captured = snap;
@@ -1128,8 +1126,8 @@ public sealed partial class SessionDetailActivity : AppCompatActivity
                     LayoutParameters = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.MatchParent),
                 };
                 img.SetScaleType(ImageView.ScaleType.CenterCrop);
-                var filePath = System.IO.Path.Combine(folder, snap.FileName);
-                var bmp = AndroidAppModel.DecodeSampledBitmap(filePath, (int)(240 * dp));
+                var filePath = Model.Store.SnapshotPath(session.Id, snap);
+                var bmp = filePath == null ? null : AndroidAppModel.DecodeSampledBitmap(filePath, (int)(240 * dp));
                 if (bmp != null) img.SetImageBitmap(bmp);
                 tile.AddView(img);
 
@@ -1224,7 +1222,7 @@ public sealed partial class SessionDetailActivity : AppCompatActivity
     {
         if (!IsAlive()) return;
         var dp = Resources!.DisplayMetrics!.Density;
-        var filePath = System.IO.Path.Combine(Model.Store.SessionFolder(session.Id), "snapshots", snap.FileName);
+        var filePath = Model.Store.SnapshotPath(session.Id, snap);
 
         var scroll = new ScrollView(this);
         var wrap = new LinearLayout(this) { Orientation = Orientation.Vertical };
@@ -1237,7 +1235,7 @@ public sealed partial class SessionDetailActivity : AppCompatActivity
         };
         img.SetScaleType(ImageView.ScaleType.FitCenter);
         img.Background = LiveNotesViewBuilder.MakeRounded(ColorGround, 10 * dp);
-        var bmp = AndroidAppModel.DecodeSampledBitmap(filePath, (int)(720 * dp));
+        var bmp = filePath == null ? null : AndroidAppModel.DecodeSampledBitmap(filePath, (int)(720 * dp));
         if (bmp != null) img.SetImageBitmap(bmp);
         wrap.AddView(img);
 

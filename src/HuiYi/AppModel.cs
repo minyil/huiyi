@@ -629,8 +629,8 @@ public sealed partial class AppModel
             {
                 var snap = Store.Snapshot(sessionId)?.Snapshots?.FirstOrDefault(x => x.Id == snapshotId);
                 if (snap == null) return false;
-                var path = Path.Combine(Store.SessionFolder(sessionId), "snapshots", snap.FileName);
-                if (!File.Exists(path)) return false;
+                var path = Store.SnapshotPath(sessionId, snap);
+                if (path == null || !File.Exists(path)) return false;
                 pngBytes = await File.ReadAllBytesAsync(path);
             }
             var caption = await Ai.DescribeImageAsync(pngBytes, "image/png");

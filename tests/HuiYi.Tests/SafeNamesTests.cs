@@ -1,7 +1,7 @@
 namespace HuiYi.Tests;
 
-/// Meeting ids come from files people send and from the sync server; none may point outside the folder the app
-/// keeps meetings in.
+/// Meeting ids and screenshot file names come from files people send and from the sync server; none may point
+/// outside the folder the app keeps them in.
 public sealed class SafeNamesTests : IDisposable
 {
     private readonly string root = Path.Combine(Path.GetTempPath(), "huiyi-safenames-test-" + Guid.NewGuid().ToString("N"));
@@ -69,6 +69,53 @@ public sealed class SafeNamesTests : IDisposable
         Assert.Empty(store.All);
         Assert.False(store.DeleteSynced(".."));
         Assert.True(File.Exists(keep));
+    }
+
+    [Fact]
+    public void SyncedScreenshotsThatPointElsewhereAreDropped()
+    {
+        var store = new SessionStore(Store);
+        var s = Completed("20261218-101010-ab12");
+        s.Snapshots =
+        [
+            new() { Id = "ok", FileName = "a1b2c3d4e5.png" },
+            new() { Id = "up", FileName = "../../settings.json" },
+            new() { Id = "abs", FileName = Path.Combine(Path.GetTempPath(), "x.png") },
+            new() { Id = "unc", FileName = "\\\\attacker.example\\s\\x.png" },
+        ];
+        Assert.True(store.UpsertSynced(s));
+
+        var kept = Assert.Single(store.Get(s.Id)!.Snapshots!);
+        Assert.Equal("ok", kept.Id);
+        Assert.Equal(Path.Combine(store.Folder(s.Id), "snapshots", "a1b2c3d4e5.png"), store.SnapshotPath(s.Id, kept));
+        Assert.Single(new SessionStore(Store).Get(s.Id)!.Snapshots!);
+    }
+
+    [Fact]
+    public void ImportedMeetingKeepsNoScreenshots()
+    {
+        var store = new SessionStore(Store);
+        var s = Completed("ignored");
+        s.Snapshots = [new() { Id = "x", FileName = "../../settings.json" }];
+        var id = store.Import(s);
+        Assert.Null(store.Get(id)!.Snapshots);
+    }
+
+    [Fact]
+    public void RemovingAScreenshotNeverDeletesAFileOutsideItsFolder()
+    {
+        var store = new SessionStore(Store);
+        var s = Completed("20261218-101010-ab12");
+        Assert.True(store.UpsertSynced(s));
+        var victim = Path.Combine(root, "settings.json");
+        File.WriteAllText(victim, "{}");
+
+        // A screenshot entry that got past loading (say, written by an older version) is still resolved safely.
+        var bad = new MeetingSnapshot { Id = "bad", FileName = "../../settings.json" };
+        Assert.Null(store.SnapshotPath(s.Id, bad));
+        store.Get(s.Id)!.Snapshots = [bad];
+        store.RemoveSnapshot(s.Id, "bad");
+        Assert.True(File.Exists(victim));
     }
 
     private static Session Completed(string id)

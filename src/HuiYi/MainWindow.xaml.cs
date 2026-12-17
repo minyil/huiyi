@@ -1113,13 +1113,12 @@ public partial class MainWindow : Window
         }
         SnapshotsCard.Visibility = Visibility.Visible;
         SnapshotsCountText.Text = L.F("{0} 张截图", items.Count);
-        var folder = Path.Combine(model.Store.SessionFolder(session.Id), "snapshots");
         var localStart = session.StartedAt.ToLocalTime();
 
         foreach (var snap in items.OrderBy(x => x.T))
         {
-            var imgPath = Path.Combine(folder, snap.FileName);
-            if (!File.Exists(imgPath)) continue;
+            var imgPath = model.Store.SnapshotPath(session.Id, snap);
+            if (imgPath == null || !File.Exists(imgPath)) continue;
 
             var tile = new Border
             {

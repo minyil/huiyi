@@ -860,8 +860,8 @@ public sealed class AndroidAppModel
             {
                 var snap = Store.Snapshot(sessionId)?.Snapshots?.FirstOrDefault(x => x.Id == snapshotId);
                 if (snap == null) return false;
-                var path = Path.Combine(Store.SessionFolder(sessionId), "snapshots", snap.FileName);
-                if (!File.Exists(path)) return false;
+                var path = Store.SnapshotPath(sessionId, snap);
+                if (path == null || !File.Exists(path)) return false;
                 imageBytes = await File.ReadAllBytesAsync(path);
                 mime = snap.FileName.EndsWith(".png", StringComparison.OrdinalIgnoreCase) ? "image/png" : "image/jpeg";
             }

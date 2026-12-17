@@ -1007,12 +1007,11 @@ public partial class RecordsWindow : Window
         SnapshotsCard.IsVisible = items is { Count: > 0 };
         if (items is not { Count: > 0 }) return;
         SnapshotsCountText.Text = L.F("{0} 张截图", items.Count);
-        var folder = Path.Combine(model.Store.SessionFolder(session.Id), "snapshots");
         var start = session.StartedAt.ToLocalTime();
         foreach (var snap in items.OrderBy(x => x.T))
         {
-            var imgPath = Path.Combine(folder, snap.FileName);
-            if (!File.Exists(imgPath)) continue;
+            var imgPath = model.Store.SnapshotPath(session.Id, snap);
+            if (imgPath == null || !File.Exists(imgPath)) continue;
             Bitmap? thumb;
             try
             {

@@ -11,6 +11,8 @@ public sealed partial class SessionStore
         // Copy before publishing so the decoder cannot keep changing the saved record.
         var copy = JsonSerializer.Deserialize<Session>(JsonSerializer.Serialize(session, Json.Options), Json.Options)!;
         copy.Id = Guid.NewGuid().ToString("N");
+        // A package carries no image files, so its screenshot entries could only point at files outside it.
+        copy.Snapshots = null;
         var folder = Folder(copy.Id);
         Directory.CreateDirectory(folder);
         try

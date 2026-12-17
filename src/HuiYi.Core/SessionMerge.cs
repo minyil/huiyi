@@ -346,12 +346,11 @@ public sealed partial class SessionStore
 
             if (src.Snapshots is { Count: > 0 })
             {
-                var srcSnapDir = Path.Combine(Folder(src.Id), "snapshots");
                 var dstSnapDir = Path.Combine(mergedFolder, "snapshots");
                 foreach (var snap in src.Snapshots)
                 {
-                    var srcFile = Path.Combine(srcSnapDir, snap.FileName);
-                    if (!File.Exists(srcFile)) continue;
+                    var srcFile = SnapshotPath(src.Id, snap);
+                    if (srcFile == null || !File.Exists(srcFile)) continue;
                     Directory.CreateDirectory(dstSnapDir);
                     var newSnapId = Guid.NewGuid().ToString("N")[..10];
                     var ext = Path.GetExtension(snap.FileName);

@@ -198,6 +198,7 @@ public sealed partial class SessionStore
                     Log.Debug($"store: skipped {Path.GetFileName(dir)}: invalid meeting id");
                     continue;
                 }
+                DropUnsafeSnapshots(s);
                 s.EndedAt ??= s.Lines.Count > 0 ? s.StartedAt.AddSeconds(s.Lines[^1].T + 5) : s.StartedAt;
                 sessions.Add(s);
             }
@@ -419,6 +420,20 @@ public sealed partial class SessionStore
     /// Returns the local directory path for meeting `id` (for resolving attached snapshots or local recordings).
     public string SessionFolder(string id) => Folder(id);
 
+    /// Where a meeting's screenshot lives, or null when its file name would point outside the meeting's snapshots
+    /// folder. Every reader, deleter and uploader of a screenshot goes through here.
+    public string? SnapshotPath(string id, MeetingSnapshot snap) =>
+        SafeNames.Child(Path.Combine(Folder(id), "snapshots"), snap.FileName);
+
+    /// Drops screenshot entries whose file name is not a plain name, so a crafted session.json can never name a
+    /// file elsewhere on the disk (or a network share) for the app to show, delete or send to the AI.
+    internal static void DropUnsafeSnapshots(Session s)
+    {
+        if (s.Snapshots == null) return;
+        s.Snapshots.RemoveAll(x => x == null || !SafeNames.IsPlain(x.FileName));
+        if (s.Snapshots.Count == 0) s.Snapshots = null;
+    }
+
     /// Saves a meeting screenshot image into `<session>/snapshots/<file>` and records metadata immediately.
     public MeetingSnapshot? AddSnapshot(string id, double t, byte[] imageBytes, string ext = ".png", string? caption = null)
     {
@@ -478,7 +493,8 @@ public sealed partial class SessionStore
         if (fileName != null)
         {
             SaveNow(id);
-            try { File.Delete(Path.Combine(Folder(id), "snapshots", fileName)); } catch { }
+            var path = SafeNames.Child(Path.Combine(Folder(id), "snapshots"), fileName);
+            if (path != null) try { File.Delete(path); } catch { }
         }
     }
 
@@ -694,6 +710,7 @@ public sealed partial class SessionStore
             return false;
 
         var copy = JsonSerializer.Deserialize<Session>(JsonSerializer.Serialize(session, Json.Options), Json.Options)!;
+        DropUnsafeSnapshots(copy);
         var json = JsonSerializer.Serialize(copy, Json.Options);
         lock (gate)
         {
