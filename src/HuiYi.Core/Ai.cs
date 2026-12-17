@@ -352,9 +352,9 @@ public sealed class AiClient
         {
             ["model"] = p.Model,
             ["messages"] = messages,
-            ["temperature"] = temperature,
             ["stream"] = false,
         };
+        if (p.Info.SendsTemperature) body["temperature"] = temperature;
         // Only the parameters this platform knows: others reject what they don't.
         if (p.Info.Extras?.Invoke() is { } extras)
             foreach (var (k, v) in extras) body[k] = v?.DeepClone();

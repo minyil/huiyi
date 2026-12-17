@@ -5487,4 +5487,7 @@
   <data name="生成整理稿时发生异常，请重试" xml:space="preserve">
     <value>生成整理稿时发生异常，请重试</value>
   </data>
+  <data name="pi 的 model-proxy 扩展（Codex / Copilot 订阅）。填 http://主机:9876，key 是 ~/.pi/model-proxy.json 里的 apiKey；点「获取模型列表」选模型，例如 openai-codex/gpt-6-luna。" xml:space="preserve">
+    <value>pi 的 model-proxy 扩展（Codex / Copilot 订阅）。填 http://主机:9876，key 是 ~/.pi/model-proxy.json 里的 apiKey；点「获取模型列表」选模型，例如 openai-codex/gpt-6-luna。</value>
+  </data>
 </root>

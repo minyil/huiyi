@@ -5487,4 +5487,7 @@ Merge misheard forms and keep the target translations and note if they conflict.
   <data name="生成整理稿时发生异常，请重试" xml:space="preserve">
     <value>Something went wrong creating the clean copy. Please retry.</value>
   </data>
+  <data name="pi 的 model-proxy 扩展（Codex / Copilot 订阅）。填 http://主机:9876，key 是 ~/.pi/model-proxy.json 里的 apiKey；点「获取模型列表」选模型，例如 openai-codex/gpt-6-luna。" xml:space="preserve">
+    <value>pi's model-proxy extension (Codex / Copilot subscriptions). Enter http://host:9876; the key is apiKey in ~/.pi/model-proxy.json. Click Fetch model list and pick one, e.g. openai-codex/gpt-6-luna.</value>
+  </data>
 </root>

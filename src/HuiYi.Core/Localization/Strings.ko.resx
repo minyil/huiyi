@@ -5487,4 +5487,7 @@ D:\Apps\HuiYi 등 다른 위치를 선택하세요.</value>
   <data name="生成整理稿时发生异常，请重试" xml:space="preserve">
     <value>정리본을 만드는 중 오류가 발생했습니다. 다시 시도하세요</value>
   </data>
+  <data name="pi 的 model-proxy 扩展（Codex / Copilot 订阅）。填 http://主机:9876，key 是 ~/.pi/model-proxy.json 里的 apiKey；点「获取模型列表」选模型，例如 openai-codex/gpt-6-luna。" xml:space="preserve">
+    <value>pi의 model-proxy 확장(Codex / Copilot 구독). http://호스트:9876 을 입력하고, key는 ~/.pi/model-proxy.json 의 apiKey입니다. 「모델 목록 가져오기」로 예: openai-codex/gpt-6-luna 를 고르세요.</value>
+  </data>
 </root>

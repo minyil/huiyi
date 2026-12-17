@@ -32,7 +32,8 @@ public sealed record ProviderPreset(
     double Spacing = 0.25,
     bool KeyOptional = false,
     string? Hint = null,
-    string? DefaultApiPath = null)
+    string? DefaultApiPath = null,
+    bool SendsTemperature = true)
 {
     /// Ling's gateway answers fact-like prompts with a search essay; its replies are checked for that.
     public bool ChecksHijack => Id == "ling";
@@ -51,6 +52,8 @@ public sealed record ProviderPreset(
 
     private static JsonObject ThinkingOff() => new() { ["thinking"] = new JsonObject { ["type"] = "disabled" } };
     private static JsonObject EnableThinkingOff() => new() { ["enable_thinking"] = false };
+    // Ollama maps this to think=false; models without thinking accept it too.
+    private static JsonObject ReasoningNone() => new() { ["reasoning_effort"] = "none" };
 
     // Addresses checked against each platform (all answer /models, 401 without a key); models taken
     // from the platforms' current lists (UCloud's aggregated list mirrors the vendors' names).
@@ -94,8 +97,13 @@ public sealed record ProviderPreset(
         new("openrouter", "OpenRouter", "https://openrouter.ai/api/v1", [], "https://openrouter.ai/keys",
             Hint: "填好 key 后点「获取模型列表」"),
         new("ollama", "本地 Ollama", "http://localhost:11434/v1", [], "https://ollama.com/download",
-            KeyOptional: true, DefaultApiPath: "/v1",
+            ReasoningNone, KeyOptional: true, DefaultApiPath: "/v1",
             Hint: "支持本机或局域网 Ollama。填写 http://localhost:11434 或自己的服务 URL，自动补全 /v1；点「获取模型列表」选择已下载的模型。"),
+        // pi's model proxy (pi-model-proxy) relays the user's Codex/Copilot subscriptions. It leaves
+        // thinking off unless asked, and passes temperature on, which Codex models reject.
+        new("piproxy", "pi 模型代理", "http://localhost:9876/v1", [], "",
+            DefaultApiPath: "/v1", SendsTemperature: false,
+            Hint: "pi 的 model-proxy 扩展（Codex / Copilot 订阅）。填 http://主机:9876，key 是 ~/.pi/model-proxy.json 里的 apiKey；点「获取模型列表」选模型，例如 openai-codex/gpt-6-luna。"),
         new("custom", "自定义（OpenAI 兼容）", "", [], "",
             Hint: "任何兼容 OpenAI Chat Completions 的服务：填 Base URL、key 和模型名"),
     ];
