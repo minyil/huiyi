@@ -5525,5 +5525,85 @@
   </data>
   <data name="pi 的 model-proxy 扩展（Codex / Copilot 订阅）。填 http://主机:9876，key 是 ~/.pi/model-proxy.json 里的 apiKey；点「获取模型列表」选模型，例如 openai-codex/gpt-6-luna。" xml:space="preserve">
     <value>pi 的 model-proxy 擴充（Codex / Copilot 訂閱）。填 http://主機:9876，key 是 ~/.pi/model-proxy.json 裡的 apiKey；點「獲取模型列表」選模型，例如 openai-codex/gpt-6-luna。</value>
+  <data name="会中助理：按议程提醒你该追问的问题" xml:space="preserve">
+    <value>會中助理：依議程提醒你該追問的問題</value>
+  </data>
+  <data name="提示" xml:space="preserve">
+    <value>提示</value>
+  </data>
+  <data name="刷新" xml:space="preserve">
+    <value>重新整理</value>
+  </data>
+  <data name="现在就请 AI 看一眼，给出新的提示" xml:space="preserve">
+    <value>現在就請 AI 看一下，給出新的提示</value>
+  </data>
+  <data name="贴上这场会的议程，提示会围绕它来" xml:space="preserve">
+    <value>貼上這場會的議程，提示會圍繞它</value>
+  </data>
+  <data name="议程" xml:space="preserve">
+    <value>議程</value>
+  </data>
+  <data name="会中助理：开会时在实时面板给出提示" xml:space="preserve">
+    <value>會中助理：開會時在即時面板給出提示</value>
+  </data>
+  <data name="提示刷新间隔" xml:space="preserve">
+    <value>提示更新間隔</value>
+  </data>
+  <data name="有新的发言时，按议程和纪要提醒你该追问的问题、风险和跑题。关掉后不会发送任何内容。" xml:space="preserve">
+    <value>有新的發言時，依議程和紀要提醒你該追問的問題、風險和離題。關閉後不會傳送任何內容。</value>
+  </data>
+  <data name="追问" xml:space="preserve">
+    <value>追問</value>
+  </data>
+  <data name="跑题" xml:space="preserve">
+    <value>離題</value>
+  </data>
+  <data name="建议" xml:space="preserve">
+    <value>建議</value>
+  </data>
+  <data name="议程 ✓" xml:space="preserve">
+    <value>議程 ✓</value>
+  </data>
+  <data name="会中助理已关闭（设置 › AI 服务）" xml:space="preserve">
+    <value>會中助理已關閉（設定 › AI 服務）</value>
+  </data>
+  <data name="接入大模型后才有提示" xml:space="preserve">
+    <value>接入大型模型後才有提示</value>
+  </data>
+  <data name="正在看会议进展…" xml:space="preserve">
+    <value>正在看會議進展…</value>
+  </data>
+  <data name="这次没拿到提示，稍后会再试" xml:space="preserve">
+    <value>這次沒拿到提示，稍後會再試</value>
+  </data>
+  <data name="聊上几句后，这里会给出该追问的问题、风险和跑题提醒，大约每 {0} 秒看一次。" xml:space="preserve">
+    <value>聊上幾句後，這裡會給出該追問的問題、風險和離題提醒，大約每 {0} 秒看一次。</value>
+  </data>
+  <data name="在逐字稿里看这一段" xml:space="preserve">
+    <value>在逐字稿裡看這一段</value>
+  </data>
+  <data name="已用 ✓" xml:space="preserve">
+    <value>已用 ✓</value>
+  </data>
+  <data name="用了" xml:space="preserve">
+    <value>用了</value>
+  </data>
+  <data name="已忽略" xml:space="preserve">
+    <value>已忽略</value>
+  </data>
+  <data name="忽略" xml:space="preserve">
+    <value>忽略</value>
+  </data>
+  <data name="这场会的议程" xml:space="preserve">
+    <value>這場會的議程</value>
+  </data>
+  <data name="贴上议程或想达成的目标，会中提示会围绕它来" xml:space="preserve">
+    <value>貼上議程或想達成的目標，會中提示會圍繞它</value>
+  </data>
+  <data name="上次未完成（同分组的会议，提示会参考）" xml:space="preserve">
+    <value>上次未完成（同分組的會議，提示會參考）</value>
+  </data>
+  <data name="还有 {0} 项" xml:space="preserve">
+    <value>還有 {0} 項</value>
   </data>
 </root>

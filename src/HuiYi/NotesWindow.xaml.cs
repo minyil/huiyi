@@ -51,6 +51,8 @@ public partial class NotesWindow : Window
         model.Store.Changed += () => Dispatcher.BeginInvoke(() => OnLine(""));
         model.Subtitle += OnSubtitle;
         model.NotesChanged += RenderNotes;
+        model.CoachChanged += RenderTips;
+        model.StateChanged += RenderTips;
         model.SpeakChanged += RenderSpeak;
         model.StateChanged += RenderSpeak;
         model.StateChanged += RenderTranslate;
@@ -68,6 +70,7 @@ public partial class NotesWindow : Window
         OnLine("");
         RenderNotes();
         RenderSpeak();
+        RenderTips();
     }
 
     /// The translation switch follows the setting (it can change from the tray or settings too);
@@ -188,6 +191,7 @@ public partial class NotesWindow : Window
         // Nothing behind the button: not the last meeting's transcript, not its notes.
         LinesScroll.Visibility = Visibility.Hidden;
         NotesScroll.Visibility = Visibility.Hidden;
+        TipsPanel.Visibility = Visibility.Collapsed;
         LiveDot.Visibility = Visibility.Collapsed;
         UiText.Set(StateText, "Text", () => L.T("未开始"));
         StateText.Foreground = Theme.NightMuted;
@@ -235,8 +239,7 @@ public partial class NotesWindow : Window
     {
         ReadyPanel.Visibility = Visibility.Collapsed;
         StartBtn.Visibility = Visibility.Collapsed;
-        LinesScroll.Visibility = TabNotes.IsChecked == true ? Visibility.Collapsed : Visibility.Visible;
-        NotesScroll.Visibility = TabNotes.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        ShowTab();
         var first = !placed;
         if (first)
         {
@@ -260,6 +263,7 @@ public partial class NotesWindow : Window
         ApplyOpacity();
         RenderNotes();
         RenderSpeak();
+        RenderTips();
         Show();
         // Windows may place a tool window on its own the first time it appears: put it back.
         if (first) PlaceTopRight();
@@ -274,6 +278,8 @@ public partial class NotesWindow : Window
         EmptyHint.Visibility = lines.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         model.Notes.Show(id);
         RenderNotes();
+        model.Coach.Show(id);
+        RenderTips();
         TabNotes.IsChecked = notesTab;
         TabLines.IsChecked = !notesTab;
         ClockText.Text = "12:34";
@@ -551,10 +557,147 @@ public partial class NotesWindow : Window
     private void Tab_Checked(object sender, RoutedEventArgs e)
     {
         // Waiting for 开始会议: the tabs don't uncover the last meeting behind the button.
-        if (LinesScroll == null || ReadyPanel.Visibility == Visibility.Visible) return;
+        if (LinesScroll == null || TipsPanel == null || ReadyPanel.Visibility == Visibility.Visible) return;
+        ShowTab();
+        if (TabTips.IsChecked == true) RenderTips();
+    }
+
+    private void ShowTab()
+    {
         var notes = TabNotes.IsChecked == true;
-        LinesScroll.Visibility = notes ? Visibility.Collapsed : Visibility.Visible;
+        var tips = TabTips.IsChecked == true;
+        LinesScroll.Visibility = notes || tips ? Visibility.Collapsed : Visibility.Visible;
         NotesScroll.Visibility = notes ? Visibility.Visible : Visibility.Collapsed;
+        TipsPanel.Visibility = tips ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    // ── 会中助理 (提示) ──────────────────────────────────────────────
+
+    /// The newest tip the user has seen on the 提示 tab: a newer one lights the dot on the tab.
+    private string? seenTipId;
+
+    private static readonly System.Windows.Media.Brush TipCard = Frozen(0x25, 0x29, 0x39);
+    private static readonly System.Windows.Media.Brush TipCardDone = Frozen(0x1F, 0x22, 0x31);
+
+    private static (string Label, System.Windows.Media.Brush Brush) TipKind(string kind) => kind switch
+    {
+        "question" => (L.T("追问"), Frozen(0x7C, 0x8B, 0xFF)),
+        "risk" => (L.T("风险"), Frozen(0xF3, 0xA9, 0x5C)),
+        "offtopic" => (L.T("跑题"), Frozen(0xE0, 0x7A, 0x8A)),
+        _ => (L.T("建议"), Frozen(0x22, 0xB0, 0x7D)),
+    };
+
+    private void RenderTips()
+    {
+        if (TipsHost == null) return;
+        var coach = model.Coach;
+        var tips = coach.Tips;
+        var onTab = TabTips.IsChecked == true && TipsPanel.Visibility == Visibility.Visible;
+        if (onTab) seenTipId = tips.FirstOrDefault()?.Id;
+        TipsDot.Visibility = !onTab && tips.Count > 0 && tips[0].Id != seenTipId && tips[0].State == CoachTipStates.New
+            ? Visibility.Visible : Visibility.Collapsed;
+        var hasAgenda = coach.Agenda.Length > 0;
+        UiText.Set(AgendaBtnText, "Text", () => hasAgenda ? L.T("议程 ✓") : L.T("议程"));
+        var live = model.IsListening && coach.ShownId == sessionId;
+        TipsRefreshBtn.IsEnabled = live && model.Settings.CoachOn && model.Ai.HasKey && !coach.IsBusy;
+        AgendaBtn.IsEnabled = sessionId != null;
+        var status = coach.Status;
+        UiText.Set(TipsState, "Text", () => !model.Settings.CoachOn ? L.T("会中助理已关闭（设置 › AI 服务）")
+            : !model.Ai.HasKey ? L.T("接入大模型后才有提示")
+            : status switch
+            {
+                CoachEngine.State.Updating => L.T("正在看会议进展…"),
+                CoachEngine.State.RateLimited => L.T("请求太多，稍后再试"),
+                CoachEngine.State.Failed => L.T("这次没拿到提示，稍后会再试"),
+                _ => "",
+            });
+
+        TipsHost.Children.Clear();
+        if (tips.Count == 0)
+        {
+            TipsHost.Children.Add(UiText.Bind(new TextBlock
+            {
+                FontSize = 13, Foreground = Theme.NightMuted, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(2, 8, 2, 0),
+            }, ("Text", () => L.F("聊上几句后，这里会给出该追问的问题、风险和跑题提醒，大约每 {0} 秒看一次。",
+                CoachPrompt.ClampInterval(model.Settings.CoachIntervalSeconds)))));
+            return;
+        }
+        foreach (var tip in tips) TipsHost.Children.Add(BuildTip(tip));
+    }
+
+    private FrameworkElement BuildTip(CoachTip tip)
+    {
+        var done = tip.State != CoachTipStates.New;
+        var (label, brush) = TipKind(tip.Kind);
+        var head = new DockPanel();
+        var chip = new Border
+        {
+            CornerRadius = new CornerRadius(4), Padding = new Thickness(6, 0, 6, 1), BorderBrush = brush, BorderThickness = new Thickness(1),
+            Child = new TextBlock { Text = label, Foreground = brush, FontSize = 11 },
+            VerticalAlignment = VerticalAlignment.Center,
+        };
+        head.Children.Add(chip);
+        if (tip.At is { } at)
+        {
+            var time = new TextBlock
+            {
+                Text = TranscriptExport.Clock(at), Foreground = Theme.NightMuted, FontSize = 11, Margin = new Thickness(8, 0, 0, 0),
+                VerticalAlignment = VerticalAlignment.Center, Cursor = Cursors.Hand, TextDecorations = TextDecorations.Underline,
+            };
+            UiText.Set(time, "ToolTip", () => L.T("在逐字稿里看这一段"));
+            time.MouseLeftButtonUp += (_, e) => { e.Handled = true; JumpTo(at); };
+            head.Children.Add(time);
+        }
+        var actions = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
+        actions.Children.Add(TipAction(tip, CoachTipStates.Asked, tip.State == CoachTipStates.Asked ? L.T("已用 ✓") : L.T("用了")));
+        actions.Children.Add(TipAction(tip, CoachTipStates.Ignored, tip.State == CoachTipStates.Ignored ? L.T("已忽略") : L.T("忽略")));
+        head.Children.Add(actions);
+
+        var body = new StackPanel();
+        body.Children.Add(head);
+        body.Children.Add(new TextBlock
+        {
+            Text = tip.Text, FontSize = 14, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 5, 0, 0),
+            Foreground = done ? Theme.NightMuted : Theme.NightText,
+            TextDecorations = tip.State == CoachTipStates.Ignored ? TextDecorations.Strikethrough : null,
+        });
+        return new Border
+        {
+            Background = done ? TipCardDone : TipCard, CornerRadius = new CornerRadius(6), Padding = new Thickness(10, 7, 8, 8),
+            Margin = new Thickness(0, 0, 0, 8), Child = body,
+        };
+    }
+
+    private Button TipAction(CoachTip tip, string state, string text)
+    {
+        var b = new Button
+        {
+            Content = text, Style = (Style)FindResource("NightBtn"), Background = System.Windows.Media.Brushes.Transparent,
+            BorderBrush = System.Windows.Media.Brushes.Transparent, Foreground = Theme.NightMuted, Padding = new Thickness(6, 1, 6, 1),
+            FontSize = 11, Margin = new Thickness(2, 0, 0, 0),
+        };
+        b.Click += (_, _) => model.Coach.SetTipState(tip.Id, state);
+        return b;
+    }
+
+    /// A tip's time: over to the transcript, at the line said then.
+    private void JumpTo(double seconds)
+    {
+        var target = lines.LastOrDefault(l => l.T <= seconds + 1) ?? lines.FirstOrDefault();
+        TabLines.IsChecked = true;
+        if (target == null) return;
+        LinesList.UpdateLayout();
+        if (LinesList.ItemContainerGenerator.ContainerFromItem(target) is FrameworkElement row)
+            row.BringIntoView();
+    }
+
+    private void TipsRefresh_Click(object sender, RoutedEventArgs e) => model.Coach.RefreshNow();
+
+    private void Agenda_Click(object sender, RoutedEventArgs e)
+    {
+        if (sessionId is not { } id) return;
+        if (model.Coach.ShownId != id) model.Coach.Show(id);
+        new AgendaWindow(model.Coach.Agenda, model.Coach.Carried, text => model.Coach.SetAgenda(text)).ShowDialog();
     }
 
     private void Stop_Click(object sender, RoutedEventArgs e) =>
