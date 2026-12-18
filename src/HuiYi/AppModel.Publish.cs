@@ -34,7 +34,7 @@ public sealed partial class AppModel
         if (Store.Snapshot(id) is not { } s) return null;
         var groupId = Store.GroupOf(id);
         var groupName = Store.Groups.FirstOrDefault(g => g.Id == groupId)?.Name;
-        return PublishContent.From(s, Settings.SpeakerDisplay, groupName);
+        return PublishContent.From(s, Settings.SpeakerDisplay, groupName, Settings.TraditionalTranscriptOn);
     }
 
     /// Publishes a meeting in the background. Call on the UI thread; null when nothing was started (one is running, or

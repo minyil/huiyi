@@ -34,7 +34,7 @@ public static partial class SlackPublisher
                 ["elements"] = new JsonArray(new JsonObject
                 {
                     ["type"] = "mrkdwn",
-                    ["text"] = Escape(c.WhenLine() + (c.Group != null ? " · " + c.Group : "") + (c.Final ? "" : " · 会中草稿")),
+                    ["text"] = Escape(c.WhenLine() + (c.Group != null ? " · " + c.Group : "") + (c.Final ? "" : " · " + c.Label("会中草稿"))),
                 }),
             },
         };
@@ -42,13 +42,13 @@ public static partial class SlackPublisher
         if (summary.Count > 0) blocks.Add(Section(string.Join("\n", summary.Select(l => "• " + Escape(l)))));
         if (c.Todos.Count > 0)
         {
-            var sb = new StringBuilder($"*待办（{c.Todos.Count}）*");
+            var sb = new StringBuilder($"*{c.Label("待办")}（{c.Todos.Count}）*");
             foreach (var t in c.Todos.Take(MaxTodos)) sb.Append('\n').Append(t.Done ? "☑ " : "☐ ").Append(Escape(t.Line()));
-            if (c.Todos.Count > MaxTodos) sb.Append($"\n…还有 {c.Todos.Count - MaxTodos} 项");
+            if (c.Todos.Count > MaxTodos) sb.Append("\n" + c.Label($"…还有 {c.Todos.Count - MaxTodos} 项"));
             blocks.Add(Section(sb.ToString()));
         }
         if (notionUrl != null && MarkdownDoc.IsSafeHttpUrl(notionUrl))
-            blocks.Add(Section($"<{notionUrl}|在 Notion 中查看完整纪要>"));
+            blocks.Add(Section($"<{notionUrl}|{c.Label("在 Notion 中查看完整纪要")}>"));
         return new JsonObject
         {
             // What notifications and clients without blocks show.
@@ -67,7 +67,7 @@ public static partial class SlackPublisher
         foreach (var t in c.Topics)
         {
             if (lines.Count >= 3) break;
-            lines.Add(t.Title);
+            lines.Add($"{t.At} {t.Title}".Trim());
         }
         return lines;
     }

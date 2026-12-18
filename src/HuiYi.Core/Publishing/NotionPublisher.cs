@@ -24,12 +24,16 @@ public sealed partial class NotionPublisher
 {
     public const string ApiVersion = "2022-06-28";
     public const string DatabaseTitle = "会议记录";
-    /// The database's columns. Data, not interface: they stay Chinese whatever the app's language.
+    /// The database's columns. Data, not interface: they stay Chinese whatever the app's language, in Traditional
+    /// characters for those who write their transcripts that way (then these are only the names to convert from).
     public const string PropTitle = "名称", PropDate = "日期", PropGroup = "分组", PropSpeakers = "发言人",
         PropMinutes = "时长（分）", PropTodos = "待办数", PropState = "状态", PropId = "会译 ID";
     public const string StateDraft = "会中草稿", StateFinal = "定稿";
     /// Notion's limits: blocks in one append, characters in one rich text object, objects in one rich text array.
     public const int MaxBlocksPerAppend = 100, MaxTextLength = 2000, MaxRichTexts = 100;
+
+    private static readonly string[] Columns =
+        [PropTitle, PropDate, PropGroup, PropSpeakers, PropMinutes, PropTodos, PropState, PropId];
 
     private static readonly Uri Api = new("https://api.notion.com/v1/");
     private readonly HttpClient http;
@@ -61,35 +65,39 @@ public sealed partial class NotionPublisher
     }
 
     /// The new database's columns.
-    public static JsonObject DatabaseSchema() => new()
+    public static JsonObject DatabaseSchema(bool traditional = false)
     {
-        [PropTitle] = new JsonObject { ["title"] = new JsonObject() },
-        [PropDate] = new JsonObject { ["date"] = new JsonObject() },
-        [PropGroup] = new JsonObject { ["select"] = new JsonObject() },
-        [PropSpeakers] = new JsonObject { ["multi_select"] = new JsonObject() },
-        [PropMinutes] = new JsonObject { ["number"] = new JsonObject { ["format"] = "number" } },
-        [PropTodos] = new JsonObject { ["number"] = new JsonObject { ["format"] = "number" } },
-        [PropState] = new JsonObject
+        string L(string name) => PublishContent.Label(name, traditional);
+        return new JsonObject
         {
-            ["select"] = new JsonObject
+            [L(PropTitle)] = new JsonObject { ["title"] = new JsonObject() },
+            [L(PropDate)] = new JsonObject { ["date"] = new JsonObject() },
+            [L(PropGroup)] = new JsonObject { ["select"] = new JsonObject() },
+            [L(PropSpeakers)] = new JsonObject { ["multi_select"] = new JsonObject() },
+            [L(PropMinutes)] = new JsonObject { ["number"] = new JsonObject { ["format"] = "number" } },
+            [L(PropTodos)] = new JsonObject { ["number"] = new JsonObject { ["format"] = "number" } },
+            [L(PropState)] = new JsonObject
             {
-                ["options"] = new JsonArray(
-                    new JsonObject { ["name"] = StateDraft, ["color"] = "yellow" },
-                    new JsonObject { ["name"] = StateFinal, ["color"] = "green" }),
+                ["select"] = new JsonObject
+                {
+                    ["options"] = new JsonArray(
+                        new JsonObject { ["name"] = L(StateDraft), ["color"] = "yellow" },
+                        new JsonObject { ["name"] = L(StateFinal), ["color"] = "green" }),
+                },
             },
-        },
-        [PropId] = new JsonObject { ["rich_text"] = new JsonObject() },
-    };
+            [L(PropId)] = new JsonObject { ["rich_text"] = new JsonObject() },
+        };
+    }
 
     /// Makes the 会议记录 database under a page shared with the integration; returns its id.
-    public async Task<string> CreateDatabaseAsync(string parentPageLinkOrId, CancellationToken ct = default)
+    public async Task<string> CreateDatabaseAsync(string parentPageLinkOrId, bool traditional = false, CancellationToken ct = default)
     {
         var parent = ParseId(parentPageLinkOrId) ?? throw new PublishException("not a Notion page link", 0, PublishFailure.NotFound);
         var body = new JsonObject
         {
             ["parent"] = new JsonObject { ["type"] = "page_id", ["page_id"] = parent },
-            ["title"] = RichText(DatabaseTitle),
-            ["properties"] = DatabaseSchema(),
+            ["title"] = RichText(PublishContent.Label(DatabaseTitle, traditional)),
+            ["properties"] = DatabaseSchema(traditional),
         };
         var r = await SendAsync(HttpMethod.Post, "databases", body, ct);
         return Str(r, "id") ?? throw new PublishException("Notion returned no database id");
@@ -103,13 +111,47 @@ public sealed partial class NotionPublisher
         return Str(r, "id") ?? id;
     }
 
+    /// What each of `Columns` is called in this database: either script, whichever is there. A database made in
+    /// Simplified is renamed once when the user publishes in Traditional, never back, so two computers with different
+    /// settings can share it. Renaming keeps every value; if Notion refuses it, the old names are used.
+    private async Task<Dictionary<string, string>> ColumnNamesAsync(string databaseId, bool traditional, CancellationToken ct)
+    {
+        var db = await SendAsync(HttpMethod.Get, $"databases/{databaseId}", null, ct);
+        var there = (db["properties"] as JsonObject)?.Select(p => p.Key).ToHashSet() ?? [];
+        var names = new Dictionary<string, string>();
+        var renames = new JsonObject();
+        foreach (var column in Columns)
+        {
+            var trad = PublishContent.Label(column, true);
+            names[column] = there.Contains(trad) ? trad : there.Contains(column) ? column : PublishContent.Label(column, traditional);
+            if (traditional && names[column] != trad) renames[column] = new JsonObject { ["name"] = trad };
+        }
+        var title = string.Concat((db["title"] as JsonArray)?.Select(t => Str(t, "plain_text")) ?? []);
+        var retitle = traditional && title == DatabaseTitle;
+        if (renames.Count == 0 && !retitle) return names;
+        var body = new JsonObject();
+        if (renames.Count > 0) body["properties"] = renames;
+        if (retitle) body["title"] = RichText(PublishContent.Label(DatabaseTitle, true));
+        try
+        {
+            await SendAsync(HttpMethod.Patch, $"databases/{databaseId}", body, ct);
+            foreach (var column in renames.Select(x => x.Key)) names[column] = PublishContent.Label(column, true);
+        }
+        catch (PublishException e) when (e.Failure is PublishFailure.Http or PublishFailure.NotFound)
+        {
+            Log.Debug("publish: notion columns not renamed");
+        }
+        return names;
+    }
+
     /// Creates or updates the meeting's page and replaces its content; returns the page's id and link.
     public async Task<(string PageId, string? Url)> PublishAsync(string databaseId, PublishContent c, CancellationToken ct = default)
     {
-        var properties = Properties(c);
+        var names = await ColumnNamesAsync(databaseId, c.Traditional, ct);
+        var properties = Properties(c, names);
         var query = new JsonObject
         {
-            ["filter"] = new JsonObject { ["property"] = PropId, ["rich_text"] = new JsonObject { ["equals"] = c.Id } },
+            ["filter"] = new JsonObject { ["property"] = names[PropId], ["rich_text"] = new JsonObject { ["equals"] = c.Id } },
             ["page_size"] = 1,
         };
         var found = await SendAsync(HttpMethod.Post, $"databases/{databaseId}/query", query, ct);
@@ -138,24 +180,24 @@ public sealed partial class NotionPublisher
     }
 
     /// The page's column values.
-    public static JsonObject Properties(PublishContent c)
+    public static JsonObject Properties(PublishContent c, IReadOnlyDictionary<string, string> names)
     {
         var date = new JsonObject { ["start"] = Iso(c.StartedLocal) };
         if (c.EndedLocal is { } end) date["end"] = Iso(end);
         return new JsonObject
         {
-            [PropTitle] = new JsonObject { ["title"] = RichText(c.Title) },
-            [PropDate] = new JsonObject { ["date"] = date },
-            [PropGroup] = new JsonObject { ["select"] = c.Group == null ? null : new JsonObject { ["name"] = OptionName(c.Group) } },
-            [PropSpeakers] = new JsonObject
+            [names[PropTitle]] = new JsonObject { ["title"] = RichText(c.Title) },
+            [names[PropDate]] = new JsonObject { ["date"] = date },
+            [names[PropGroup]] = new JsonObject { ["select"] = c.Group == null ? null : new JsonObject { ["name"] = OptionName(c.Group) } },
+            [names[PropSpeakers]] = new JsonObject
             {
                 ["multi_select"] = new JsonArray(c.Speakers.Select(OptionName).Where(n => n.Length > 0).Distinct()
                     .Select(n => (JsonNode)new JsonObject { ["name"] = n }).ToArray()),
             },
-            [PropMinutes] = new JsonObject { ["number"] = c.DurationMinutes },
-            [PropTodos] = new JsonObject { ["number"] = c.Todos.Count },
-            [PropState] = new JsonObject { ["select"] = new JsonObject { ["name"] = c.Final ? StateFinal : StateDraft } },
-            [PropId] = new JsonObject { ["rich_text"] = RichText(c.Id) },
+            [names[PropMinutes]] = new JsonObject { ["number"] = c.DurationMinutes },
+            [names[PropTodos]] = new JsonObject { ["number"] = c.Todos.Count },
+            [names[PropState]] = new JsonObject { ["select"] = new JsonObject { ["name"] = c.Label(c.Final ? StateFinal : StateDraft) } },
+            [names[PropId]] = new JsonObject { ["rich_text"] = RichText(c.Id) },
         };
     }
 
@@ -168,47 +210,98 @@ public sealed partial class NotionPublisher
 
     private static string Iso(DateTime local) => new DateTimeOffset(local).ToString("yyyy-MM-dd'T'HH:mm:sszzz");
 
-    /// The page's content: summary, topics, the notes' other parts, to-dos as checkboxes, then the transcript folded away.
+    /// The page laid out as meeting minutes: the meeting's particulars in a table, then numbered sections (summary,
+    /// what was discussed, decisions and the template's other parts, to-dos as a table), the transcript folded away last.
     public static List<NotionBlock> Body(PublishContent c)
     {
         var blocks = new List<NotionBlock>();
+        var info = new List<string[]>
+        {
+            new[] { c.Label("会议名称"), c.Title },
+            new[] { c.Label("会议时间"), c.FullWhenLine() },
+        };
+        if (c.Group != null) info.Add([c.Label("分组"), c.Group]);
+        if (c.Speakers.Count > 0) info.Add([c.Label("发言人"), string.Join("、", c.Speakers)]);
+        info.Add([c.Label("记录状态"), c.Label(c.Final ? StateFinal : StateDraft)]);
+        blocks.Add(Table(info, headerRow: false, headerColumn: true));
+
+        var section = 0;
+        void Heading(string title) => blocks.Add(Block("heading_2", $"{Numeral(++section)}、{title}"));
         if (c.Summary.Length > 0)
         {
-            blocks.Add(Block("heading_2", "摘要"));
+            Heading(c.Label("会议摘要"));
             blocks.AddRange(Paragraphs(c.Summary));
         }
         if (c.Topics.Count > 0)
         {
-            blocks.Add(Block("heading_2", "议题"));
+            Heading(c.Label("讨论事项"));
+            var n = 0;
             foreach (var t in c.Topics)
             {
-                blocks.Add(Block("heading_3", t.Title));
+                blocks.Add(Block("heading_3", $"（{Numeral(++n)}）{t.Title}{(t.At.Length > 0 ? $"（{t.At}）" : "")}"));
                 if (t.Summary.Length > 0) blocks.AddRange(Paragraphs(t.Summary));
                 foreach (var p in t.Points) blocks.Add(Block("bulleted_list_item", p));
             }
         }
         foreach (var part in c.Parts)
         {
-            blocks.Add(Block("heading_2", part.Title));
-            foreach (var item in part.Items) blocks.Add(Block("bulleted_list_item", item));
+            Heading(part.Title);
+            foreach (var item in part.Items) blocks.Add(Block("numbered_list_item", item));
         }
         if (c.Todos.Count > 0)
         {
-            blocks.Add(Block("heading_2", "待办"));
-            foreach (var t in c.Todos)
+            Heading(c.Label("待办事项"));
+            var rows = new List<string[]> { new[] { c.Label("项次"), c.Label("事项"), c.Label("负责人"), c.Label("期限"), c.Label("状态") } };
+            rows.AddRange(c.Todos.Select((t, i) => new[]
             {
-                var todo = Block("to_do", t.Line());
-                todo.Json["to_do"]!["checked"] = t.Done;
-                blocks.Add(todo);
-            }
+                $"{i + 1}", t.Text, Or(t.Owner), Or(t.Due), c.Label(t.Done ? "已完成" : "未完成"),
+            }));
+            blocks.Add(Table(rows, headerRow: true, headerColumn: false));
         }
         if (c.Lines.Count > 0)
         {
-            var toggle = Block("toggle", $"逐字稿（{c.Lines.Count} 句）");
+            blocks.Add(new NotionBlock(new JsonObject { ["object"] = "block", ["type"] = "divider", ["divider"] = new JsonObject() }));
+            var toggle = Block("toggle", c.Label($"附件：逐字稿（{c.Lines.Count} 句）"));
             toggle.Children.AddRange(TranscriptBlocks(c.Lines));
             blocks.Add(toggle);
         }
         return blocks;
+
+        static string Or(string? s) => string.IsNullOrWhiteSpace(s) ? "—" : s.Trim();
+    }
+
+    /// 1 → 一, 12 → 十二, 30 → 三十 (up to 99; digits beyond).
+    public static string Numeral(int n)
+    {
+        const string digits = "零一二三四五六七八九";
+        if (n is < 1 or > 99) return n.ToString();
+        var (tens, ones) = (n / 10, n % 10);
+        return (tens > 1 ? digits[tens].ToString() : "") + (tens > 0 ? "十" : "") + (ones > 0 ? digits[ones].ToString() : "");
+    }
+
+    /// A table. Notion wants its first rows with it, at most MaxBlocksPerAppend; the rest are appended under it.
+    private static NotionBlock Table(IReadOnlyList<string[]> rows, bool headerRow, bool headerColumn)
+    {
+        static JsonObject Row(string[] cells) => new()
+        {
+            ["object"] = "block",
+            ["type"] = "table_row",
+            ["table_row"] = new JsonObject { ["cells"] = new JsonArray(cells.Select(x => (JsonNode)RichText(x)).ToArray()) },
+        };
+        var table = new NotionBlock(new JsonObject
+        {
+            ["object"] = "block",
+            ["type"] = "table",
+            ["table"] = new JsonObject
+            {
+                ["table_width"] = rows[0].Length,
+                ["has_column_header"] = headerRow,
+                ["has_row_header"] = headerColumn,
+                ["children"] = new JsonArray(rows.Take(MaxBlocksPerAppend).Select(r => (JsonNode)Row(r)).ToArray()),
+            },
+        });
+        table.Children.AddRange(rows.Skip(MaxBlocksPerAppend).Select(r => new NotionBlock(Row(r))));
+        return table;
     }
 
     /// The transcript as paragraphs of several lines each, so a long meeting takes a few dozen blocks, not thousands.
@@ -374,7 +467,7 @@ public sealed partial class NotionPublisher
         node?[name] is JsonValue v && v.TryGetValue<string>(out var s) ? s : null;
 }
 
-/// A block to append, with the blocks that go inside it (a toggle's).
+/// A block to append, with the blocks that go inside it (a toggle's, a long table's).
 public sealed record NotionBlock(JsonObject Json)
 {
     public List<NotionBlock> Children { get; } = [];

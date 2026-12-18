@@ -539,7 +539,7 @@ public sealed class CliCommands(ICliApp app)
             var snapshot = app.Store.Snapshot(s.Id) ?? s;
             var groupId = app.Store.GroupOf(s.Id);
             var groupName = app.Store.Groups.FirstOrDefault(g => g.Id == groupId)?.Name;
-            return (Publishing.PublishContent.From(snapshot, app.Settings.SpeakerDisplay, groupName), groupId);
+            return (Publishing.PublishContent.From(snapshot, app.Settings.SpeakerDisplay, groupName, app.Settings.TraditionalTranscriptOn), groupId);
         });
         var (ruleTargets, webhook) = await Ui(() => publisher.DefaultTargets(groupId));
         var targets = to switch

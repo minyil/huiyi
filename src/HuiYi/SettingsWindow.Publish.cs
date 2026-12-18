@@ -176,7 +176,7 @@ public partial class SettingsWindow
         }
         await NotionCall(sender, async n =>
         {
-            var id = await n.CreateDatabaseAsync(link);
+            var id = await n.CreateDatabaseAsync(link, model.Settings.TraditionalTranscriptOn);
             await Dispatcher.InvokeAsync(() =>
             {
                 Publish.NotionDatabaseId = id;
@@ -337,6 +337,7 @@ public partial class SettingsWindow
             DurationMinutes = 0,
             Speakers = [],
             Final = true,
+            Traditional = model.Settings.TraditionalTranscriptOn,
             Summary = L.T("这个频道会收到会议纪要和待办。"),
         };
         try

@@ -24,6 +24,7 @@ public sealed class PublishingTests : IDisposable
     {
         public List<(HttpMethod Method, string Path, JsonNode? Body, HttpRequestMessage Request)> Requests { get; } = [];
         public bool PageExists { get; set; }
+        public JsonObject? Database { get; set; }
         public int ExistingChildren { get; set; } = 3;
         private int blockSeq;
 
@@ -43,7 +44,7 @@ public sealed class PublishingTests : IDisposable
                         ? new JsonArray(new JsonObject { ["id"] = PageId, ["url"] = "https://www.notion.so/old" })
                         : new JsonArray(),
                 };
-            else if (path.StartsWith("/v1/databases/")) answer = new JsonObject { ["id"] = DbId };
+            else if (path.StartsWith("/v1/databases/")) answer = Database?.DeepClone() ?? new JsonObject { ["id"] = DbId };
             else if (path == "/v1/pages") answer = new JsonObject { ["id"] = PageId, ["url"] = "https://www.notion.so/new-page" };
             else if (path.StartsWith("/v1/pages/")) answer = new JsonObject { ["id"] = PageId, ["url"] = "https://www.notion.so/updated" };
             else if (path.EndsWith("/children") && request.Method == HttpMethod.Get)
@@ -146,7 +147,7 @@ public sealed class PublishingTests : IDisposable
 
         Assert.Equal(PageId, pageId);
         Assert.Equal("https://www.notion.so/new-page", url);
-        var query = handler.Requests[0];
+        var query = handler.Requests[1];
         Assert.Equal($"/v1/databases/{DbId}/query", query.Path);
         Assert.Equal("会译 ID", (string?)query.Body!["filter"]!["property"]);
         Assert.Equal(content.Id, (string?)query.Body["filter"]!["rich_text"]!["equals"]);
@@ -162,19 +163,84 @@ public sealed class PublishingTests : IDisposable
         Assert.Equal(["我", "张三"], p["发言人"]!["multi_select"]!.AsArray().Select(o => (string?)o!["name"]).ToList());
         Assert.DoesNotContain(handler.Requests, r => r.Method == HttpMethod.Delete || r.Path.StartsWith("/v1/pages/"));
 
-        // Body: summary, topics, decisions, to-dos as checkboxes (done from the to-do center), transcript in a toggle.
+        // Body: particulars, numbered sections, to-dos as a table (done from the to-do center), transcript in a toggle.
         var appended = handler.Requests.Where(r => r.Path == $"/v1/blocks/{PageId}/children").SelectMany(r => r.Body!["children"]!.AsArray()).ToList();
         var types = appended.Select(b => (string?)b!["type"]).ToList();
-        Assert.Contains("to_do", types);
+        Assert.Equal("table", types[0]);
         Assert.Equal("toggle", types[^1]);
-        var todos = appended.Where(b => (string?)b!["type"] == "to_do").ToList();
-        Assert.Equal(2, todos.Count);
-        Assert.False((bool)todos[0]!["to_do"]!["checked"]!);
-        Assert.True((bool)todos[1]!["to_do"]!["checked"]!);
+        Assert.Equal(["会议名称", "会议时间", "分组", "发言人", "记录状态"], Rows(appended[0]!).Select(r => r[0]).ToList());
+        Assert.Equal(
+        [
+            ["项次", "事项", "负责人", "期限", "状态"],
+            ["1", "修复网关超时配置", "张三", "周五", "未完成"],
+            ["2", "同步发布说明", "我", "—", "已完成"],
+        ], Rows(appended.Last(b => (string?)b!["type"] == "table")!));
         var headings = appended.Where(b => (string?)b!["type"] == "heading_2").Select(b => (string?)b!["heading_2"]!["rich_text"]![0]!["text"]!["content"]).ToList();
-        Assert.Equal(["摘要", "议题", "决议", "待办"], headings);
+        Assert.Equal(["一、会议摘要", "二、讨论事项", "三、决议", "四、待办事项"], headings);
         // The toggle's lines go under the toggle itself.
         Assert.Contains(handler.Requests, r => r.Path.StartsWith("/v1/blocks/new-") && r.Path.EndsWith("/children"));
+    }
+
+    private static List<string[]> Rows(JsonNode table) => table["table"]!["children"]!.AsArray()
+        .Select(r => r!["table_row"]!["cells"]!.AsArray().Select(c => (string)c![0]!["text"]!["content"]!).ToArray()).ToList();
+
+    [Fact]
+    public async Task TraditionalRenamesASimplifiedDatabaseOnceAndWritesNoSimplifiedLabel()
+    {
+        var session = Meeting();
+        session.VoiceNames = null;
+        session.Title = "和平港里長會議";
+        foreach (var l in session.Lines) { l.SrcLang = "zh"; l.Dst = null; }
+        session.Notes!.Summary = "发言人 1 說明里長的設備需求。";
+        var content = PublishContent.From(session, SpeakerDisplayMode.Name, null, traditional: true);
+        Assert.Equal("發言人 1 說明里長的設備需求。", content.Summary);
+        Assert.Equal("和平港里長會議", content.Title);
+        Assert.Contains("網關超時", content.Lines[0].Src);
+
+        var old = new JsonObject
+        {
+            ["id"] = DbId, ["title"] = new JsonArray(new JsonObject { ["plain_text"] = "会议记录" }),
+            ["properties"] = NotionPublisher.DatabaseSchema(),
+        };
+        var handler = new FakeHandler { PageExists = true, Database = old };
+        await new NotionPublisher("t", new HttpClient(handler)).PublishAsync(DbId, content);
+        var rename = handler.Requests[1];
+        Assert.Equal(HttpMethod.Patch, rename.Method);
+        Assert.Equal("會議記錄", (string?)rename.Body!["title"]![0]!["text"]!["content"]);
+        Assert.Equal("發言人", (string?)rename.Body["properties"]!["发言人"]!["name"]);
+        Assert.Equal("會譯 ID", (string?)handler.Requests[2].Body!["filter"]!["property"]);
+        var sent = string.Join("\n", handler.Requests.Skip(2).Select(r => r.Body?.ToJsonString(Json.Options)));
+        foreach (var simplified in new[] { "会", "议", "发", "办", "状态", "时", "项", "负责", "记录", "讨论" })
+            Assert.DoesNotContain(simplified, sent);
+
+        // Renamed already: nothing to rename, whichever script this computer writes.
+        var renamed = new JsonObject { ["id"] = DbId, ["properties"] = NotionPublisher.DatabaseSchema(traditional: true) };
+        foreach (var traditional in new[] { true, false })
+        {
+            handler = new FakeHandler { Database = renamed };
+            await new NotionPublisher("t", new HttpClient(handler)).PublishAsync(DbId,
+                PublishContent.From(session, SpeakerDisplayMode.Name, null, traditional));
+            Assert.DoesNotContain(handler.Requests, r => r.Method == HttpMethod.Patch && r.Path.StartsWith("/v1/databases/"));
+            Assert.Equal("會譯 ID", (string?)handler.Requests[1].Body!["filter"]!["property"]);
+        }
+    }
+
+    [Theory]
+    [InlineData(1, "一")]
+    [InlineData(10, "十")]
+    [InlineData(12, "十二")]
+    [InlineData(30, "三十")]
+    public void NumbersSectionsInChinese(int n, string expected) => Assert.Equal(expected, NotionPublisher.Numeral(n));
+
+    [Fact]
+    public void LongToDoTablesStayWithinNotionsLimit()
+    {
+        var session = Meeting();
+        session.Notes!.Sections = null;
+        session.Notes.Todos = Enumerable.Range(0, 150).Select(i => new NoteItem { Text = $"事项 {i}" }).ToList();
+        var table = NotionPublisher.Body(PublishContent.From(session, SpeakerDisplayMode.Name, null)).Last(b => (string?)b.Json["type"] == "table");
+        Assert.Equal(100, table.Json["table"]!["children"]!.AsArray().Count);
+        Assert.Equal(51, table.Children.Count);
     }
 
     [Fact]
