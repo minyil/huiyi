@@ -16,70 +16,125 @@ public static class WaveFormatExtensions
 }
 
 /// What the PC plays: WASAPI loopback on the default output device. Follows the default device
-/// when it changes (headphones plugged in) by restarting.
+/// when it changes by restarting. Windows ends a capture only when its device goes away: when
+/// headphones merely become the default, the old capture runs on in silence, so the default is
+/// also looked up every second and a half.
 public sealed class LoopbackSource : IAudioSource
 {
     public event Action<float[]>? Samples;
     public event Action<string>? Failed;
+    private const int MaxQuietFailures = 4;
+    private readonly object gate = new();
     private WasapiLoopbackCapture? capture;
-    private Resampler? resampler;
+    private string? deviceId;
+    private Timer? watch;
+    private int failures;
     private volatile bool running;
 
     public void Start()
     {
-        running = true;
-        Open();
+        lock (gate)
+        {
+            running = true;
+            failures = 0;
+            if (!Open()) failures = MaxQuietFailures + 1; // already reported
+            watch = new Timer(_ => FollowDefault(), null, 1500, 1500);
+        }
     }
 
-    private void Open()
+    /// Under the gate.
+    private bool Open(bool quiet = false)
     {
+        WasapiLoopbackCapture? opened = null;
         try
         {
-            capture = new WasapiLoopbackCapture();
-            var format = capture.WaveFormat;
-            resampler = new Resampler(format.SampleRate);
-            Log.Debug($"loopback: {format.SampleRate} Hz {format.Channels} ch {format.Encoding} on {new MMDeviceEnumerator().GetDefaultAudioEndpoint(DataFlow.Render, Role.Multimedia).FriendlyName}");
-            capture.DataAvailable += (_, e) =>
+            using var devices = new MMDeviceEnumerator();
+            var device = devices.GetDefaultAudioEndpoint(DataFlow.Render, Role.Multimedia);
+            var mine = opened = new WasapiLoopbackCapture(device);
+            var format = mine.WaveFormat;
+            var resampler = new Resampler(format.SampleRate);
+            Log.Debug($"loopback: {format.SampleRate} Hz {format.Channels} ch {format.Encoding} on {device.FriendlyName}");
+            mine.DataAvailable += (_, e) =>
             {
-                if (e.BytesRecorded == 0) return;
-                var mono = format.ToMonoFloat(e.Buffer, e.BytesRecorded);
-                Samples?.Invoke(resampler.Process(mono));
+                if (e.BytesRecorded == 0 || !ReferenceEquals(capture, mine)) return;
+                Samples?.Invoke(resampler.Process(format.ToMonoFloat(e.Buffer, e.BytesRecorded)));
             };
-            capture.RecordingStopped += (_, e) =>
+            mine.RecordingStopped += (_, e) =>
             {
                 if (e.Exception != null) Log.Debug($"loopback: stopped {e.Exception.Message}");
-                if (running)
-                {
-                    // Device change or an error: reopen on the (new) default device.
-                    Task.Delay(500).ContinueWith(_ => { if (running) Reopen(); });
-                }
+                // The device went away or failed: the next look opens the default one. A capture
+                // already replaced has nothing more to say.
+                if (ReferenceEquals(capture, mine)) deviceId = null;
             };
-            capture.StartRecording();
+            capture = mine;
+            deviceId = device.ID;
+            mine.StartRecording();
+            failures = 0;
+            return true;
         }
         catch (Exception e)
         {
             Log.Debug($"loopback: start failed {e.Message}");
-            Failed?.Invoke(L.T("无法采集系统声音：") + e.Message);
+            capture = null;
+            deviceId = null;
+            try { opened?.Dispose(); } catch { }
+            if (!quiet) Failed?.Invoke(L.T("无法采集系统声音：") + e.Message);
+            return false;
         }
     }
 
-    private void Reopen()
+    private void FollowDefault()
+    {
+        // A look still busy opening a device is enough; don't queue up behind it.
+        if (!Monitor.TryEnter(gate)) return;
+        WasapiLoopbackCapture? old;
+        try
+        {
+            if (!running) return;
+            string? now = null;
+            try
+            {
+                using var devices = new MMDeviceEnumerator();
+                if (devices.HasDefaultAudioEndpoint(DataFlow.Render, Role.Multimedia))
+                {
+                    using var device = devices.GetDefaultAudioEndpoint(DataFlow.Render, Role.Multimedia);
+                    now = device.ID;
+                }
+            }
+            catch (Exception e) { Log.Debug($"loopback: no default device ({e.GetType().Name})"); }
+            if (now == null || now == deviceId) return;
+            if (deviceId != null) Log.Debug("loopback: the default output changed, following it");
+            old = capture;
+            capture = null;
+            // A device just plugged in can refuse for a moment: say so only if it keeps failing.
+            if (!Open(quiet: failures != MaxQuietFailures)) failures++;
+        }
+        finally { Monitor.Exit(gate); }
+        Close(old);
+    }
+
+    /// Outside the gate: disposing waits for the capture thread.
+    private static void Close(WasapiLoopbackCapture? capture)
     {
         try { capture?.Dispose(); } catch { }
-        Open();
     }
 
     public void Stop()
     {
-        running = false;
-        try { capture?.StopRecording(); } catch { }
+        WasapiLoopbackCapture? old;
+        lock (gate)
+        {
+            running = false;
+            watch?.Dispose();
+            watch = null;
+            old = capture;
+            capture = null;
+            deviceId = null;
+        }
+        Close(old);
     }
 
-    public void Dispose()
-    {
-        Stop();
-        capture?.Dispose();
-    }
+    public void Dispose() => Stop();
 }
 
 /// The microphone (default capture device, or one chosen by endpoint id). The device is picked
