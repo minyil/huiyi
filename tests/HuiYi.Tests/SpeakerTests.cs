@@ -310,6 +310,14 @@ public class SpeakerTests
     }
 
     [Fact]
+    public void NamesReplaceNumberedSpeakersInTraditionalNotesToo()
+    {
+        var names = new Dictionary<int, string> { [1] = "王敏" };
+        Assert.Equal("王敏負責測試，發言人2確認", SpeakerLabels.FormatText("發言人1負責測試，發言人2確認", names, SpeakerDisplayMode.Name));
+        Assert.Equal("王敏", SpeakerLabels.FormatText("王敏（發言人 1）", names, SpeakerDisplayMode.Name));
+    }
+
+    [Fact]
     public void PerMeetingDisplayOverrideAffectsNotesAndExports()
     {
         var s = Named(new() { ["9"] = "何同学", ["4"] = "George" });

@@ -630,7 +630,8 @@ public static class SpeakerLabels
     public static string Label(int number, IReadOnlyDictionary<int, string> names, SpeakerDisplayMode mode = SpeakerDisplayMode.Name, Func<int, string>? numbered = null) =>
         Format(number, names.TryGetValue(number, out var n) ? n : null, mode, numbered);
 
-    private static readonly System.Text.RegularExpressions.Regex NumberedSpeaker = new(@"发言人\s?(\d+)");
+    // Notes written in Traditional Chinese say 發言人1.
+    private static readonly System.Text.RegularExpressions.Regex NumberedSpeaker = new(@"[发發]言人\s?(\d+)");
 
     /// "发言人1 说…" with the name given since: "测试 说…". Unnamed speakers stay as they are.
     public static string WithNames(string text, IReadOnlyDictionary<int, string> names) =>
@@ -663,9 +664,9 @@ public static class SpeakerLabels
             var asciiWord = name.All(c => c < 128 && (char.IsLetterOrDigit(c) || c is ' ' or '-' or '_' or '.'));
             var boundStart = asciiWord ? @"(?<![A-Za-z0-9_])" : "";
             var boundEnd = asciiWord ? @"(?![A-Za-z0-9_])" : "";
-            parts.Add($@"{boundStart}{esc}\s*[（(]\s*(?:发言人|Speaker)\s*{num}\s*[）)]");
+            parts.Add($@"{boundStart}{esc}\s*[（(]\s*(?:[发發]言人|Speaker)\s*{num}\s*[）)]");
         }
-        parts.Add(@"发言人\s?\d+");
+        parts.Add(@"[发發]言人\s?\d+");
         foreach (var (_, name) in valid.OrderByDescending(x => x.Name.Length))
         {
             var esc = System.Text.RegularExpressions.Regex.Escape(name);
@@ -679,7 +680,7 @@ public static class SpeakerLabels
         return pattern.Replace(text, m =>
         {
             var val = m.Value;
-            var numMatch = System.Text.RegularExpressions.Regex.Match(val, @"(?:发言人|Speaker)\s*(\d+)", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            var numMatch = System.Text.RegularExpressions.Regex.Match(val, @"(?:[发發]言人|Speaker)\s*(\d+)", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
             if (numMatch.Success && int.TryParse(numMatch.Groups[1].Value, out var n))
             {
                 if (byNumber.TryGetValue(n, out var mappedName))
