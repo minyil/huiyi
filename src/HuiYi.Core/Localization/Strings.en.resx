@@ -5817,4 +5817,19 @@ Merge misheard forms and keep the target translations and note if they conflict.
   <data name="演示文稿 (.pptx)" xml:space="preserve">
     <value>PowerPoint (.pptx)</value>
   </data>
+  <data name="中文逐字稿用繁体" xml:space="preserve">
+    <value>Write Chinese transcripts in Traditional characters</value>
+  </data>
+  <data name="只转换字形，不改用词。已录好的会议可在会议记录的「导出」菜单里转换。" xml:space="preserve">
+    <value>Only the characters change, not the words. Convert recorded meetings from the Export menu in the records window.</value>
+  </data>
+  <data name="把逐字稿转为繁体" xml:space="preserve">
+    <value>Convert transcript to Traditional Chinese</value>
+  </data>
+  <data name="已转为繁体，改了 {0} 句" xml:space="preserve">
+    <value>Converted to Traditional; {0} lines changed</value>
+  </data>
+  <data name="逐字稿已经是繁体" xml:space="preserve">
+    <value>The transcript is already in Traditional Chinese</value>
+  </data>
 </root>

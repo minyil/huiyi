@@ -5817,4 +5817,19 @@ D:\Apps\HuiYi など、別の場所を選んでください。</value>
   <data name="演示文稿 (.pptx)" xml:space="preserve">
     <value>PowerPoint (.pptx)</value>
   </data>
+  <data name="中文逐字稿用繁体" xml:space="preserve">
+    <value>中国語の文字起こしを繁体字で表示</value>
+  </data>
+  <data name="只转换字形，不改用词。已录好的会议可在会议记录的「导出」菜单里转换。" xml:space="preserve">
+    <value>字体だけを変換し、語句は変えません。録音済みの会議は会議記録の「エクスポート」メニューから変換できます。</value>
+  </data>
+  <data name="把逐字稿转为繁体" xml:space="preserve">
+    <value>文字起こしを繁体字に変換</value>
+  </data>
+  <data name="已转为繁体，改了 {0} 句" xml:space="preserve">
+    <value>繁体字に変換しました（{0} 行）</value>
+  </data>
+  <data name="逐字稿已经是繁体" xml:space="preserve">
+    <value>文字起こしはすでに繁体字です</value>
+  </data>
 </root>

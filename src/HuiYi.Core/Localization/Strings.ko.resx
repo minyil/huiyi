@@ -5817,4 +5817,19 @@ D:\Apps\HuiYi 등 다른 위치를 선택하세요.</value>
   <data name="演示文稿 (.pptx)" xml:space="preserve">
     <value>PowerPoint (.pptx)</value>
   </data>
+  <data name="中文逐字稿用繁体" xml:space="preserve">
+    <value>중국어 기록을 번체로 표시</value>
+  </data>
+  <data name="只转换字形，不改用词。已录好的会议可在会议记录的「导出」菜单里转换。" xml:space="preserve">
+    <value>글자만 바꾸고 단어는 바꾸지 않습니다. 이미 기록된 회의는 회의 기록의 "내보내기" 메뉴에서 변환할 수 있습니다.</value>
+  </data>
+  <data name="把逐字稿转为繁体" xml:space="preserve">
+    <value>기록을 번체로 변환</value>
+  </data>
+  <data name="已转为繁体，改了 {0} 句" xml:space="preserve">
+    <value>번체로 변환했습니다({0}개 문장)</value>
+  </data>
+  <data name="逐字稿已经是繁体" xml:space="preserve">
+    <value>이미 번체로 되어 있습니다</value>
+  </data>
 </root>

@@ -42,6 +42,7 @@ public sealed partial class AppModel
             var session = await Task.Run(() => WindowsMediaImport.Recognize(path, Recognizer!, Models,
                 Settings.SpeakerVoices, progress, ct, tempWav, remote ? null : ffmpegConsent, ffmpegStages));
             if (title != null) session.Title = title;
+            if (Settings.TraditionalTranscriptOn) ChineseScript.ToTraditional(session);
             session.TemplateId = Settings.DefaultTemplateId;
             ct.ThrowIfCancellationRequested();
             var id = await Task.Run(() => Store.Import(session));

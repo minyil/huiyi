@@ -5817,4 +5817,19 @@
   <data name="演示文稿 (.pptx)" xml:space="preserve">
     <value>簡報 (.pptx)</value>
   </data>
+  <data name="中文逐字稿用繁体" xml:space="preserve">
+    <value>中文逐字稿用繁體</value>
+  </data>
+  <data name="只转换字形，不改用词。已录好的会议可在会议记录的「导出」菜单里转换。" xml:space="preserve">
+    <value>只轉換字形，不改用詞。已錄好的會議可在會議記錄的「匯出」選單裡轉換。</value>
+  </data>
+  <data name="把逐字稿转为繁体" xml:space="preserve">
+    <value>把逐字稿轉為繁體</value>
+  </data>
+  <data name="已转为繁体，改了 {0} 句" xml:space="preserve">
+    <value>已轉為繁體，改了 {0} 句</value>
+  </data>
+  <data name="逐字稿已经是繁体" xml:space="preserve">
+    <value>逐字稿已經是繁體</value>
+  </data>
 </root>

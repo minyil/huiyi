@@ -492,7 +492,7 @@ public sealed class MeetingController
                         var line = k == 0 ? l : new TranscriptLine { Id = Guid.NewGuid().ToString("N")[..12], Speaker = "them" };
                         line.T = p.Start;
                         line.End = p.End;
-                        line.Src = p.Text;
+                        line.Src = WritesTraditional(p.Lang) ? ChineseScript.ToTraditional(p.Text, l.Fixes?.Select(f => f.To)) : p.Text;
                         line.SrcLang = p.Lang;
                         line.DstLang = TargetFor(p.Lang);
                         line.Dst = null;
@@ -611,8 +611,11 @@ public sealed class MeetingController
 
     // MARK: Listening
 
+    private bool WritesTraditional(string lang) => settings.TraditionalTranscriptOn && ChineseScript.IsChinese(lang);
+
     private void OnPartial(string text, string lang, int inputEpoch)
     {
+        if (WritesTraditional(lang)) text = ChineseScript.ToTraditional(text);
         int epoch;
         string shown;
         lock (gate)
@@ -694,6 +697,13 @@ public sealed class MeetingController
     {
         var id = SessionId;
         if (id == null) return;
+        // Here, after the glossary (which matches either script) and before anything keeps the text,
+        // so the line, its corrections, the AI check and the refinement all speak of the same words.
+        if (WritesTraditional(seg.Lang))
+        {
+            var (text, fixes) = ChineseScript.ToTraditional(seg.Text, seg.Fixes);
+            seg = seg with { Text = text, Fixes = fixes };
+        }
         endWatch?.Heard(DateTime.Now);
         // Never store "auto" (returned by multilingual Whisper on pure Latin text) as TheirLanguage,
         // or speak-back's auto target would try to find a non-existent "auto" TTS voice (Issue #19).
@@ -915,11 +925,13 @@ public sealed class MeetingController
                 if (refined == null || string.IsNullOrWhiteSpace(refined.Text)) return;
 
                 var cleanRefined = refined.Text.Trim();
+                var refinedFixes = LineFix.Kept(refined.Fixes, cleanRefined);
+                if (WritesTraditional(refined.Lang))
+                    (cleanRefined, refinedFixes) = ChineseScript.ToTraditional(cleanRefined, refinedFixes);
                 var cleanLocal = localSegmentText.Trim();
                 if (cleanRefined.Length == 0 || string.Equals(cleanRefined, cleanLocal, StringComparison.Ordinal))
                     return;
 
-                var refinedFixes = LineFix.Kept(refined.Fixes, cleanRefined);
                 var changed = false;
                 var langChanged = false;
                 string? updatedSrc = null;
@@ -1076,6 +1088,7 @@ public sealed class MeetingController
     {
         var id = SessionId;
         if (id == null) return;
+        if (WritesTraditional(srcLang)) src = ChineseScript.ToTraditional(src);
         var t = isResumedSession ? timeOffsetSeconds + listen.FedSeconds : ElapsedSeconds;
         var line = new TranscriptLine
         {

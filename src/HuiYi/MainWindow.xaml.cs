@@ -963,8 +963,25 @@ public partial class MainWindow : Window
         var meetingId = selected;
         slides.Click += (_, _) => new SlidesWindow(model, meetingId) { Owner = this }.ShowDialog();
         menu.Items.Add(slides);
+        if (model.Store.Get(meetingId)?.Lines.Any(l => ChineseScript.IsChinese(l.SrcLang)) == true)
+        {
+            var traditional = UiText.Bind(new MenuItem { IsEnabled = model.Meeting?.SessionId != meetingId },
+                ("Header", () => L.T("把逐字稿转为繁体")));
+            traditional.Click += (_, _) => MakeTraditional(meetingId);
+            menu.Items.Add(traditional);
+        }
         button.ContextMenu = menu;
         menu.IsOpen = true;
+    }
+
+    private void MakeTraditional(string meetingId)
+    {
+        var changed = 0;
+        model.Store.Mutate(meetingId, s => changed = ChineseScript.ToTraditional(s));
+        model.Store.SaveNow(meetingId);
+        Refresh();
+        ShowDetail(meetingId, keepTab: true);
+        model.Say(changed > 0 ? L.F("已转为繁体，改了 {0} 句", changed) : L.T("逐字稿已经是繁体"));
     }
 
     private void ExportTo(string format)

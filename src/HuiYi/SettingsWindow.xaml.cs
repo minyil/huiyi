@@ -58,6 +58,7 @@ public partial class SettingsWindow : Window
         OpacitySlider.Value = opacityPct;
         UiText.Set(OpacityText, "Text", () => L.F("窗口不透明度  {0:0}%", OpacitySlider.Value));
         TranslateOn.IsChecked = s.TranslationOn;
+        TraditionalOn.IsChecked = s.TraditionalTranscriptOn;
         VoicesOn.IsChecked = s.SpeakerVoices;
         RedoOn.IsChecked = s.RedoSpeakers;
         FillSpeakerDisplay();
@@ -135,6 +136,7 @@ public partial class SettingsWindow : Window
             var was = loading;
             loading = true;
             TranslateOn.IsChecked = model.Settings.TranslationOn;
+            TraditionalOn.IsChecked = model.Settings.TraditionalTranscriptOn;
             loading = was;
             RenderModels();
             RenderSyncStatus();
@@ -278,6 +280,14 @@ public partial class SettingsWindow : Window
         RenderSyncFieldsForPreset();
         RenderSyncStatus();
         loading = wasLoading;
+    }
+
+    /// Saved on its own: until the user touches it, the switch follows the interface language.
+    private void Traditional_Changed(object sender, RoutedEventArgs e)
+    {
+        if (loading) return;
+        model.Settings.TraditionalTranscript = TraditionalOn.IsChecked == true;
+        model.SaveSettings();
     }
 
     private void Changed(object sender, RoutedEventArgs e)

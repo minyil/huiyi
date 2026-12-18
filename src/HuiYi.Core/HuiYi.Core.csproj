@@ -24,6 +24,8 @@
     <EmbeddedResource Include="Resources\pinyin.txt" LogicalName="HuiYi.pinyin.txt" />
     <!-- Traditional-to-Simplified character table (BYVoid/OpenCC TSCharacters, Apache-2.0) for Whisper Chinese transcripts. -->
     <EmbeddedResource Include="Resources\t2s.txt" LogicalName="HuiYi.t2s.txt" />
+    <!-- Simplified-to-Traditional phrases and characters, Taiwan forms (BYVoid/OpenCC STPhrases, STCharacters, TWVariants, Apache-2.0). -->
+    <EmbeddedResource Include="Resources\s2t.txt" LogicalName="HuiYi.s2t.txt" />
   </ItemGroup>
 
 </Project>

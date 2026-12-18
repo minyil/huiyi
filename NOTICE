@@ -24,3 +24,5 @@ Bundled data:
   src/HuiYi.Core/Resources/pinyin.txt (derived from pinyin.txt), used for the glossary's sound-alike matching.
 - OpenCC (BYVoid), Apache-2.0: the Traditional-to-Simplified character table in
   src/HuiYi.Core/Resources/t2s.txt (derived from TSCharacters.txt), used to normalize Whisper Chinese transcripts.
+  Also its Simplified-to-Traditional phrases and characters in src/HuiYi.Core/Resources/s2t.txt (STPhrases.txt and
+  STCharacters.txt merged, TWVariants.txt applied; 臺 written 台 and the surname 范 kept), used for transcripts in Traditional Chinese.

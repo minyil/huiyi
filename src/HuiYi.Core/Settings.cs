@@ -59,6 +59,11 @@ public sealed class AppSettings
     /// Translate the subtitles. Off by default: many meetings only need the words and the notes,
     /// and with it off nothing is sent to a translator.
     public bool TranslationOn { get; set; }
+    /// Write Chinese transcripts in Traditional characters. Null until the user picks: then it
+    /// follows the interface language.
+    public bool? TraditionalTranscript { get; set; }
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool TraditionalTranscriptOn => TraditionalTranscript ?? Localization.L.Language == "zh-TW";
     /// The free translator for the line being said (and whole lines without an AI service):
     /// "auto" or an engine id from MachineTranslators.
     public string MachineTranslator { get; set; } = MachineTranslators.Auto;

@@ -834,8 +834,10 @@ public static class SpeakerNameGuess
     public static bool MatchesKeyword(string text, IReadOnlyList<string> keywords)
     {
         if (string.IsNullOrWhiteSpace(text) || keywords.Count == 0) return false;
+        // Cues and transcript may each be in either Chinese script (有请 / 有請).
+        var plain = HeardText.ToSimplified(text);
         foreach (var kw in keywords)
-            if (kw.Length > 0 && text.Contains(kw, StringComparison.OrdinalIgnoreCase)) return true;
+            if (kw.Length > 0 && plain.Contains(HeardText.ToSimplified(kw), StringComparison.OrdinalIgnoreCase)) return true;
         return false;
     }
 

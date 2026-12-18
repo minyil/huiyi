@@ -118,6 +118,11 @@
                                     <TextBlock x:Name="RemoteAsrStatus" VerticalAlignment="Center" Margin="12,0,0,0" FontSize="12" Foreground="{DynamicResource Muted}" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </StackPanel>
+                            <DockPanel Style="{StaticResource Row}" Margin="0,12,0,0">
+                                <CheckBox x:Name="TraditionalOn" DockPanel.Dock="Right" Style="{StaticResource Switch}" Checked="Traditional_Changed" Unchecked="Traditional_Changed"/>
+                                <TextBlock Text="{local:Loc Key='中文逐字稿用繁体'}" VerticalAlignment="Center"/>
+                            </DockPanel>
+                            <TextBlock Style="{StaticResource Helper}" TextWrapping="Wrap" Text="{local:Loc Key='只转换字形，不改用词。已录好的会议可在会议记录的「导出」菜单里转换。'}"/>
                         </StackPanel>
                     </Border>
                     <Border Style="{StaticResource Panel}">
