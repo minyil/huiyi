@@ -2355,17 +2355,18 @@ public sealed partial class SessionDetailActivity : AppCompatActivity
         {
             var title = LocalizedDisplayTitle(snapshot);
             var defaultDisplay = Model.Settings.SpeakerDisplay;
+            var (traditional, groupName) = (Model.Settings.TraditionalTranscriptOn, Model.Store.GroupNameOf(sessionId));
             var (ext, mimeType, bytes) = await Task.Run(() => format switch
             {
-                ExportFormat.Docx => ("docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", WordExport.Create(snapshot, defaultDisplay)),
-                ExportFormat.Markdown => ("md", "text/markdown", Encoding.UTF8.GetBytes(TranscriptExport.Markdown(snapshot, defaultDisplay))),
-                ExportFormat.Text => ("txt", "text/plain", Encoding.UTF8.GetBytes(TranscriptExport.Markdown(snapshot, defaultDisplay))),
+                ExportFormat.Docx => ("docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", WordExport.Create(snapshot, defaultDisplay, traditional, groupName)),
+                ExportFormat.Markdown => ("md", "text/markdown", Encoding.UTF8.GetBytes(TranscriptExport.Markdown(snapshot, defaultDisplay, traditional, groupName))),
+                ExportFormat.Text => ("txt", "text/plain", Encoding.UTF8.GetBytes(TranscriptExport.Markdown(snapshot, defaultDisplay, traditional, groupName))),
                 ExportFormat.SrtBilingual => ("srt", "application/x-subrip", Encoding.UTF8.GetBytes(TranscriptExport.Srt(snapshot, TranscriptExport.SubtitleTrack.Bilingual, false, defaultDisplay))),
                 ExportFormat.SrtSource => ("srt", "application/x-subrip", Encoding.UTF8.GetBytes(TranscriptExport.Srt(snapshot, TranscriptExport.SubtitleTrack.SourceOnly, false, defaultDisplay))),
                 ExportFormat.VttBilingual => ("vtt", "text/vtt", Encoding.UTF8.GetBytes(TranscriptExport.Vtt(snapshot, TranscriptExport.SubtitleTrack.Bilingual, false, defaultDisplay))),
                 ExportFormat.Zip => ("zip", "application/zip", SessionPackage.ExportZip(snapshot)),
-                ExportFormat.CleanedMarkdown => ("md", "text/markdown", Encoding.UTF8.GetBytes(TranscriptExport.Cleaned(snapshot, defaultDisplay, markdown: true))),
-                ExportFormat.CleanedText => ("txt", "text/plain", Encoding.UTF8.GetBytes(TranscriptExport.Cleaned(snapshot, defaultDisplay, markdown: false))),
+                ExportFormat.CleanedMarkdown => ("md", "text/markdown", Encoding.UTF8.GetBytes(TranscriptExport.Cleaned(snapshot, defaultDisplay, markdown: true, traditional))),
+                ExportFormat.CleanedText => ("txt", "text/plain", Encoding.UTF8.GetBytes(TranscriptExport.Cleaned(snapshot, defaultDisplay, markdown: false, traditional))),
                 _ => throw new ArgumentOutOfRangeException(nameof(format)),
             });
 

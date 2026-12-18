@@ -226,7 +226,7 @@ public sealed partial class NotionPublisher
         blocks.Add(Table(info, headerRow: false, headerColumn: true));
 
         var section = 0;
-        void Heading(string title) => blocks.Add(Block("heading_2", $"{Numeral(++section)}、{title}"));
+        void Heading(string title) => blocks.Add(Block("heading_2", $"{MeetingMinutes.Numeral(++section)}、{title}"));
         if (c.Summary.Length > 0)
         {
             Heading(c.Label("会议摘要"));
@@ -238,7 +238,7 @@ public sealed partial class NotionPublisher
             var n = 0;
             foreach (var t in c.Topics)
             {
-                blocks.Add(Block("heading_3", $"（{Numeral(++n)}）{t.Title}{(t.At.Length > 0 ? $"（{t.At}）" : "")}"));
+                blocks.Add(Block("heading_3", $"（{MeetingMinutes.Numeral(++n)}）{t.Title}{(t.At.Length > 0 ? $"（{t.At}）" : "")}"));
                 if (t.Summary.Length > 0) blocks.AddRange(Paragraphs(t.Summary));
                 foreach (var p in t.Points) blocks.Add(Block("bulleted_list_item", p));
             }
@@ -268,15 +268,6 @@ public sealed partial class NotionPublisher
         return blocks;
 
         static string Or(string? s) => string.IsNullOrWhiteSpace(s) ? "—" : s.Trim();
-    }
-
-    /// 1 → 一, 12 → 十二, 30 → 三十 (up to 99; digits beyond).
-    public static string Numeral(int n)
-    {
-        const string digits = "零一二三四五六七八九";
-        if (n is < 1 or > 99) return n.ToString();
-        var (tens, ones) = (n / 10, n % 10);
-        return (tens > 1 ? digits[tens].ToString() : "") + (tens > 0 ? "十" : "") + (ones > 0 ? digits[ones].ToString() : "");
     }
 
     /// A table. Notion wants its first rows with it, at most MaxBlocksPerAppend; the rest are appended under it.

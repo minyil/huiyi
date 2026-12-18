@@ -801,129 +801,107 @@ public static class TranscriptExport
         return s >= 3600 ? $"{s / 3600}:{s % 3600 / 60:00}:{s % 60:00}" : $"{s / 60:00}:{s % 60:00}";
     }
 
-    public static string Markdown(Session s, SpeakerDisplayMode defaultDisplay = SpeakerDisplayMode.Name)
+    /// The meeting as minutes (see MeetingMinutes), then my notes, screenshots, the 整理稿 and the transcript.
+    /// `traditional`: in Traditional characters (the transcript setting); `group`: the meeting's group, if any.
+    public static string Markdown(Session s, SpeakerDisplayMode defaultDisplay = SpeakerDisplayMode.Name, bool traditional = false, string? group = null)
     {
         var sb = new System.Text.StringBuilder();
         var start = s.StartedAt.ToLocalTime();
         var mode = SpeakerLabels.DisplayModeOf(s, defaultDisplay);
+        var names = SpeakerLabels.Names(s);
+        var script = new MeetingScript(s, names, traditional);
         // Every time is a real clock time: the meeting's start plus the seconds in.
         string At(double seconds) => NotesPrompt.ClockAt(start, seconds);
-        sb.AppendLine($"# {s.DisplayTitle}");
+        sb.AppendLine($"# {script.Text(s.DisplayTitle)}");
         sb.AppendLine();
-        var end = s.EndedAt?.ToLocalTime();
-        sb.AppendLine($"{NotesPrompt.When(start)}{(end != null ? $" – {end:HH:mm}" : "")} · 时长 {Clock(s.Duration.TotalSeconds)}");
-        sb.AppendLine();
-        if (s.Notes is { IsEmpty: false } written)
-        {
-            var n = SpeakerLabels.FormatNotes(written, SpeakerLabels.Names(s), mode);
-            sb.AppendLine("## 纪要");
-            sb.AppendLine();
-            if (n.Summary.Length > 0)
-            {
-                sb.AppendLine($"> {n.Summary}");
-                sb.AppendLine();
-            }
-            if (n.Topics.Count > 0)
-            {
-                sb.AppendLine("### 议题");
-                sb.AppendLine();
-                foreach (var t in n.Topics)
-                {
-                    sb.AppendLine($"**{At(t.Start)} {t.Title}**");
-                    if (!string.IsNullOrEmpty(t.Summary)) sb.AppendLine($"{t.Summary}");
-                    for (var i = 0; i < t.Points.Count; i++)
-                        sb.AppendLine($"- {t.Points[i]}{(t.PointTime(i) is { } pt ? $"（{At(pt)}）" : "")}");
-                    if (t.Fishbone is { } f)
-                    {
-                        sb.AppendLine($"- 原因分析：{f.Question}");
-                        foreach (var b in f.Branches) sb.AppendLine($"  - {b.Label}：{b.Detail}");
-                    }
-                    sb.AppendLine();
-                }
-            }
-            foreach (var part in n.Parts().Where(p => p.Items.Count > 0))
-            {
-                sb.AppendLine($"### {part.Title}");
-                sb.AppendLine();
-                if (part.Style == "todo")
-                {
-                    // To-dos read best as a table: what, who, by when.
-                    sb.AppendLine("| 事项 | 负责人 | 截止时间 |");
-                    sb.AppendLine("|---|---|---|");
-                    foreach (var i in part.Items) sb.AppendLine($"| {i.Text} | {i.Owner ?? "—"} | {i.Due ?? "—"} |");
-                }
-                else
-                {
-                    foreach (var i in part.Items)
-                    {
-                        var extra = new[] { i.Owner, i.Due }.Where(x => !string.IsNullOrEmpty(x)).ToList();
-                        sb.AppendLine($"- {i.Text}{(extra.Count > 0 ? $"（{string.Join("，", extra)}）" : "")}");
-                    }
-                }
-                sb.AppendLine();
-            }
-            if (n.Terms.Count > 0)
-            {
-                sb.AppendLine("### 人名与术语");
-                sb.AppendLine();
-                foreach (var t in NoteTerm.Ordered(n.Terms))
-                    sb.AppendLine($"- **{t.Name}** {t.Note}{(t.Heard.Count > 0 ? $"（识别成 {string.Join("、", t.Heard)}）" : "")}");
-                sb.AppendLine();
-            }
-        }
+        var notes = s.Notes is { IsEmpty: false } written ? SpeakerLabels.FormatNotes(written, names, mode) : null;
+        var speakers = MeetingMinutes.Speakers(s, names, mode).Select(script.Text).ToList();
+        AppendMinutes(sb, MeetingMinutes.Build(s, notes, speakers, group, script, script.Label));
         if (!string.IsNullOrWhiteSpace(s.UserNotes))
         {
-            sb.AppendLine("## 我的笔记");
+            sb.AppendLine("## " + script.Label("我的笔记"));
             sb.AppendLine();
             sb.AppendLine(s.UserNotes.Trim());
             sb.AppendLine();
         }
         if (s.Snapshots is { Count: > 0 })
         {
-            sb.AppendLine("## 会议截图");
+            sb.AppendLine("## " + script.Label("会议截图"));
             sb.AppendLine();
             foreach (var snap in s.Snapshots.OrderBy(x => x.T))
             {
                 sb.AppendLine($"- **{At(snap.T)}** `snapshots/{snap.FileName}`");
                 sb.AppendLine($"  ![{At(snap.T)}](snapshots/{snap.FileName})");
                 if (!string.IsNullOrWhiteSpace(snap.Caption))
-                    sb.AppendLine($"  > {snap.Caption.Replace("\n", "\n  > ")}");
+                    sb.AppendLine($"  > {script.Text(snap.Caption).Replace("\n", "\n  > ")}");
             }
             sb.AppendLine();
         }
         if (s.Cleaned is { Paragraphs.Count: > 0 })
         {
-            sb.AppendLine("## 整理稿");
+            sb.AppendLine("## " + script.Label("整理稿"));
             sb.AppendLine();
-            AppendCleaned(sb, s, mode, markdown: true);
+            AppendCleaned(sb, s, mode, markdown: true, script);
         }
-        sb.AppendLine("## 逐字稿");
+        sb.AppendLine("## " + script.Label("逐字稿"));
         sb.AppendLine();
         var numbers = SpeakerLabels.Numbers(s);
-        var names = SpeakerLabels.Names(s);
         foreach (var l in s.Lines)
         {
-            var who = SpeakerLabels.Who(l, numbers, names, mode);
+            var who = script.Text(SpeakerLabels.Who(l, numbers, names, mode));
             var star = l.Starred == true ? "★ " : "";
-            sb.AppendLine($"{star}**{At(l.T)} {who}** {l.Src}  ");
-            if (!string.IsNullOrEmpty(l.Dst)) sb.AppendLine($"> {l.Dst}");
+            sb.AppendLine($"{star}**{At(l.T)} {who}** {script.Source(l)}  ");
+            if (!string.IsNullOrEmpty(l.Dst)) sb.AppendLine($"> {script.Translation(l)}");
             sb.AppendLine();
         }
         return sb.ToString();
     }
 
+    private static void AppendMinutes(System.Text.StringBuilder sb, List<MinutesBlock> blocks)
+    {
+        for (var i = 0; i < blocks.Count; i++)
+        {
+            var b = blocks[i];
+            switch (b.Kind)
+            {
+                case MinutesKind.Table:
+                    // Markdown tables always have a heading row: the particulars' first one is the meeting's name.
+                    for (var r = 0; r < b.Rows!.Count; r++)
+                    {
+                        sb.AppendLine("| " + string.Join(" | ", b.Rows[r].Select((c, x) => !b.HeaderRow && x == 0 && r > 0 ? $"**{Cell(c)}**" : Cell(c))) + " |");
+                        if (r == 0) sb.AppendLine("|" + string.Concat(b.Rows[0].Select(_ => "---|")));
+                    }
+                    break;
+                case MinutesKind.Section: sb.AppendLine($"## {b.Text}"); break;
+                case MinutesKind.Topic: sb.AppendLine($"### {b.Text}"); break;
+                case MinutesKind.Bullet: sb.AppendLine($"- {b.Text}"); break;
+                case MinutesKind.SubBullet: sb.AppendLine($"  - {b.Text}"); break;
+                case MinutesKind.Numbered: sb.AppendLine($"{b.Number}. {b.Text}"); break;
+                default: sb.AppendLine(b.Text); break;
+            }
+            // Items of one list stay together; everything else stands apart.
+            if (i + 1 == blocks.Count || !IsItem(b.Kind) || !IsItem(blocks[i + 1].Kind)) sb.AppendLine();
+        }
+
+        static bool IsItem(MinutesKind k) => k is MinutesKind.Bullet or MinutesKind.SubBullet or MinutesKind.Numbered;
+        static string Cell(string s) => s.Replace("|", "\\|").Replace("\r\n", " ").Replace('\n', ' ');
+    }
+
     /// 整理稿 alone: Markdown, or plain text when `markdown` is false. Empty when none was written.
-    public static string Cleaned(Session s, SpeakerDisplayMode defaultDisplay = SpeakerDisplayMode.Name, bool markdown = true)
+    public static string Cleaned(Session s, SpeakerDisplayMode defaultDisplay = SpeakerDisplayMode.Name, bool markdown = true,
+        bool traditional = false)
     {
         var sb = new System.Text.StringBuilder();
         if (s.Cleaned is not { Paragraphs.Count: > 0 }) return "";
         var start = s.StartedAt.ToLocalTime();
+        var script = new MeetingScript(s, SpeakerLabels.Names(s), traditional);
+        var title = script.Text(s.DisplayTitle);
         var end = s.EndedAt?.ToLocalTime();
-        sb.AppendLine(markdown ? $"# {s.DisplayTitle} · 整理稿" : $"{s.DisplayTitle} · 整理稿");
+        sb.AppendLine((markdown ? "# " : "") + title + " · " + script.Label("整理稿"));
         sb.AppendLine();
-        sb.AppendLine($"{NotesPrompt.When(start)}{(end != null ? $" – {end:HH:mm}" : "")} · 时长 {Clock(s.Duration.TotalSeconds)}");
+        sb.AppendLine(script.Label($"{NotesPrompt.When(start)}{(end != null ? $" – {end:HH:mm}" : "")} · 时长 {Clock(s.Duration.TotalSeconds)}"));
         sb.AppendLine();
-        AppendCleaned(sb, s, SpeakerLabels.DisplayModeOf(s, defaultDisplay), markdown);
+        AppendCleaned(sb, s, SpeakerLabels.DisplayModeOf(s, defaultDisplay), markdown, script);
         return sb.ToString();
     }
 
@@ -935,20 +913,24 @@ public static class TranscriptExport
         return first == null ? (fallbackLabel ?? "发言人") : SpeakerLabels.Who(first, numbers, names, mode, numbered, meLabel, fallbackLabel);
     }
 
-    private static void AppendCleaned(System.Text.StringBuilder sb, Session s, SpeakerDisplayMode mode, bool markdown)
+    private static void AppendCleaned(System.Text.StringBuilder sb, Session s, SpeakerDisplayMode mode, bool markdown, MeetingScript script)
     {
         var start = s.StartedAt.ToLocalTime();
         var numbers = SpeakerLabels.Numbers(s);
         var names = SpeakerLabels.Names(s);
+        var chineseLines = s.Lines.Where(l => ChineseScript.IsChinese(l.SrcLang)).Select(l => l.Id).ToHashSet();
         foreach (var p in s.Cleaned!.Paragraphs)
         {
-            var who = CleanedWho(s, p, numbers, names, mode);
+            var who = script.Text(CleanedWho(s, p, numbers, names, mode));
             var at = NotesPrompt.ClockAt(start, p.T);
+            // A Japanese paragraph shares characters with Simplified Chinese: leave it alone.
+            var chinese = p.Lines.Any(chineseLines.Contains);
+            string Said(string text) => chinese ? script.Text(text) : text;
             sb.AppendLine(markdown ? $"**{at} {who}**  " : $"[{at}] {who}");
-            sb.AppendLine(p.Text);
+            sb.AppendLine(Said(p.Text));
             if (p.Flags is { Count: > 0 } flags)
                 foreach (var f in flags)
-                    sb.AppendLine(markdown ? $"> 待确认：{f.Text}{(f.Note.Length > 0 ? $" — {f.Note}" : "")}" : $"  待确认：{f.Text}{(f.Note.Length > 0 ? $" — {f.Note}" : "")}");
+                    sb.AppendLine((markdown ? "> " : "  ") + script.Label("待确认") + $"：{Said(f.Text)}{(f.Note.Length > 0 ? $" — {script.Text(f.Note)}" : "")}");
             sb.AppendLine();
         }
     }

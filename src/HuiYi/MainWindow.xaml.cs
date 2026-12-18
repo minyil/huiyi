@@ -1003,11 +1003,12 @@ public partial class MainWindow : Window
         var temporary = dlg.FileName + "." + Guid.NewGuid().ToString("N") + ".tmp";
         try
         {
+            var (traditional, groupName) = (model.Settings.TraditionalTranscriptOn, model.Store.GroupNameOf(s.Id));
             var utf8NoBom = new System.Text.UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
             switch (format)
             {
                 case "docx":
-                    File.WriteAllBytes(temporary, WordExport.Create(s, model.Settings.SpeakerDisplay));
+                    File.WriteAllBytes(temporary, WordExport.Create(s, model.Settings.SpeakerDisplay, traditional, groupName));
                     break;
                 case "srt-bilingual":
                     File.WriteAllText(temporary, TranscriptExport.Srt(s, TranscriptExport.SubtitleTrack.Bilingual, includeSpeaker: false, model.Settings.SpeakerDisplay), utf8NoBom);
@@ -1017,13 +1018,13 @@ public partial class MainWindow : Window
                     break;
                 case "cleaned-md":
                 case "cleaned-txt":
-                    File.WriteAllText(temporary, TranscriptExport.Cleaned(s, model.Settings.SpeakerDisplay, markdown: format == "cleaned-md"), utf8NoBom);
+                    File.WriteAllText(temporary, TranscriptExport.Cleaned(s, model.Settings.SpeakerDisplay, markdown: format == "cleaned-md", traditional), utf8NoBom);
                     break;
                 case "vtt-bilingual":
                     File.WriteAllText(temporary, TranscriptExport.Vtt(s, TranscriptExport.SubtitleTrack.Bilingual, includeSpeaker: false, model.Settings.SpeakerDisplay), utf8NoBom);
                     break;
                 default:
-                    File.WriteAllText(temporary, TranscriptExport.Markdown(s, model.Settings.SpeakerDisplay));
+                    File.WriteAllText(temporary, TranscriptExport.Markdown(s, model.Settings.SpeakerDisplay, traditional, groupName));
                     break;
             }
             File.Move(temporary, dlg.FileName, overwrite: true);

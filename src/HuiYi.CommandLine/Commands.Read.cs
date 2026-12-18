@@ -154,7 +154,7 @@ internal sealed partial class CliRun(CliParsed p, string roaming, string? dataGi
     {
         var s = Meeting(NeedPositional(0, "meeting id"));
         var format = TranscriptFormat(["md", "txt", "srt", "vtt", "json"], "txt");
-        StdOut.Write(CliFormat.Transcript(s, format));
+        StdOut.Write(CliFormat.Transcript(s, format, Traditional()));
         return 0;
     }
 
@@ -222,6 +222,13 @@ internal sealed partial class CliRun(CliParsed p, string roaming, string? dataGi
         return 0;
     }
 
+    /// The app's own choice (字幕 › 中文逐字稿用繁体), read from its settings: this process has no interface language set.
+    private static bool Traditional()
+    {
+        var settings = AppSettings.Load();
+        return settings.TraditionalTranscript ?? HuiYi.Localization.L.Resolve(settings.UiLanguage) == "zh-TW";
+    }
+
     private int Export()
     {
         var s = Meeting(NeedPositional(0, "meeting id"));
@@ -230,8 +237,8 @@ internal sealed partial class CliRun(CliParsed p, string roaming, string? dataGi
         if (!formats.Contains(format)) throw new ExitException(CliExitCodes.Usage, $"--format must be one of {string.Join(", ", formats)}");
         var target = p.Value("o") ?? throw new ExitException(CliExitCodes.Usage, "export needs -o PATH");
         byte[] bytes;
-        if (format == "docx") bytes = WordExport.Create(s);
-        else if (format == "md") bytes = new System.Text.UTF8Encoding(false).GetBytes(TranscriptExport.Markdown(s));
+        if (format == "docx") bytes = WordExport.Create(s, traditional: Traditional());
+        else if (format == "md") bytes = new System.Text.UTF8Encoding(false).GetBytes(TranscriptExport.Markdown(s, traditional: Traditional()));
         else bytes = new System.Text.UTF8Encoding(false).GetBytes(CliFormat.Transcript(s, format));
         var full = Path.GetFullPath(target);
         try

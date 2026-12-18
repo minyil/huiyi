@@ -5832,4 +5832,40 @@
   <data name="逐字稿已经是繁体" xml:space="preserve">
     <value>逐字稿已經是繁體</value>
   </data>
+  <data name="会议名称" xml:space="preserve">
+    <value>會議名稱</value>
+  </data>
+  <data name="会议时间" xml:space="preserve">
+    <value>會議時間</value>
+  </data>
+  <data name="记录状态" xml:space="preserve">
+    <value>記錄狀態</value>
+  </data>
+  <data name="会议摘要" xml:space="preserve">
+    <value>會議摘要</value>
+  </data>
+  <data name="讨论事项" xml:space="preserve">
+    <value>討論事項</value>
+  </data>
+  <data name="项次" xml:space="preserve">
+    <value>項次</value>
+  </data>
+  <data name="期限" xml:space="preserve">
+    <value>期限</value>
+  </data>
+  <data name="状态" xml:space="preserve">
+    <value>狀態</value>
+  </data>
+  <data name="未完成" xml:space="preserve">
+    <value>未完成</value>
+  </data>
+  <data name="定稿" xml:space="preserve">
+    <value>定稿</value>
+  </data>
+  <data name="会中草稿" xml:space="preserve">
+    <value>會中草稿</value>
+  </data>
+  <data name="分钟" xml:space="preserve">
+    <value>分鐘</value>
+  </data>
 </root>

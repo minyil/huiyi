@@ -22,11 +22,11 @@ public static class CliFormat
     public static string Json(object value) => JsonSerializer.Serialize(value, JsonOptions);
 
     /// A transcript as `txt`, `md`, `srt`, `vtt` or `json`.
-    public static string Transcript(Session s, string format)
+    public static string Transcript(Session s, string format, bool traditional = false)
     {
         switch (format.ToLowerInvariant())
         {
-            case "md": return TranscriptExport.Markdown(s);
+            case "md": return TranscriptExport.Markdown(s, traditional: traditional);
             case "srt": return TranscriptExport.Srt(s);
             case "vtt": return TranscriptExport.Vtt(s);
             case "json": return Json(TranscriptRows(s));

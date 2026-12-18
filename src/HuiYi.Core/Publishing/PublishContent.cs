@@ -1,10 +1,8 @@
-using System.Text.RegularExpressions;
-
 namespace HuiYi.Publishing;
 
 /// One meeting as it is published: names shown the way the Markdown and Word exports show them (the meeting's own
 /// speaker display, else the app's), so an anonymous meeting stays anonymous in Notion and Slack too.
-public sealed partial class PublishContent
+public sealed class PublishContent
 {
     public required string Id { get; init; }
     public required string Title { get; init; }
@@ -26,11 +24,7 @@ public sealed partial class PublishContent
 
     /// A fixed label in the script this meeting is published in.
     public string Label(string simplified) => Label(simplified, Traditional);
-    public static string Label(string simplified, bool traditional) =>
-        traditional ? ChineseScript.ToTraditional(simplified) : simplified;
-
-    [GeneratedRegex(@"[\u3040-\u30FF]")]
-    private static partial Regex KanaRx();
+    public static string Label(string simplified, bool traditional) => MeetingScript.Label(simplified, traditional);
 
     public static PublishContent From(Session s, SpeakerDisplayMode defaultDisplay, string? groupName, bool traditional = false)
     {
@@ -40,22 +34,9 @@ public sealed partial class PublishContent
         var start = s.StartedAt.ToLocalTime();
         string At(double seconds) => NotesPrompt.ClockAt(start, seconds);
 
-        // Words the user spelled stay as they are.
-        var keep = names.Values.Concat(s.Lines.SelectMany(l => l.Fixes ?? []).Select(f => f.To))
-            .Where(k => !string.IsNullOrEmpty(k)).Distinct().ToArray();
-        // Text already in Traditional is left alone (里長 would become 裡長), as is Japanese; only the app's own word
-        // for an unnamed speaker is put right inside it.
-        string T(string text)
-        {
-            if (!traditional || KanaRx().IsMatch(text)) return text;
-            return HeardText.ToSimplified(text) == text
-                ? ChineseScript.ToTraditional(text, keep)
-                : text.Replace("发言人", "發言人");
-        }
-
-        var speakers = new List<string>();
-        if (s.Lines.Any(l => l.Speaker == "me")) speakers.Add("我");
-        foreach (var n in numbers.Values.Distinct().Order()) speakers.Add(T(SpeakerLabels.Label(n, names, mode)));
+        var script = new MeetingScript(s, names, traditional);
+        string T(string text) => script.Text(text);
+        var speakers = MeetingMinutes.Speakers(s, names, mode).Select(T).ToList();
 
         var topics = new List<PublishTopic>();
         var parts = new List<PublishPart>();
@@ -92,8 +73,8 @@ public sealed partial class PublishContent
         var lines = s.Lines
             .Where(l => !string.IsNullOrWhiteSpace(l.Src))
             .Select(l => new PublishLine(At(l.T), T(SpeakerLabels.Who(l, numbers, names, mode)),
-                ChineseScript.IsChinese(l.SrcLang) ? T(l.Src.Trim()) : l.Src.Trim(),
-                string.IsNullOrWhiteSpace(l.Dst) ? null : ChineseScript.IsChinese(l.DstLang) ? T(l.Dst.Trim()) : l.Dst.Trim()))
+                script.Source(l).Trim(),
+                string.IsNullOrWhiteSpace(l.Dst) ? null : script.Translation(l)!.Trim()))
             .ToList();
 
         return new PublishContent

@@ -33,8 +33,11 @@ public sealed class WordExportTests
         Assert.Contains("Testing starts today.", body.InnerText);
         Assert.Contains("等待确认", body.InnerText);
         Assert.Contains("会意", body.InnerText);
-        Assert.Contains("王敏", body.Elements<Table>().Single().InnerText);
-        Assert.Equal(2, body.Elements<Table>().Single().Elements<TableRow>().Count());
+        // The meeting's particulars, then the to-dos.
+        Assert.Equal(2, body.Elements<Table>().Count());
+        Assert.Contains("王敏", body.Elements<Table>().First().InnerText);
+        Assert.Contains("王敏", body.Elements<Table>().Last().InnerText);
+        Assert.Equal(2, body.Elements<Table>().Last().Elements<TableRow>().Count());
         Assert.NotEmpty(body.Descendants<NumberingProperties>());
         Assert.Equal("Title", body.Elements<Paragraph>().First().ParagraphProperties!.ParagraphStyleId!.Val);
     }

@@ -5832,4 +5832,40 @@ D:\Apps\HuiYi など、別の場所を選んでください。</value>
   <data name="逐字稿已经是繁体" xml:space="preserve">
     <value>文字起こしはすでに繁体字です</value>
   </data>
+  <data name="会议名称" xml:space="preserve">
+    <value>会議名</value>
+  </data>
+  <data name="会议时间" xml:space="preserve">
+    <value>日時</value>
+  </data>
+  <data name="记录状态" xml:space="preserve">
+    <value>記録の状態</value>
+  </data>
+  <data name="会议摘要" xml:space="preserve">
+    <value>会議の要約</value>
+  </data>
+  <data name="讨论事项" xml:space="preserve">
+    <value>議事内容</value>
+  </data>
+  <data name="项次" xml:space="preserve">
+    <value>番号</value>
+  </data>
+  <data name="期限" xml:space="preserve">
+    <value>期限</value>
+  </data>
+  <data name="状态" xml:space="preserve">
+    <value>状態</value>
+  </data>
+  <data name="未完成" xml:space="preserve">
+    <value>未完了</value>
+  </data>
+  <data name="定稿" xml:space="preserve">
+    <value>確定版</value>
+  </data>
+  <data name="会中草稿" xml:space="preserve">
+    <value>会議中の下書き</value>
+  </data>
+  <data name="分钟" xml:space="preserve">
+    <value>分</value>
+  </data>
 </root>

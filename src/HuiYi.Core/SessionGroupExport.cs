@@ -5,6 +5,10 @@ namespace HuiYi;
 
 public sealed partial class SessionStore
 {
+    /// The name of the group a meeting is in; null when it is in none.
+    public string? GroupNameOf(string sessionId) =>
+        GroupOf(sessionId) is { } id ? Groups.FirstOrDefault(g => g.Id == id)?.Name : null;
+
     public string? GroupExportFolder(string groupId)
     {
         lock (gate) return organization.ExportFolders?.GetValueOrDefault(groupId);
@@ -37,7 +41,8 @@ public static class SessionGroupExport
 
     /// Export ownership is tracked in the local meeting folder, and the marker protects files
     /// users have put in place of a previously exported file. Neither is part of session.json.
-    public static bool TryWrite(Session session, string meetingFolder, string folder, SpeakerDisplayMode speakerDisplay)
+    public static bool TryWrite(Session session, string meetingFolder, string folder, SpeakerDisplayMode speakerDisplay,
+        bool traditional = false, string? group = null)
     {
         try
         {
@@ -66,7 +71,7 @@ public static class SessionGroupExport
                     target = Path.Combine(folder, $"{stem} ({n}).md");
             }
 
-            var markdown = marker + Environment.NewLine + Environment.NewLine + TranscriptExport.Markdown(session, speakerDisplay);
+            var markdown = marker + Environment.NewLine + Environment.NewLine + TranscriptExport.Markdown(session, speakerDisplay, traditional, group);
             // Rename in place first. A failure to write leaves the previous export intact.
             if (oldPath != null && oldPath != target)
             {

@@ -7,9 +7,17 @@ namespace HuiYi;
 
 public static class WordExport
 {
-    public static byte[] Create(Session session, SpeakerDisplayMode defaultDisplay = SpeakerDisplayMode.Name)
+    public static byte[] Create(Session session, SpeakerDisplayMode defaultDisplay = SpeakerDisplayMode.Name,
+        bool traditional = false, string? group = null)
     {
         var mode = SpeakerLabels.DisplayModeOf(session, defaultDisplay);
+        var names = SpeakerLabels.Names(session);
+        var script = new MeetingScript(session, names, traditional);
+        // The document's own words follow the interface language, and in Chinese the transcript's script.
+        var chinese = L.Language.StartsWith("zh", StringComparison.Ordinal);
+        string Label(string text) => chinese && traditional ? script.Label(text) : L.T(text);
+        string Numbered(int n) => chinese && traditional ? script.Label($"发言人 {n}") : L.F("发言人 {0}", n);
+        var font = traditional || L.Language == "zh-TW" ? "Microsoft JhengHei" : "Microsoft YaHei";
         using var stream = new MemoryStream();
         using (var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
         {
@@ -19,7 +27,7 @@ public static class WordExport
             main.AddNewPart<StyleDefinitionsPart>().Styles = new Styles(
                 new Style(new StyleName { Val = "Normal" },
                     new StyleParagraphProperties(new SpacingBetweenLines { After = "120", Line = "288", LineRule = LineSpacingRuleValues.Auto }),
-                    new StyleRunProperties(new RunFonts { Ascii = "Calibri", HighAnsi = "Calibri", EastAsia = "Microsoft YaHei" }, new FontSize { Val = "22" }))
+                    new StyleRunProperties(new RunFonts { Ascii = "Calibri", HighAnsi = "Calibri", EastAsia = font }, new FontSize { Val = "22" }))
                 { Type = StyleValues.Paragraph, StyleId = "Normal", Default = true },
                 HeadingStyle("Title", "32", null), HeadingStyle("Heading1", "28", 0), HeadingStyle("Heading2", "24", 1));
             main.AddNewPart<NumberingDefinitionsPart>().Numbering = new Numbering(
@@ -28,56 +36,24 @@ public static class WordExport
                     new ParagraphProperties(new Indentation { Left = "360", Hanging = "240" })) { LevelIndex = 0 }) { AbstractNumberId = 1 },
                 new NumberingInstance(new AbstractNumId { Val = 1 }) { NumberID = 1 });
 
-            body.Append(Paragraph(session.DisplayTitle, "Title"));
+            body.Append(Paragraph(script.Text(session.DisplayTitle), "Title"));
             var start = session.StartedAt.ToLocalTime();
             string At(double seconds) => NotesPrompt.ClockAt(start, seconds);
-            body.Append(Paragraph($"{start:yyyy-MM-dd HH:mm} · {L.T("时长")} {TranscriptExport.Clock(session.Duration.TotalSeconds)}"));
-            if (session.Notes is { IsEmpty: false } written)
-            {
-                var notes = SpeakerLabels.FormatNotes(written, SpeakerLabels.Names(session), mode, n => L.F("发言人 {0}", n));
-                body.Append(Paragraph(L.T("纪要"), "Heading1"));
-                if (notes.Summary.Length > 0) body.Append(Paragraph(notes.Summary));
-                foreach (var topic in notes.Topics)
-                {
-                    body.Append(Paragraph($"{At(topic.Start)} {topic.Title}", "Heading2"));
-                    if (!string.IsNullOrEmpty(topic.Summary)) body.Append(Paragraph(topic.Summary));
-                    for (var i = 0; i < topic.Points.Count; i++)
-                        body.Append(Bullet(topic.Points[i] + (topic.PointTime(i) is { } time ? $"（{At(time)}）" : "")));
-                    if (topic.Fishbone is { } fishbone)
-                    {
-                        body.Append(Paragraph(L.T("原因分析") + " · " + fishbone.Question));
-                        foreach (var branch in fishbone.Branches) body.Append(Bullet(branch.Label + " · " + branch.Detail));
-                    }
-                }
-                foreach (var section in notes.Parts().Where(p => p.Items.Count > 0))
-                {
-                    body.Append(Paragraph(section.Title, "Heading2"));
-                    if (section.Style == "todo") body.Append(TodoTable(section.Items));
-                    else foreach (var item in section.Items)
-                    {
-                        var extra = new[] { item.Owner, item.Due }.Where(x => !string.IsNullOrEmpty(x)).ToList();
-                        body.Append(Bullet(item.Text + (extra.Count > 0 ? $"（{string.Join("，", extra)}）" : "")));
-                    }
-                }
-                if (notes.Terms.Count > 0)
-                {
-                    body.Append(Paragraph(L.T("人名与术语"), "Heading2"));
-                    foreach (var term in NoteTerm.Ordered(notes.Terms))
-                        body.Append(Bullet(term.Name + " · " + term.Note + (term.Heard.Count > 0 ? $"（{L.T("识别成")} {string.Join("、", term.Heard)}）" : "")));
-                }
-            }
-            body.Append(Paragraph(L.T("逐字稿"), "Heading1"));
+            var notes = session.Notes is { IsEmpty: false } written ? SpeakerLabels.FormatNotes(written, names, mode, Numbered) : null;
+            var speakers = MeetingMinutes.Speakers(session, names, mode, Numbered, Label("我")).Select(script.Text).ToList();
+            foreach (var block in MeetingMinutes.Build(session, notes, speakers, group, script, Label, chinese))
+                body.Append(Render(block));
+            body.Append(Paragraph(Label("逐字稿"), "Heading1"));
             var numbers = SpeakerLabels.Numbers(session);
-            var names = SpeakerLabels.Names(session);
             foreach (var line in session.Lines)
             {
-                var who = SpeakerLabels.Who(line, numbers, names, mode, n => L.F("发言人 {0}", n), L.T("我"), L.T("发言人"));
+                var who = script.Text(SpeakerLabels.Who(line, numbers, names, mode, Numbered, Label("我"), Label("发言人")));
                 var paragraph = new Paragraph(new ParagraphProperties(new ParagraphStyleId { Val = "Normal" }),
                     new Run(new RunProperties(new Bold()), Text($"{At(line.T)} {who}  ")),
-                    TextRun(line.Src));
+                    TextRun(script.Source(line)));
                 if (!string.IsNullOrEmpty(line.Dst)) paragraph.ParagraphProperties!.Append(new KeepNext());
                 body.Append(paragraph);
-                if (!string.IsNullOrEmpty(line.Dst)) body.Append(Paragraph(line.Dst));
+                if (!string.IsNullOrEmpty(line.Dst)) body.Append(Paragraph(script.Translation(line)!));
             }
             body.Append(new SectionProperties(new PageSize { Width = 11906, Height = 16838 },
                 new PageMargin { Top = 1134, Right = 1134, Bottom = 1134, Left = 1134, Header = 567, Footer = 567, Gutter = 0 }));
@@ -118,8 +94,28 @@ public static class WordExport
         return paragraph;
     }
 
-    private static Table TodoTable(IReadOnlyList<NoteItem> items)
+    private static OpenXmlElement Render(MinutesBlock block) => block.Kind switch
     {
+        MinutesKind.Table => Table(block.Rows!, block.HeaderRow),
+        MinutesKind.Section => Paragraph(block.Text, "Heading1"),
+        MinutesKind.Topic => Paragraph(block.Text, "Heading2"),
+        MinutesKind.Bullet => Bullet(block.Text),
+        MinutesKind.SubBullet => Indented("– " + block.Text, "720", "240"),
+        MinutesKind.Numbered => Indented($"{block.Number}. {block.Text}", "360", "360"),
+        _ => Paragraph(block.Text),
+    };
+
+    private static Paragraph Indented(string value, string left, string hanging)
+    {
+        var paragraph = Paragraph(value);
+        paragraph.ParagraphProperties!.Append(new Indentation { Left = left, Hanging = hanging });
+        return paragraph;
+    }
+
+    /// The to-dos (five columns under a heading row), or the meeting's particulars (two, the first one its labels).
+    private static Table Table(IReadOnlyList<string[]> rows, bool headerRow)
+    {
+        string[] widths = headerRow ? ["700", "4200", "1500", "2200", "1000"] : ["1800", "7800"];
         var table = new Table(new TableProperties(new TableWidth { Width = "9600", Type = TableWidthUnitValues.Dxa },
             new TableBorders(new TopBorder { Val = BorderValues.Single, Size = 4, Color = "D5D9E3" },
                 new LeftBorder { Val = BorderValues.Single, Size = 4, Color = "D5D9E3" },
@@ -127,19 +123,20 @@ public static class WordExport
                 new RightBorder { Val = BorderValues.Single, Size = 4, Color = "D5D9E3" },
                 new InsideHorizontalBorder { Val = BorderValues.Single, Size = 4, Color = "D5D9E3" },
                 new InsideVerticalBorder { Val = BorderValues.Single, Size = 4, Color = "D5D9E3" })),
-            new TableGrid(new GridColumn { Width = "5200" }, new GridColumn { Width = "1600" }, new GridColumn { Width = "2800" }));
-        var header = TableRow([L.T("事项"), L.T("负责人"), L.T("截止时间")]);
-        header.PrependChild(new TableRowProperties(new TableHeader()));
-        foreach (var cell in header.Elements<TableCell>())
+            new TableGrid(widths.Select(w => new GridColumn { Width = w })));
+        for (var r = 0; r < rows.Count; r++)
         {
-            cell.TableCellProperties!.Append(new Shading { Fill = "ECEEFC", Val = ShadingPatternValues.Clear });
-            cell.Descendants<Run>().First().PrependChild(new RunProperties(new Bold()));
+            var row = new TableRow(rows[r].Select((value, i) => new TableCell(
+                new TableCellProperties(new TableCellWidth { Width = widths[i], Type = TableWidthUnitValues.Dxa }), Paragraph(value))));
+            if (headerRow && r == 0) row.PrependChild(new TableRowProperties(new TableHeader()));
+            foreach (var (cell, i) in row.Elements<TableCell>().Select((c, i) => (c, i)))
+            {
+                if (headerRow ? r > 0 : i > 0) continue;
+                cell.TableCellProperties!.Append(new Shading { Fill = "ECEEFC", Val = ShadingPatternValues.Clear });
+                cell.Descendants<Run>().First().PrependChild(new RunProperties(new Bold()));
+            }
+            table.Append(row);
         }
-        table.Append(header);
-        foreach (var item in items) table.Append(TableRow([item.Text, item.Owner ?? "—", item.Due ?? "—"]));
         return table;
     }
-
-    private static TableRow TableRow(string[] values) => new(values.Select((value, index) =>
-        new TableCell(new TableCellProperties(new TableCellWidth { Width = new[] { "5200", "1600", "2800" }[index], Type = TableWidthUnitValues.Dxa }), Paragraph(value))));
 }

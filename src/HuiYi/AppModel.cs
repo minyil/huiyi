@@ -604,9 +604,10 @@ public sealed partial class AppModel
         var group = Store.GroupOf(id);
         if (group == null || Store.GroupExportFolder(group) is not { } folder || Store.Snapshot(id) is not { EndedAt: not null } session)
             return Task.CompletedTask;
+        var groupName = Store.GroupNameOf(id);
         return Task.Run(() =>
         {
-            if (!SessionGroupExport.TryWrite(session, Store.SessionFolder(id), folder, SpeakerDisplayFor(session)))
+            if (!SessionGroupExport.TryWrite(session, Store.SessionFolder(id), folder, SpeakerDisplayFor(session), Settings.TraditionalTranscriptOn, groupName))
                 Ui(() => Toast?.Invoke(L.T("会议已保存，但自动导出失败。请检查分组绑定的文件夹。")));
         });
     }

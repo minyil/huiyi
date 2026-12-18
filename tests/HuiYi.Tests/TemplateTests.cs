@@ -99,10 +99,10 @@ public class TemplateTests
         var s = new Session { Id = "s", Title = "会议 11月4日 14:00", StartedAt = Start.ToUniversalTime(), EndedAt = Start.AddMinutes(30).ToUniversalTime(), Lines = Lines(), Notes = notes };
         var md = TranscriptExport.Markdown(s);
         Assert.Contains("2026年11月4日（周三）14:00 – 14:30", md);
-        Assert.Contains("**14:05 进度**", md);
+        Assert.Contains("### （一）进度（14:05）", md);
         Assert.Contains("- 登录模块（14:01）", md);
-        Assert.Contains("### 风险与问题", md);
-        Assert.Contains("| 修完登录 | 你 | 11月6日（周五） |", md);
+        Assert.Contains("## 三、风险与问题", md);
+        Assert.Contains("| 1 | 修完登录 | 你 | 11月6日（周五） | 未完成 |", md);
         Assert.Contains("**14:01 发言人** 登录模块周五前修完", md);
     }
 

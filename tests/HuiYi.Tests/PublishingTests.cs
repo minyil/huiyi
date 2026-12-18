@@ -230,7 +230,7 @@ public sealed class PublishingTests : IDisposable
     [InlineData(10, "十")]
     [InlineData(12, "十二")]
     [InlineData(30, "三十")]
-    public void NumbersSectionsInChinese(int n, string expected) => Assert.Equal(expected, NotionPublisher.Numeral(n));
+    public void NumbersSectionsInChinese(int n, string expected) => Assert.Equal(expected, MeetingMinutes.Numeral(n));
 
     [Fact]
     public void LongToDoTablesStayWithinNotionsLimit()

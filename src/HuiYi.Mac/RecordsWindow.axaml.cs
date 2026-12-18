@@ -907,15 +907,16 @@ public partial class RecordsWindow : Window
         {
             var utf8 = new System.Text.UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
             var display = model.Settings.SpeakerDisplay;
+            var (traditional, groupName) = (model.Settings.TraditionalTranscriptOn, model.Store.GroupNameOf(s.Id));
             switch (format)
             {
-                case "docx": await File.WriteAllBytesAsync(temporary, WordExport.Create(s, display)); break;
+                case "docx": await File.WriteAllBytesAsync(temporary, WordExport.Create(s, display, traditional, groupName)); break;
                 case "srt-bilingual": await File.WriteAllTextAsync(temporary, TranscriptExport.Srt(s, TranscriptExport.SubtitleTrack.Bilingual, includeSpeaker: false, display), utf8); break;
                 case "srt-source": await File.WriteAllTextAsync(temporary, TranscriptExport.Srt(s, TranscriptExport.SubtitleTrack.SourceOnly, includeSpeaker: false, display), utf8); break;
                 case "vtt-bilingual": await File.WriteAllTextAsync(temporary, TranscriptExport.Vtt(s, TranscriptExport.SubtitleTrack.Bilingual, includeSpeaker: false, display), utf8); break;
-                case "cleaned-md": await File.WriteAllTextAsync(temporary, TranscriptExport.Cleaned(s, display, markdown: true), utf8); break;
-                case "cleaned-txt": await File.WriteAllTextAsync(temporary, TranscriptExport.Cleaned(s, display, markdown: false), utf8); break;
-                default: await File.WriteAllTextAsync(temporary, TranscriptExport.Markdown(s, display)); break;
+                case "cleaned-md": await File.WriteAllTextAsync(temporary, TranscriptExport.Cleaned(s, display, markdown: true, traditional), utf8); break;
+                case "cleaned-txt": await File.WriteAllTextAsync(temporary, TranscriptExport.Cleaned(s, display, markdown: false, traditional), utf8); break;
+                default: await File.WriteAllTextAsync(temporary, TranscriptExport.Markdown(s, display, traditional, groupName)); break;
             }
             File.Move(temporary, path, overwrite: true);
             MacWindows.Reveal(path);
