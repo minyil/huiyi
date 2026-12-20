@@ -1,5 +1,7 @@
 using System.Reflection;
 using System.Text;
+using HuiYi.Agent;
+using ModelContextProtocol.Server;
 
 namespace HuiYi.CommandLine;
 
@@ -37,7 +39,7 @@ internal static class Program
             Console.Error.WriteLine(Help.General);
             return CliExitCodes.Usage;
         }
-        var known = ReadCommands.Contains(p.Command) || AppCommands.Contains(p.Command);
+        var known = p.Command == "mcp" || ReadCommands.Contains(p.Command) || AppCommands.Contains(p.Command);
         if (!known) return Fail(CliExitCodes.Usage, $"unknown command '{p.Command}' (try `huiyi help`)");
         if (p.Has("help"))
         {
@@ -57,6 +59,13 @@ internal static class Program
         };
         try
         {
+            if (p.Command == "mcp")
+            {
+                var tools = new AgentTools(roaming, AppLauncher.For(explicitFolder ? roaming : null));
+                await using var stdio = new StdioServerTransport("huiyi");
+                await McpHost.Run(stdio, tools, VersionText(), cts.Token);
+                return 0;
+            }
             var code = ReadCommands.Contains(p.Command) ? run.RunRead() : await run.RunApp(cts.Token);
             return StdOut.Closed ? 0 : code;
         }
@@ -66,7 +75,7 @@ internal static class Program
         }
         catch (OperationCanceledException)
         {
-            return p.Command == "follow" || StdOut.Closed ? 0 : CliExitCodes.Failed;
+            return p.Command is "follow" or "mcp" || StdOut.Closed ? 0 : CliExitCodes.Failed;
         }
     }
 
@@ -77,10 +86,12 @@ internal static class Program
         return p.Positional.Count == 1 ? p.Positional[0] : "";
     }
 
+    private static string VersionText() =>
+        (typeof(Program).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "0").Split('+')[0];
+
     private static int Version()
     {
-        var v = typeof(Program).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "0";
-        StdOut.Line("huiyi " + v.Split('+')[0]);
+        StdOut.Line("huiyi " + VersionText());
         return 0;
     }
 

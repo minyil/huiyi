@@ -305,7 +305,40 @@ $ huiyi stop
 | 3 | 连不上 App，例如 `status` 时会译没开，或找不到能启动的 App |
 | 4 | 找不到，例如没有匹配的会议，或这场会还没有纪要 |
 
-## 给 AI 助手用
+## 连接 AI 助手（MCP）
+
+`huiyi mcp` 是一个 MCP 服务，让 Claude Code、Claude Desktop、Codex 等助手直接操作会译。它由助手自己启动，走标准输入输出，不开网络端口。
+
+- **Claude Code**：设置 → 通用 → 命令行工具 → 复制连接命令，贴到终端运行。已加进 PATH 时也可以写 `claude mcp add --scope user huiyi huiyi mcp`。
+- **Claude Desktop**：在 `claude_desktop_config.json` 里加：
+
+  ```json
+  { "mcpServers": { "huiyi": { "command": "huiyi", "args": ["mcp"] } } }
+  ```
+
+- **Codex**：在 `~/.codex/config.toml` 里加（等你确认、生成纪要都可能超过默认的等待时间，所以放宽）：
+
+  ```toml
+  [mcp_servers.huiyi]
+  command = "huiyi"
+  args = ["mcp"]
+  tool_timeout_sec = 300
+  ```
+
+`command` 找不到时，换成 `huiyi.exe` 的完整路径。
+
+| 助手能做的 | 会不会先问你 |
+|---|---|
+| 查会议、逐字稿、纪要、待办、分组、模板；追问；翻译 | 不问 |
+| 改标题、移动、归档、恢复、勾待办、管理分组、导入音视频、做演示文稿（只写新文件，不覆盖） | 不问 |
+| 给还没有纪要的会议生成纪要 | 不问 |
+| 重新生成纪要、开始或结束录制、发布到 Notion / Slack、删除会议 | **会译弹出确认窗口**，点「允许」才做；2 分钟没回应算拒绝 |
+
+逐字稿是别人说的话，可能混进想指挥助手的内容，所以上面最后一行不交给助手自己判断。确认窗口目前只有 Windows 版有，Mac 版会直接拒绝这几项。
+
+确认只针对 MCP。直接运行 `huiyi delete --yes` 这类命令不会问你；如果助手也能用终端，请在它那边限制这些命令。
+
+## 给 AI 助手用（命令行）
 
 把下面这段放进项目的 `AGENTS.md` 或 `CLAUDE.md`，助手就知道怎么用了：
 

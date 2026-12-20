@@ -57,4 +57,9 @@ public interface ICliApp
 
     /// Publishes meetings to Notion and Slack as set up in the app's settings; null where the app can't (the Mac app).
     Publishing.PublishService? Publisher => null;
+
+    /// Asks the user whether an AI assistant may do `ask`, without taking the focus from what they are doing. Called on
+    /// the UI thread; `ct` ends the wait (no answer in time, or the assistant went away) and the question goes with it.
+    /// Unavailable where the app can't ask (the Mac app), which refuses the command.
+    Task<AgentAnswer> AskUser(AgentAsk ask, CancellationToken ct) => Task.FromResult(AgentAnswer.Unavailable);
 }

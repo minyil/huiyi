@@ -48,6 +48,11 @@ public static class Snapshot
         if (latest != null) Save(new SpeakersWindow(model, latest.Id), folder, "speakers");
         if (latest != null) Save(new AskMeetingWindow(model, latest.Id), folder, "ask-meeting");
         if (latest != null) Save(new SlidesWindow(model, latest.Id), folder, "slides");
+        Save(new AgentAskWindow(new(Cli.AgentAskKind.DeleteMeetings, "Claude Code",
+            model.Store.All.Select(s => s.DisplayTitle).ToList()), hidden: false), folder, "agent-delete");
+        Save(new AgentAskWindow(new(Cli.AgentAskKind.Publish, null, [latest?.DisplayTitle ?? ""], "Notion + Slack"), hidden: false),
+            folder, "agent-publish");
+        Save(new AgentAskWindow(new(Cli.AgentAskKind.StartListening, "Codex", []), hidden: false), folder, "agent-start");
         if (latest != null) Save(new ScratchpadWindow(latest, _ => { }), folder, "scratchpad");
         Save(StickyNotesWindow.ForSnapshot(preview: false), folder, "sticky-notes-edit");
         Save(StickyNotesWindow.ForSnapshot(preview: true), folder, "sticky-notes-preview");

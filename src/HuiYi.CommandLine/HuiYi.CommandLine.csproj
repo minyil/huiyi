@@ -21,6 +21,11 @@
     <ProjectReference Include="..\HuiYi.Core\HuiYi.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- `huiyi mcp`. The Core package alone: no hosting or web server, only the protocol over stdin and stdout. -->
+    <PackageReference Include="ModelContextProtocol.Core" Version="2.4.1" />
+  </ItemGroup>
+
   <!-- The CLI never recognizes speech, so it ships no recognizer. A direct PackageReference with ExcludeAssets does not
        help (the package still flows in through Core), so the sherpa-onnx and onnxruntime files are dropped from the
        publish list instead. -->

@@ -664,6 +664,14 @@
                                 <TextBlock x:Name="CliState" FontSize="13" VerticalAlignment="Center" TextWrapping="Wrap"/>
                             </DockPanel>
                             <TextBlock x:Name="CliHelp" Style="{StaticResource Helper}" TextWrapping="Wrap"/>
+                            <DockPanel Margin="0,14,0,0">
+                                <Button x:Name="McpBtn" DockPanel.Dock="Right" Style="{StaticResource Btn}" Click="Mcp_Click"
+                                        Content="{local:Loc Key='复制连接命令'}"/>
+                                <TextBlock x:Name="McpState" FontSize="13" VerticalAlignment="Center" TextWrapping="Wrap"
+                                           Text="{local:Loc Key='连接 AI 助手（MCP）'}"/>
+                            </DockPanel>
+                            <TextBlock Style="{StaticResource Helper}" TextWrapping="Wrap"
+                                       Text="{local:Loc Key='把命令贴到终端运行，Claude Code 就能查会议、整理记录。删除、发布和开始录制前都会先问你。'}"/>
                         </StackPanel>
                     </Border>
                     <Border Style="{StaticResource Panel}">

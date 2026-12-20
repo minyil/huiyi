@@ -5868,4 +5868,64 @@
   <data name="分钟" xml:space="preserve">
     <value>分钟</value>
   </data>
+  <data name="AI 助手请求确认" xml:space="preserve">
+    <value>AI 助手请求确认</value>
+  </data>
+  <data name="AI 助手" xml:space="preserve">
+    <value>AI 助手</value>
+  </data>
+  <data name="还有 {0} 场" xml:space="preserve">
+    <value>还有 {0} 场</value>
+  </data>
+  <data name="拒绝" xml:space="preserve">
+    <value>拒绝</value>
+  </data>
+  <data name="2 分钟内不回应视为拒绝" xml:space="preserve">
+    <value>2 分钟内不回应视为拒绝</value>
+  </data>
+  <data name="{0} 想删除 {1} 场会议" xml:space="preserve">
+    <value>{0} 想删除 {1} 场会议</value>
+  </data>
+  <data name="录音也会一起删除，无法恢复。" xml:space="preserve">
+    <value>录音也会一起删除，无法恢复。</value>
+  </data>
+  <data name="{0} 想开始记录会议" xml:space="preserve">
+    <value>{0} 想开始记录会议</value>
+  </data>
+  <data name="允许后会立即开始收听这台电脑的声音。" xml:space="preserve">
+    <value>允许后会立即开始收听这台电脑的声音。</value>
+  </data>
+  <data name="{0} 想接着记录这场会议" xml:space="preserve">
+    <value>{0} 想接着记录这场会议</value>
+  </data>
+  <data name="{0} 想结束正在进行的会议" xml:space="preserve">
+    <value>{0} 想结束正在进行的会议</value>
+  </data>
+  <data name="{0} 想发布到 {1}" xml:space="preserve">
+    <value>{0} 想发布到 {1}</value>
+  </data>
+  <data name="能看到那个页面或频道的人都会看到纪要和待办。" xml:space="preserve">
+    <value>能看到那个页面或频道的人都会看到纪要和待办。</value>
+  </data>
+  <data name="{0} 想重新生成纪要" xml:space="preserve">
+    <value>{0} 想重新生成纪要</value>
+  </data>
+  <data name="现有的纪要会被替换。" xml:space="preserve">
+    <value>现有的纪要会被替换。</value>
+  </data>
+  <data name="复制连接命令" xml:space="preserve">
+    <value>复制连接命令</value>
+  </data>
+  <data name="连接 AI 助手（MCP）" xml:space="preserve">
+    <value>连接 AI 助手（MCP）</value>
+  </data>
+  <data name="把命令贴到终端运行，Claude Code 就能查会议、整理记录。删除、发布和开始录制前都会先问你。" xml:space="preserve">
+    <value>把命令贴到终端运行，Claude Code 就能查会议、整理记录。删除、发布和开始录制前都会先问你。</value>
+  </data>
+  <data name="已复制，贴到终端运行即可" xml:space="preserve">
+    <value>已复制，贴到终端运行即可</value>
+  </data>
+  <data name="复制失败，请再试一次" xml:space="preserve">
+    <value>复制失败，请再试一次</value>
+  </data>
 </root>

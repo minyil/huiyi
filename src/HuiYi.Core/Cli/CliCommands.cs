@@ -17,7 +17,10 @@ namespace HuiYi.Cli;
 ///
 /// A request ends with one `result` or `error`: code 2 for an unknown command or a missing/invalid arg, 4 for an unknown
 /// meeting, group, template or to-do (ambiguous ids list their candidates), 1 for anything else that failed.
-public sealed class CliCommands(ICliApp app)
+///
+/// A command sent as `agent.<command>` comes from an AI assistant (`huiyi mcp`): what can't be undone or leaves the
+/// computer is asked of the user first (see CliCommands.Agent.cs).
+public sealed partial class CliCommands(ICliApp app)
 {
     /// How often `follow` checks whether recording stopped when no line comes.
     private static readonly TimeSpan FollowPoll = TimeSpan.FromMilliseconds(250);
@@ -35,9 +38,16 @@ public sealed class CliCommands(ICliApp app)
         CliMessage end;
         try
         {
-            var result = await Dispatch(r.Command, new CliArgs(r.Args ?? []), send, ct);
+            var command = r.Command;
+            var args = new CliArgs(r.Args ?? []);
+            if (command.StartsWith(AgentPrefix, StringComparison.Ordinal))
+            {
+                command = command[AgentPrefix.Length..];
+                args = await AskForAgent(command, args, ct);
+            }
+            var result = await Dispatch(command, args, send, ct);
             // The tool reads the data folder directly: what a command changed is on disk before it gets its answer.
-            if (Writes.Contains(r.Command)) await Ui(() => { app.Store.Flush(); return true; });
+            if (Writes.Contains(command)) await Ui(() => { app.Store.Flush(); return true; });
             end = CliMessage.Result(result);
         }
         catch (CliFail f)
@@ -647,6 +657,10 @@ internal sealed class CliArgs(Dictionary<string, JsonElement> args)
 {
     private JsonElement? Get(string name) =>
         args.TryGetValue(name, out var v) && v.ValueKind is not (JsonValueKind.Null or JsonValueKind.Undefined) ? v : null;
+
+    /// The same options with one set to `value`.
+    public CliArgs With(string name, object? value) =>
+        new(new Dictionary<string, JsonElement>(args) { [name] = JsonSerializer.SerializeToElement(value) });
 
     /// True when the option was given at all (even as null or "").
     public bool Has(string name) => args.ContainsKey(name);

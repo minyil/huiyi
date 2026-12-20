@@ -95,6 +95,16 @@ internal sealed class FakeCliApp : ICliApp, IDisposable
         });
     }
 
+    /// What the user was asked on behalf of an assistant, and what they answer (Unavailable, like the Mac app, until set).
+    public List<AgentAsk> Asked { get; } = [];
+    public Func<AgentAsk, CancellationToken, Task<AgentAnswer>> Answer { get; set; } = (_, _) => Task.FromResult(AgentAnswer.Unavailable);
+
+    public Task<AgentAnswer> AskUser(AgentAsk ask, CancellationToken ct)
+    {
+        Asked.Add(ask);
+        return Answer(ask, ct);
+    }
+
     public Task DeleteMeetings(IReadOnlyList<string> ids)
     {
         if (ids.Any(id => id == Store.LiveId)) throw new InvalidOperationException("the live meeting cannot be deleted");

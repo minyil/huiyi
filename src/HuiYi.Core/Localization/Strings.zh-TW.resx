@@ -5868,4 +5868,64 @@
   <data name="分钟" xml:space="preserve">
     <value>分鐘</value>
   </data>
+  <data name="AI 助手请求确认" xml:space="preserve">
+    <value>AI 助理請求確認</value>
+  </data>
+  <data name="AI 助手" xml:space="preserve">
+    <value>AI 助理</value>
+  </data>
+  <data name="还有 {0} 场" xml:space="preserve">
+    <value>還有 {0} 場</value>
+  </data>
+  <data name="拒绝" xml:space="preserve">
+    <value>拒絕</value>
+  </data>
+  <data name="2 分钟内不回应视为拒绝" xml:space="preserve">
+    <value>2 分鐘內未回應視為拒絕</value>
+  </data>
+  <data name="{0} 想删除 {1} 场会议" xml:space="preserve">
+    <value>{0} 想刪除 {1} 場會議</value>
+  </data>
+  <data name="录音也会一起删除，无法恢复。" xml:space="preserve">
+    <value>錄音也會一併刪除，無法復原。</value>
+  </data>
+  <data name="{0} 想开始记录会议" xml:space="preserve">
+    <value>{0} 想開始記錄會議</value>
+  </data>
+  <data name="允许后会立即开始收听这台电脑的声音。" xml:space="preserve">
+    <value>允許後會立即開始收聽這台電腦的聲音。</value>
+  </data>
+  <data name="{0} 想接着记录这场会议" xml:space="preserve">
+    <value>{0} 想接續記錄這場會議</value>
+  </data>
+  <data name="{0} 想结束正在进行的会议" xml:space="preserve">
+    <value>{0} 想結束進行中的會議</value>
+  </data>
+  <data name="{0} 想发布到 {1}" xml:space="preserve">
+    <value>{0} 想發布到 {1}</value>
+  </data>
+  <data name="能看到那个页面或频道的人都会看到纪要和待办。" xml:space="preserve">
+    <value>看得到那個頁面或頻道的人，都會看到紀要和待辦。</value>
+  </data>
+  <data name="{0} 想重新生成纪要" xml:space="preserve">
+    <value>{0} 想重新產生紀要</value>
+  </data>
+  <data name="现有的纪要会被替换。" xml:space="preserve">
+    <value>現有的紀要會被取代。</value>
+  </data>
+  <data name="复制连接命令" xml:space="preserve">
+    <value>複製連線指令</value>
+  </data>
+  <data name="连接 AI 助手（MCP）" xml:space="preserve">
+    <value>連接 AI 助理（MCP）</value>
+  </data>
+  <data name="把命令贴到终端运行，Claude Code 就能查会议、整理记录。删除、发布和开始录制前都会先问你。" xml:space="preserve">
+    <value>把指令貼到終端機執行，Claude Code 就能查會議、整理記錄。刪除、發布和開始錄製前都會先問你。</value>
+  </data>
+  <data name="已复制，贴到终端运行即可" xml:space="preserve">
+    <value>已複製，貼到終端機執行即可</value>
+  </data>
+  <data name="复制失败，请再试一次" xml:space="preserve">
+    <value>複製失敗，請再試一次</value>
+  </data>
 </root>

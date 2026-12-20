@@ -5868,4 +5868,64 @@ D:\Apps\HuiYi 등 다른 위치를 선택하세요.</value>
   <data name="分钟" xml:space="preserve">
     <value>분</value>
   </data>
+  <data name="AI 助手请求确认" xml:space="preserve">
+    <value>AI 어시스턴트의 확인 요청</value>
+  </data>
+  <data name="AI 助手" xml:space="preserve">
+    <value>AI 어시스턴트</value>
+  </data>
+  <data name="还有 {0} 场" xml:space="preserve">
+    <value>외 {0}건</value>
+  </data>
+  <data name="拒绝" xml:space="preserve">
+    <value>거부</value>
+  </data>
+  <data name="2 分钟内不回应视为拒绝" xml:space="preserve">
+    <value>2분 안에 응답하지 않으면 거부로 처리됩니다</value>
+  </data>
+  <data name="{0} 想删除 {1} 场会议" xml:space="preserve">
+    <value>{0}이(가) 회의 {1}건을 삭제하려고 합니다</value>
+  </data>
+  <data name="录音也会一起删除，无法恢复。" xml:space="preserve">
+    <value>녹음도 함께 삭제되며 되돌릴 수 없습니다.</value>
+  </data>
+  <data name="{0} 想开始记录会议" xml:space="preserve">
+    <value>{0}이(가) 회의 기록을 시작하려고 합니다</value>
+  </data>
+  <data name="允许后会立即开始收听这台电脑的声音。" xml:space="preserve">
+    <value>허용하면 바로 이 컴퓨터의 소리를 듣기 시작합니다.</value>
+  </data>
+  <data name="{0} 想接着记录这场会议" xml:space="preserve">
+    <value>{0}이(가) 이 회의를 이어서 기록하려고 합니다</value>
+  </data>
+  <data name="{0} 想结束正在进行的会议" xml:space="preserve">
+    <value>{0}이(가) 진행 중인 회의를 종료하려고 합니다</value>
+  </data>
+  <data name="{0} 想发布到 {1}" xml:space="preserve">
+    <value>{0}이(가) {1}에 게시하려고 합니다</value>
+  </data>
+  <data name="能看到那个页面或频道的人都会看到纪要和待办。" xml:space="preserve">
+    <value>해당 페이지나 채널을 볼 수 있는 모든 사람이 회의록과 할 일을 보게 됩니다.</value>
+  </data>
+  <data name="{0} 想重新生成纪要" xml:space="preserve">
+    <value>{0}이(가) 회의록을 다시 만들려고 합니다</value>
+  </data>
+  <data name="现有的纪要会被替换。" xml:space="preserve">
+    <value>기존 회의록이 대체됩니다.</value>
+  </data>
+  <data name="复制连接命令" xml:space="preserve">
+    <value>연결 명령 복사</value>
+  </data>
+  <data name="连接 AI 助手（MCP）" xml:space="preserve">
+    <value>AI 어시스턴트 연결(MCP)</value>
+  </data>
+  <data name="把命令贴到终端运行，Claude Code 就能查会议、整理记录。删除、发布和开始录制前都会先问你。" xml:space="preserve">
+    <value>터미널에서 명령을 실행하면 Claude Code가 회의를 찾고 정리할 수 있습니다. 삭제, 게시, 녹음 전에는 항상 먼저 묻습니다.</value>
+  </data>
+  <data name="已复制，贴到终端运行即可" xml:space="preserve">
+    <value>복사했습니다. 터미널에 붙여넣고 실행하세요</value>
+  </data>
+  <data name="复制失败，请再试一次" xml:space="preserve">
+    <value>복사하지 못했습니다. 다시 시도하세요</value>
+  </data>
 </root>

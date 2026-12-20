@@ -35,6 +35,9 @@ internal static class Help
           group create NAME | group rename G NAME | group delete G
           publish ID [--to notion|slack|all]
 
+        For AI assistants:
+          mcp    an MCP server on stdin/stdout, started by the assistant (Claude Code, Claude Desktop, Codex...)
+
         Other: version, help. Run `huiyi COMMAND --help` for one command.
 
         ID is a full meeting id, a unique prefix, `latest` or `live`.
@@ -70,6 +73,8 @@ internal static class Help
         ["restore"] = "restore ID...", ["delete"] = "delete ID... --yes\n  Removes the meetings and their recordings.",
         ["todo.done"] = "todo done ID INDEX", ["todo.undone"] = "todo undone ID INDEX",
         ["group.create"] = "group create NAME", ["group.rename"] = "group rename G NAME", ["group.delete"] = "group delete G",
+        ["mcp"] = "mcp\n  An MCP server on stdin/stdout. Register it with your assistant: command `huiyi`, argument `mcp`.\n"
+            + "  Deleting, publishing, recording and replacing notes are confirmed by you in the app.",
         ["publish"] = "publish ID [--to notion|slack|all]\n  Publish notes and to-dos to Notion and/or Slack as set up in the app (default: the group's rule).",
     };
 

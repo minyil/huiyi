@@ -43,6 +43,7 @@ public partial class SettingsWindow
             UiText.Set(CliState, "Text", () => L.T("未添加到 PATH"));
             UiText.Set(CliHelp, "Text", () => L.T("当前不是安装版（开发版），没有命令行工具。"));
             CliBtn.IsEnabled = false;
+            McpBtn.IsEnabled = false;
             UiText.Set(CliBtn, "Content", () => L.T("添加到 PATH"));
             return;
         }
@@ -51,6 +52,24 @@ public partial class SettingsWindow
         UiText.Set(CliBtn, "Content", () => on ? L.T("从 PATH 移除") : L.T("添加到 PATH"));
         UiText.Set(CliHelp, "Text", CliHelpText);
         CliBtn.IsEnabled = true;
+    }
+
+    /// What registers HuiYi with Claude Code: the tool by its full path, so it works without the PATH entry. No `--`
+    /// before it, because PowerShell swallows that when `claude` is a script.
+    private static string McpCommand => $"claude mcp add --scope user huiyi \"{Path.Combine(CliFolder, "huiyi.exe")}\" mcp";
+
+    private void Mcp_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            Clipboard.SetText(McpCommand);
+            UiText.Set(McpState, "Text", () => L.T("已复制，贴到终端运行即可"));
+        }
+        catch (COMException)
+        {
+            // Another program holds the clipboard.
+            UiText.Set(McpState, "Text", () => L.T("复制失败，请再试一次"));
+        }
     }
 
     /// The help line under the button, in the current language.

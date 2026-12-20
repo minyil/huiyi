@@ -21,6 +21,7 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="ModelContextProtocol.Core" Version="2.4.1" />
     <PackageReference Include="xunit" Version="2.5.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
   </ItemGroup>
@@ -39,6 +40,7 @@
     <Compile Include="..\..\src\HuiYi.CommandLine\CliArgs.cs" Link="CliArgs.cs" />
     <Compile Include="..\..\src\HuiYi.CommandLine\CliRequests.cs" Link="CliRequests.cs" />
     <Compile Include="..\..\src\HuiYi.CommandLine\ExitException.cs" Link="ExitException.cs" />
+    <Compile Include="..\..\src\HuiYi.CommandLine\McpHost.cs" Link="McpHost.cs" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(HuiYiPlatform)' == 'windows'">
