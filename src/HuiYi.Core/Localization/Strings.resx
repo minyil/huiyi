@@ -5934,4 +5934,133 @@
   <data name="会译会连到这个地址。不认识，或地址里带有会议内容，请拒绝。" xml:space="preserve">
     <value>会译会连到这个地址。不认识，或地址里带有会议内容，请拒绝。</value>
   </data>
+  <data name="会议助手" xml:space="preserve">
+    <value>会议助手</value>
+  </data>
+  <data name="说一声，让 AI 查会议、整理记录、生成纪要" xml:space="preserve">
+    <value>说一声，让 AI 查会议、整理记录、生成纪要</value>
+  </data>
+  <data name="想让我做什么？例如：把上周的会议归到「项目 A」" xml:space="preserve">
+    <value>想让我做什么？例如：把上周的会议归到「项目 A」</value>
+  </data>
+  <data name="说一声，我来操作会译" xml:space="preserve">
+    <value>说一声，我来操作会译</value>
+  </data>
+  <data name="查会议、整理分组、勾待办、生成纪要和演示文稿。删除、发布、录制和替换纪要前会先弹窗问你。" xml:space="preserve">
+    <value>查会议、整理分组、勾待办、生成纪要和演示文稿。删除、发布、录制和替换纪要前会先弹窗问你。</value>
+  </data>
+  <data name="总结我正在看的这场会议，列出待办和负责人" xml:space="preserve">
+    <value>总结我正在看的这场会议，列出待办和负责人</value>
+  </data>
+  <data name="找出这个月还没有纪要的会议，帮它们生成纪要" xml:space="preserve">
+    <value>找出这个月还没有纪要的会议，帮它们生成纪要</value>
+  </data>
+  <data name="上次提到预算的是哪场会？当时怎么说的？" xml:space="preserve">
+    <value>上次提到预算的是哪场会？当时怎么说的？</value>
+  </data>
+  <data name="把这场会议做成演示文稿，存到我的文档文件夹" xml:space="preserve">
+    <value>把这场会议做成演示文稿，存到我的文档文件夹</value>
+  </data>
+  <data name="没有打开会议" xml:space="preserve">
+    <value>没有打开会议</value>
+  </data>
+  <data name="正在看：{0}" xml:space="preserve">
+    <value>正在看：{0}</value>
+  </data>
+  <data name="停止" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="这件事步骤太多，我先停在这里。要继续的话，跟我说「继续」。" xml:space="preserve">
+    <value>这件事步骤太多，我先停在这里。要继续的话，跟我说「继续」。</value>
+  </data>
+  <data name="好了。" xml:space="preserve">
+    <value>好了。</value>
+  </data>
+  <data name="已停止。停止前做完的操作不会撤销。" xml:space="preserve">
+    <value>已停止。停止前做完的操作不会撤销。</value>
+  </data>
+  <data name="AI 太久没有回应，请再试一次，或换一个更快的模型。" xml:space="preserve">
+    <value>AI 太久没有回应，请再试一次，或换一个更快的模型。</value>
+  </data>
+  <data name="这个模型可能不支持工具调用，请在设置里换一个模型。" xml:space="preserve">
+    <value>这个模型可能不支持工具调用，请在设置里换一个模型。</value>
+  </data>
+  <data name="正在思考…" xml:space="preserve">
+    <value>正在思考…</value>
+  </data>
+  <data name="等你在右下角的窗口确认…" xml:space="preserve">
+    <value>等你在右下角的窗口确认…</value>
+  </data>
+  <data name="查看会议列表" xml:space="preserve">
+    <value>查看会议列表</value>
+  </data>
+  <data name="查看会议信息" xml:space="preserve">
+    <value>查看会议信息</value>
+  </data>
+  <data name="读逐字稿" xml:space="preserve">
+    <value>读逐字稿</value>
+  </data>
+  <data name="读纪要" xml:space="preserve">
+    <value>读纪要</value>
+  </data>
+  <data name="搜索逐字稿" xml:space="preserve">
+    <value>搜索逐字稿</value>
+  </data>
+  <data name="查看待办" xml:space="preserve">
+    <value>查看待办</value>
+  </data>
+  <data name="查看分组" xml:space="preserve">
+    <value>查看分组</value>
+  </data>
+  <data name="查看纪要模板" xml:space="preserve">
+    <value>查看纪要模板</value>
+  </data>
+  <data name="查看会译状态" xml:space="preserve">
+    <value>查看会译状态</value>
+  </data>
+  <data name="追问会议内容" xml:space="preserve">
+    <value>追问会议内容</value>
+  </data>
+  <data name="翻译文字" xml:space="preserve">
+    <value>翻译文字</value>
+  </data>
+  <data name="移动会议到分组" xml:space="preserve">
+    <value>移动会议到分组</value>
+  </data>
+  <data name="归档会议" xml:space="preserve">
+    <value>归档会议</value>
+  </data>
+  <data name="恢复会议" xml:space="preserve">
+    <value>恢复会议</value>
+  </data>
+  <data name="更新待办" xml:space="preserve">
+    <value>更新待办</value>
+  </data>
+  <data name="新建会议分组" xml:space="preserve">
+    <value>新建会议分组</value>
+  </data>
+  <data name="修改分组名称" xml:space="preserve">
+    <value>修改分组名称</value>
+  </data>
+  <data name="删除空分组" xml:space="preserve">
+    <value>删除空分组</value>
+  </data>
+  <data name="制作演示文稿" xml:space="preserve">
+    <value>制作演示文稿</value>
+  </data>
+  <data name="生成会议纪要" xml:space="preserve">
+    <value>生成会议纪要</value>
+  </data>
+  <data name="开始录制会议" xml:space="preserve">
+    <value>开始录制会议</value>
+  </data>
+  <data name="结束录制会议" xml:space="preserve">
+    <value>结束录制会议</value>
+  </data>
+  <data name="发布会议纪要" xml:space="preserve">
+    <value>发布会议纪要</value>
+  </data>
+  <data name="删除会议记录" xml:space="preserve">
+    <value>删除会议记录</value>
+  </data>
 </root>

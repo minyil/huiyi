@@ -397,6 +397,56 @@ public sealed class AiClient
         var body = Body(p, new JsonArray(
             new JsonObject { ["role"] = "system", ["content"] = content },
             new JsonObject { ["role"] = "user", ["content"] = instruction }), json, temperature);
+        return await Send(p, body, priority, timeout ?? TimeSpan.FromSeconds(30), choice =>
+        {
+            var text = choice?["message"]?["content"]?.GetValue<string>() ?? throw new AiException(AiFailure.Parse);
+            var finish = choice?["finish_reason"]?.GetValue<string>();
+            var trimmed = StripThinking(text).Trim();
+            // JSON cut off at the token limit: whatever is missing cannot be mended, only asked for again.
+            if (json && finish == "length")
+            {
+                Log.Debug($"ai: {priority} JSON reply cut off at {(maxTokens is { } m ? m + " tokens" : "the platform's limit")} ({trimmed.Length} chars)");
+                throw new AiException(AiFailure.Parse);
+            }
+            if (p.Info.ChecksHijack && (finish == null || HijackPrefixes.Any(trimmed.StartsWith)))
+            {
+                Log.Debug($"ai: {priority} search-style reply dropped");
+                throw new AiException(AiFailure.Hijacked);
+            }
+            return trimmed;
+        }, ct);
+    }
+
+    /// One step of a conversation in which the model may call tools (the in-app assistant, AgentChat): the messages so
+    /// far and the tools in, the model's next message out, with its text or `tool_calls`. Falls back like `Chat`.
+    public async Task<JsonObject> ChatWithTools(JsonArray messages, JsonArray tools, TimeSpan timeout, CancellationToken ct)
+    {
+        try
+        {
+            return await ToolsOnce(messages, tools, timeout, ct);
+        }
+        catch (AiException e) when (!ct.IsCancellationRequested && Fallback is { HasKey: true } backup
+            && backup.State != KeyState.Invalid && !backup.SameService(Current))
+        {
+            Log.Debug($"ai: tools {e.Failure}, trying backup {backup.Current?.Preset}");
+            return await backup.ToolsOnce(messages, tools, timeout, ct);
+        }
+    }
+
+    private async Task<JsonObject> ToolsOnce(JsonArray messages, JsonArray tools, TimeSpan timeout, CancellationToken ct)
+    {
+        if (Current is not { } p || !HasKey) throw new AiException(AiFailure.NoKey);
+        if (State == KeyState.Invalid) throw new AiException(AiFailure.InvalidKey);
+        var body = Body(p, (JsonArray)messages.DeepClone());
+        body["tools"] = tools.DeepClone();
+        return await Send(p, body, Priority.Notes, timeout,
+            choice => choice?["message"] as JsonObject ?? throw new AiException(AiFailure.Parse), ct);
+    }
+
+    /// Posts a chat request when the gate lets it and gives its first choice to `read`. Notes retry 429s with backoff.
+    private async Task<T> Send<T>(AiProvider p, JsonObject body, Priority priority, TimeSpan timeout, Func<JsonNode?, T> read,
+        CancellationToken ct)
+    {
         var version = Volatile.Read(ref checkVersion);
         var attempts = priority == Priority.Notes ? 4 : 1;
         var delay = 1.0;
@@ -409,25 +459,11 @@ public sealed class AiClient
                 Log.Debug($"ai: {priority} waited {(started - queued).TotalSeconds:F0} s for a free slot ({Queued} still queued)");
             try
             {
-                var root = await Post(p, "chat/completions", body, timeout ?? TimeSpan.FromSeconds(30), ct, version);
-                var choice = root["choices"]?[0];
-                var text = choice?["message"]?["content"]?.GetValue<string>() ?? throw new AiException(AiFailure.Parse);
-                var finish = choice?["finish_reason"]?.GetValue<string>();
-                var trimmed = StripThinking(text).Trim();
-                // JSON cut off at the token limit: whatever is missing cannot be mended, only asked for again.
-                if (json && finish == "length")
-                {
-                    Log.Debug($"ai: {priority} JSON reply cut off at {(maxTokens is { } m ? m + " tokens" : "the platform's limit")} ({trimmed.Length} chars)");
-                    throw new AiException(AiFailure.Parse);
-                }
-                if (p.Info.ChecksHijack && (finish == null || HijackPrefixes.Any(trimmed.StartsWith)))
-                {
-                    Log.Debug($"ai: {priority} search-style reply dropped");
-                    throw new AiException(AiFailure.Hijacked);
-                }
+                var root = await Post(p, "chat/completions", body, timeout, ct, version);
+                var reply = read(root["choices"]?[0]);
                 Log.Debug($"ai: {p.Preset} {priority} ok {(int)(DateTime.Now - started).TotalMilliseconds} ms");
                 RateLimitedAt = null;
-                return trimmed;
+                return reply;
             }
             catch (AiException e) when (e.Failure == AiFailure.RateLimited && attempt < attempts)
             {

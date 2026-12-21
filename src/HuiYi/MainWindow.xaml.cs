@@ -438,6 +438,20 @@ public partial class MainWindow : Window
         if (pending > 0) TodoBadgeText.Text = pending > 99 ? "99+" : pending.ToString();
     }
 
+    private AssistantWindow? assistantWindow;
+
+    private void Assistant_Click(object sender, RoutedEventArgs e)
+    {
+        if (assistantWindow is { IsVisible: true })
+        {
+            assistantWindow.Activate();
+            return;
+        }
+        assistantWindow = new AssistantWindow(model, () => selected) { Owner = this };
+        assistantWindow.Closed += (_, _) => assistantWindow = null;
+        assistantWindow.Show();
+    }
+
     private void AskMeeting_Click(object sender, RoutedEventArgs e)
     {
         if (selected == null) return;

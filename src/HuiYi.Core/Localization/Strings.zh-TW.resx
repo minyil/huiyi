@@ -2434,7 +2434,7 @@
     <value>會議標題</value>
   </data>
   <data name="在「设置 › AI 服务」里接入一个大模型后可以生成纪要。" xml:space="preserve">
-    <value>在「設定 › AI 服務」裡接入一個大模型後可以產生紀要。</value>
+    <value>在「設定 › AI 服務」裡接入一個大模型後可以生成紀要。</value>
   </data>
   <data name="这场会议还没有逐字稿内容。" xml:space="preserve">
     <value>這場會議還沒有逐字稿內容。</value>
@@ -2464,7 +2464,7 @@
     <value>清除搜尋</value>
   </data>
   <data name="这场会议还没有纪要，点击「生成纪要」即可生成。" xml:space="preserve">
-    <value>這場會議還沒有紀要，點擊「產生紀要」即可產生。</value>
+    <value>這場會議還沒有紀要，點擊「生成紀要」即可產生。</value>
   </data>
   <data name="打开分享面板失败" xml:space="preserve">
     <value>開啟分享面板失敗</value>
@@ -3637,13 +3637,13 @@
     <value>AI 整理紀要時會優先納入</value>
   </data>
   <data name="随手记：记下重点或待确认事项，AI 生成纪要时优先纳入" xml:space="preserve">
-    <value>隨手記：記下重點或待確認事項，AI 產生紀要時優先納入</value>
+    <value>隨手記：記下重點或待確認事項，AI 生成紀要時優先納入</value>
   </data>
   <data name="打开完整随手记窗口，支持快捷标签与时间戳" xml:space="preserve">
     <value>開啟完整隨手記視窗，支援快捷標籤與時間戳</value>
   </data>
   <data name="随手记下你的重点、结论或待确认问题，AI 生成纪要时会优先纳入…" xml:space="preserve">
-    <value>隨手記下你的重點、結論或待確認問題，AI 產生紀要時會優先納入…</value>
+    <value>隨手記下你的重點、結論或待確認問題，AI 生成紀要時會優先納入…</value>
   </data>
   <data name="✓ 已保存" xml:space="preserve">
     <value>✓ 已儲存</value>
@@ -4623,16 +4623,16 @@
     <value>手工插入或按「發言人: 內容」範本批次補錄遺漏的會議內容</value>
   </data>
   <data name="提示：合并后原有多条片段将被删除且不可撤销；原局部纪要会清空，合并完成后请点「生成纪要」重新生成完整纪要。" xml:space="preserve">
-    <value>提示：合併後原有多條片段將被刪除且不可撤銷；原局部紀要會清空，合併完成後請點「產生紀要」重新產生完整紀要。</value>
+    <value>提示：合併後原有多條片段將被刪除且不可撤銷；原局部紀要會清空，合併完成後請點「生成紀要」重新產生完整紀要。</value>
   </data>
   <data name="选择并合并会议…" xml:space="preserve">
     <value>選擇並合併會議…</value>
   </data>
   <data name="已补录 {0} 句内容，可点击「生成纪要」更新纪要" xml:space="preserve">
-    <value>已補錄 {0} 句內容，可點擊「產生紀要」更新紀要</value>
+    <value>已補錄 {0} 句內容，可點擊「生成紀要」更新紀要</value>
   </data>
   <data name="已合并 {0} 场会议，可点击「生成纪要」整理完整纪要" xml:space="preserve">
-    <value>已合併 {0} 場會議，可點擊「產生紀要」整理完整紀要</value>
+    <value>已合併 {0} 場會議，可點擊「生成紀要」整理完整紀要</value>
   </data>
   <data name="已选 {0} 场" xml:space="preserve">
     <value>已選 {0} 場</value>
@@ -4656,7 +4656,7 @@
     <value>AI 服務回傳錯誤（{0}），請檢查模型設定或額度</value>
   </data>
   <data name="AI 生成纪要超时，请检查网络或切换模型后重试" xml:space="preserve">
-    <value>AI 產生紀要逾時，請檢查網路或切換模型後重試</value>
+    <value>AI 生成紀要逾時，請檢查網路或切換模型後重試</value>
   </data>
   <data name="AI 正在通读整场会议，整理完整纪要…" xml:space="preserve">
     <value>AI 正在通讀整場會議，整理完整紀要…</value>
@@ -4683,7 +4683,7 @@
     <value>去設定 AI 服務</value>
   </data>
   <data name="生成纪要时发生异常，请重试" xml:space="preserve">
-    <value>產生紀要時發生異常，請重試</value>
+    <value>生成紀要時發生異常，請重試</value>
   </data>
   <data name="提示：合并后原有多条片段将被删除且不可撤销；原局部纪要会清空，合并完成后可重新生成完整纪要。" xml:space="preserve">
     <value>提示：合併後原有多條片段將被刪除且不可撤銷；原局部紀要會清空，合併完成後可重新產生完整紀要。</value>
@@ -4695,7 +4695,7 @@
     <value>已合併 {0} 場會議，正在產生完整 AI 紀要…</value>
   </data>
   <data name="这场会议还没有纪要，点击下方或右上角「生成纪要」即可开始整理。" xml:space="preserve">
-    <value>這場會議還沒有紀要，點擊下方或右上角「產生紀要」即可開始整理。</value>
+    <value>這場會議還沒有紀要，點擊下方或右上角「生成紀要」即可開始整理。</value>
   </data>
   <data name="重试生成" xml:space="preserve">
     <value>重試產生</value>
@@ -5908,7 +5908,7 @@
     <value>看得到那個頁面或頻道的人，都會看到紀要和待辦。</value>
   </data>
   <data name="{0} 想重新生成纪要" xml:space="preserve">
-    <value>{0} 想重新產生紀要</value>
+    <value>{0} 想重新生成紀要</value>
   </data>
   <data name="现有的纪要会被替换。" xml:space="preserve">
     <value>現有的紀要會被取代。</value>
@@ -5933,5 +5933,134 @@
   </data>
   <data name="会译会连到这个地址。不认识，或地址里带有会议内容，请拒绝。" xml:space="preserve">
     <value>會譯會連到這個位址。若不認得，或位址裡帶有會議內容，請拒絕。</value>
+  </data>
+  <data name="会议助手" xml:space="preserve">
+    <value>會議助理</value>
+  </data>
+  <data name="说一声，让 AI 查会议、整理记录、生成纪要" xml:space="preserve">
+    <value>說一聲，讓 AI 查會議、整理記錄、生成紀要</value>
+  </data>
+  <data name="想让我做什么？例如：把上周的会议归到「项目 A」" xml:space="preserve">
+    <value>想讓我做什麼？例如：把上週的會議歸到「專案 A」</value>
+  </data>
+  <data name="说一声，我来操作会译" xml:space="preserve">
+    <value>說一聲，我來操作會譯</value>
+  </data>
+  <data name="查会议、整理分组、勾待办、生成纪要和演示文稿。删除、发布、录制和替换纪要前会先弹窗问你。" xml:space="preserve">
+    <value>查會議、整理分組、勾待辦、生成紀要和簡報。刪除、發佈、錄製和取代紀要前，會先跳出視窗問你。</value>
+  </data>
+  <data name="总结我正在看的这场会议，列出待办和负责人" xml:space="preserve">
+    <value>總結我正在看的這場會議，列出待辦和負責人</value>
+  </data>
+  <data name="找出这个月还没有纪要的会议，帮它们生成纪要" xml:space="preserve">
+    <value>找出這個月還沒有紀要的會議，幫它們生成紀要</value>
+  </data>
+  <data name="上次提到预算的是哪场会？当时怎么说的？" xml:space="preserve">
+    <value>上次提到預算的是哪場會議？當時怎麼說的？</value>
+  </data>
+  <data name="把这场会议做成演示文稿，存到我的文档文件夹" xml:space="preserve">
+    <value>把這場會議做成簡報，存到我的文件資料夾</value>
+  </data>
+  <data name="没有打开会议" xml:space="preserve">
+    <value>沒有開啟會議</value>
+  </data>
+  <data name="正在看：{0}" xml:space="preserve">
+    <value>正在看：{0}</value>
+  </data>
+  <data name="停止" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="这件事步骤太多，我先停在这里。要继续的话，跟我说「继续」。" xml:space="preserve">
+    <value>這件事步驟太多，我先停在這裡。要繼續的話，跟我說「繼續」。</value>
+  </data>
+  <data name="好了。" xml:space="preserve">
+    <value>好了。</value>
+  </data>
+  <data name="已停止。停止前做完的操作不会撤销。" xml:space="preserve">
+    <value>已停止。停止前做完的操作不會復原。</value>
+  </data>
+  <data name="AI 太久没有回应，请再试一次，或换一个更快的模型。" xml:space="preserve">
+    <value>AI 太久沒有回應，請再試一次，或換一個更快的模型。</value>
+  </data>
+  <data name="这个模型可能不支持工具调用，请在设置里换一个模型。" xml:space="preserve">
+    <value>這個模型可能不支援工具呼叫，請在設定裡換一個模型。</value>
+  </data>
+  <data name="正在思考…" xml:space="preserve">
+    <value>正在思考…</value>
+  </data>
+  <data name="等你在右下角的窗口确认…" xml:space="preserve">
+    <value>等你在右下角的視窗確認…</value>
+  </data>
+  <data name="查看会议列表" xml:space="preserve">
+    <value>查看會議清單</value>
+  </data>
+  <data name="查看会议信息" xml:space="preserve">
+    <value>查看會議資訊</value>
+  </data>
+  <data name="读逐字稿" xml:space="preserve">
+    <value>讀逐字稿</value>
+  </data>
+  <data name="读纪要" xml:space="preserve">
+    <value>讀紀要</value>
+  </data>
+  <data name="搜索逐字稿" xml:space="preserve">
+    <value>搜尋逐字稿</value>
+  </data>
+  <data name="查看待办" xml:space="preserve">
+    <value>查看待辦</value>
+  </data>
+  <data name="查看分组" xml:space="preserve">
+    <value>查看分組</value>
+  </data>
+  <data name="查看纪要模板" xml:space="preserve">
+    <value>查看紀要範本</value>
+  </data>
+  <data name="查看会译状态" xml:space="preserve">
+    <value>查看會譯狀態</value>
+  </data>
+  <data name="追问会议内容" xml:space="preserve">
+    <value>追問會議內容</value>
+  </data>
+  <data name="翻译文字" xml:space="preserve">
+    <value>翻譯文字</value>
+  </data>
+  <data name="移动会议到分组" xml:space="preserve">
+    <value>移動會議到分組</value>
+  </data>
+  <data name="归档会议" xml:space="preserve">
+    <value>封存會議</value>
+  </data>
+  <data name="恢复会议" xml:space="preserve">
+    <value>還原會議</value>
+  </data>
+  <data name="更新待办" xml:space="preserve">
+    <value>更新待辦</value>
+  </data>
+  <data name="新建会议分组" xml:space="preserve">
+    <value>新增會議分組</value>
+  </data>
+  <data name="修改分组名称" xml:space="preserve">
+    <value>修改分組名稱</value>
+  </data>
+  <data name="删除空分组" xml:space="preserve">
+    <value>刪除空分組</value>
+  </data>
+  <data name="制作演示文稿" xml:space="preserve">
+    <value>製作簡報</value>
+  </data>
+  <data name="生成会议纪要" xml:space="preserve">
+    <value>生成紀要</value>
+  </data>
+  <data name="开始录制会议" xml:space="preserve">
+    <value>開始錄製會議</value>
+  </data>
+  <data name="结束录制会议" xml:space="preserve">
+    <value>結束錄製會議</value>
+  </data>
+  <data name="发布会议纪要" xml:space="preserve">
+    <value>發佈紀要</value>
+  </data>
+  <data name="删除会议记录" xml:space="preserve">
+    <value>刪除會議</value>
   </data>
 </root>

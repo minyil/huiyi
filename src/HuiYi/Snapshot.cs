@@ -48,6 +48,10 @@ public static class Snapshot
         if (latest != null) Save(new SpeakersWindow(model, latest.Id), folder, "speakers");
         if (latest != null) Save(new AskMeetingWindow(model, latest.Id), folder, "ask-meeting");
         if (latest != null) Save(new SlidesWindow(model, latest.Id), folder, "slides");
+        Save(new AssistantWindow(model, () => latest?.Id), folder, "assistant");
+        Save(AssistantWindow.ForSnapshot(model, latest?.Id), folder, "assistant-reply");
+        Save(new AgentAskWindow(new(Cli.AgentAskKind.ImportLink, "Claude Code",
+            ["https://example.com/watch?v=abcdefghijklmnopqrstuvwxyz0123456789"]), hidden: false), folder, "agent-link");
         Save(new AgentAskWindow(new(Cli.AgentAskKind.DeleteMeetings, "Claude Code",
             model.Store.All.Select(s => s.DisplayTitle).ToList()), hidden: false), folder, "agent-delete");
         Save(new AgentAskWindow(new(Cli.AgentAskKind.Publish, null, [latest?.DisplayTitle ?? ""], "Notion + Slack"), hidden: false),

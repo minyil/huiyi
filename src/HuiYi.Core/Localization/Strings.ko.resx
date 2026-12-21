@@ -5934,4 +5934,133 @@ D:\Apps\HuiYi 등 다른 위치를 선택하세요.</value>
   <data name="会译会连到这个地址。不认识，或地址里带有会议内容，请拒绝。" xml:space="preserve">
     <value>HuiYi가 이 주소에 연결합니다. 모르는 주소이거나 회의 내용이 들어 있으면 거부하세요.</value>
   </data>
+  <data name="会议助手" xml:space="preserve">
+    <value>회의 어시스턴트</value>
+  </data>
+  <data name="说一声，让 AI 查会议、整理记录、生成纪要" xml:space="preserve">
+    <value>AI에게 회의 찾기, 기록 정리, 회의록 작성을 맡기세요</value>
+  </data>
+  <data name="想让我做什么？例如：把上周的会议归到「项目 A」" xml:space="preserve">
+    <value>무엇을 할까요? 예: 지난주 회의를 ‘프로젝트 A’로 옮겨 줘</value>
+  </data>
+  <data name="说一声，我来操作会译" xml:space="preserve">
+    <value>말만 하면 HuiYi를 대신 조작해 드립니다</value>
+  </data>
+  <data name="查会议、整理分组、勾待办、生成纪要和演示文稿。删除、发布、录制和替换纪要前会先弹窗问你。" xml:space="preserve">
+    <value>회의를 찾고, 그룹을 정리하고, 할 일을 체크하고, 회의록과 슬라이드를 만듭니다. 삭제, 게시, 녹음, 회의록 교체 전에는 창으로 확인합니다.</value>
+  </data>
+  <data name="总结我正在看的这场会议，列出待办和负责人" xml:space="preserve">
+    <value>지금 보고 있는 회의를 요약하고 할 일과 담당자를 정리해 줘</value>
+  </data>
+  <data name="找出这个月还没有纪要的会议，帮它们生成纪要" xml:space="preserve">
+    <value>이번 달에 회의록이 없는 회의를 찾아 회의록을 만들어 줘</value>
+  </data>
+  <data name="上次提到预算的是哪场会？当时怎么说的？" xml:space="preserve">
+    <value>지난번에 예산 이야기가 나온 회의는 무엇이고, 뭐라고 했어?</value>
+  </data>
+  <data name="把这场会议做成演示文稿，存到我的文档文件夹" xml:space="preserve">
+    <value>이 회의를 슬라이드로 만들어 내 문서 폴더에 저장해 줘</value>
+  </data>
+  <data name="没有打开会议" xml:space="preserve">
+    <value>열린 회의 없음</value>
+  </data>
+  <data name="正在看：{0}" xml:space="preserve">
+    <value>보는 중: {0}</value>
+  </data>
+  <data name="停止" xml:space="preserve">
+    <value>중지</value>
+  </data>
+  <data name="这件事步骤太多，我先停在这里。要继续的话，跟我说「继续」。" xml:space="preserve">
+    <value>단계가 많아 여기서 멈췄습니다. 계속하려면 ‘계속’이라고 말해 주세요.</value>
+  </data>
+  <data name="好了。" xml:space="preserve">
+    <value>완료했습니다.</value>
+  </data>
+  <data name="已停止。停止前做完的操作不会撤销。" xml:space="preserve">
+    <value>중지했습니다. 이미 끝난 작업은 되돌려지지 않습니다.</value>
+  </data>
+  <data name="AI 太久没有回应，请再试一次，或换一个更快的模型。" xml:space="preserve">
+    <value>AI 응답이 너무 오래 걸립니다. 다시 시도하거나 더 빠른 모델을 선택하세요.</value>
+  </data>
+  <data name="这个模型可能不支持工具调用，请在设置里换一个模型。" xml:space="preserve">
+    <value>이 모델은 도구 호출을 지원하지 않을 수 있습니다. 설정에서 다른 모델을 선택하세요.</value>
+  </data>
+  <data name="正在思考…" xml:space="preserve">
+    <value>생각하는 중…</value>
+  </data>
+  <data name="等你在右下角的窗口确认…" xml:space="preserve">
+    <value>오른쪽 아래 창에서 확인을 기다리는 중…</value>
+  </data>
+  <data name="查看会议列表" xml:space="preserve">
+    <value>회의 목록 확인</value>
+  </data>
+  <data name="查看会议信息" xml:space="preserve">
+    <value>회의 정보 확인</value>
+  </data>
+  <data name="读逐字稿" xml:space="preserve">
+    <value>전사문 읽기</value>
+  </data>
+  <data name="读纪要" xml:space="preserve">
+    <value>회의록 읽기</value>
+  </data>
+  <data name="搜索逐字稿" xml:space="preserve">
+    <value>전사문 검색</value>
+  </data>
+  <data name="查看待办" xml:space="preserve">
+    <value>할 일 확인</value>
+  </data>
+  <data name="查看分组" xml:space="preserve">
+    <value>그룹 확인</value>
+  </data>
+  <data name="查看纪要模板" xml:space="preserve">
+    <value>회의록 템플릿 확인</value>
+  </data>
+  <data name="查看会译状态" xml:space="preserve">
+    <value>HuiYi 상태 확인</value>
+  </data>
+  <data name="追问会议内容" xml:space="preserve">
+    <value>회의 내용 질문</value>
+  </data>
+  <data name="翻译文字" xml:space="preserve">
+    <value>텍스트 번역</value>
+  </data>
+  <data name="移动会议到分组" xml:space="preserve">
+    <value>회의를 그룹으로 이동</value>
+  </data>
+  <data name="归档会议" xml:space="preserve">
+    <value>회의 보관</value>
+  </data>
+  <data name="恢复会议" xml:space="preserve">
+    <value>회의 복원</value>
+  </data>
+  <data name="更新待办" xml:space="preserve">
+    <value>할 일 업데이트</value>
+  </data>
+  <data name="新建会议分组" xml:space="preserve">
+    <value>그룹 만들기</value>
+  </data>
+  <data name="修改分组名称" xml:space="preserve">
+    <value>그룹 이름 변경</value>
+  </data>
+  <data name="删除空分组" xml:space="preserve">
+    <value>빈 그룹 삭제</value>
+  </data>
+  <data name="制作演示文稿" xml:space="preserve">
+    <value>슬라이드 만들기</value>
+  </data>
+  <data name="生成会议纪要" xml:space="preserve">
+    <value>회의록 작성</value>
+  </data>
+  <data name="开始录制会议" xml:space="preserve">
+    <value>회의 녹음 시작</value>
+  </data>
+  <data name="结束录制会议" xml:space="preserve">
+    <value>회의 녹음 종료</value>
+  </data>
+  <data name="发布会议纪要" xml:space="preserve">
+    <value>회의록 게시</value>
+  </data>
+  <data name="删除会议记录" xml:space="preserve">
+    <value>회의 삭제</value>
+  </data>
 </root>

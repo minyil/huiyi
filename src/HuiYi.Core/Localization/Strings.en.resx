@@ -5934,4 +5934,133 @@ Merge misheard forms and keep the target translations and note if they conflict.
   <data name="会译会连到这个地址。不认识，或地址里带有会议内容，请拒绝。" xml:space="preserve">
     <value>HuiYi will connect to this address. Decline if you don't recognise it or it contains words from a meeting.</value>
   </data>
+  <data name="会议助手" xml:space="preserve">
+    <value>Meeting assistant</value>
+  </data>
+  <data name="说一声，让 AI 查会议、整理记录、生成纪要" xml:space="preserve">
+    <value>Tell the AI to find meetings, tidy records or write notes</value>
+  </data>
+  <data name="想让我做什么？例如：把上周的会议归到「项目 A」" xml:space="preserve">
+    <value>What should I do? For example: move last week's meetings to “Project A”</value>
+  </data>
+  <data name="说一声，我来操作会译" xml:space="preserve">
+    <value>Say the word, and I'll work HuiYi for you</value>
+  </data>
+  <data name="查会议、整理分组、勾待办、生成纪要和演示文稿。删除、发布、录制和替换纪要前会先弹窗问你。" xml:space="preserve">
+    <value>Finds meetings, sorts groups, ticks to-dos, writes notes and slides. A window asks you before anything is deleted, published, recorded or replaced.</value>
+  </data>
+  <data name="总结我正在看的这场会议，列出待办和负责人" xml:space="preserve">
+    <value>Sum up the meeting I'm looking at, with to-dos and who owns them</value>
+  </data>
+  <data name="找出这个月还没有纪要的会议，帮它们生成纪要" xml:space="preserve">
+    <value>Find this month's meetings without notes and write them</value>
+  </data>
+  <data name="上次提到预算的是哪场会？当时怎么说的？" xml:space="preserve">
+    <value>Which meeting last mentioned the budget, and what was said?</value>
+  </data>
+  <data name="把这场会议做成演示文稿，存到我的文档文件夹" xml:space="preserve">
+    <value>Turn this meeting into slides and save them in my documents folder</value>
+  </data>
+  <data name="没有打开会议" xml:space="preserve">
+    <value>No meeting open</value>
+  </data>
+  <data name="正在看：{0}" xml:space="preserve">
+    <value>Looking at: {0}</value>
+  </data>
+  <data name="停止" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="这件事步骤太多，我先停在这里。要继续的话，跟我说「继续」。" xml:space="preserve">
+    <value>This takes many steps, so I've paused here. Say “continue” to go on.</value>
+  </data>
+  <data name="好了。" xml:space="preserve">
+    <value>Done.</value>
+  </data>
+  <data name="已停止。停止前做完的操作不会撤销。" xml:space="preserve">
+    <value>Stopped. What was already done stays done.</value>
+  </data>
+  <data name="AI 太久没有回应，请再试一次，或换一个更快的模型。" xml:space="preserve">
+    <value>The AI took too long. Try again, or choose a faster model.</value>
+  </data>
+  <data name="这个模型可能不支持工具调用，请在设置里换一个模型。" xml:space="preserve">
+    <value>This model may not support tool calls. Choose another one in Settings.</value>
+  </data>
+  <data name="正在思考…" xml:space="preserve">
+    <value>Thinking…</value>
+  </data>
+  <data name="等你在右下角的窗口确认…" xml:space="preserve">
+    <value>Waiting for your answer in the window at the bottom right…</value>
+  </data>
+  <data name="查看会议列表" xml:space="preserve">
+    <value>List meetings</value>
+  </data>
+  <data name="查看会议信息" xml:space="preserve">
+    <value>Look at a meeting</value>
+  </data>
+  <data name="读逐字稿" xml:space="preserve">
+    <value>Read transcript</value>
+  </data>
+  <data name="读纪要" xml:space="preserve">
+    <value>Read notes</value>
+  </data>
+  <data name="搜索逐字稿" xml:space="preserve">
+    <value>Search transcripts</value>
+  </data>
+  <data name="查看待办" xml:space="preserve">
+    <value>List to-dos</value>
+  </data>
+  <data name="查看分组" xml:space="preserve">
+    <value>List groups</value>
+  </data>
+  <data name="查看纪要模板" xml:space="preserve">
+    <value>List note templates</value>
+  </data>
+  <data name="查看会译状态" xml:space="preserve">
+    <value>Check HuiYi's status</value>
+  </data>
+  <data name="追问会议内容" xml:space="preserve">
+    <value>Ask about meetings</value>
+  </data>
+  <data name="翻译文字" xml:space="preserve">
+    <value>Translate text</value>
+  </data>
+  <data name="移动会议到分组" xml:space="preserve">
+    <value>Move meetings to a group</value>
+  </data>
+  <data name="归档会议" xml:space="preserve">
+    <value>Archive meetings</value>
+  </data>
+  <data name="恢复会议" xml:space="preserve">
+    <value>Restore meetings</value>
+  </data>
+  <data name="更新待办" xml:space="preserve">
+    <value>Update a to-do</value>
+  </data>
+  <data name="新建会议分组" xml:space="preserve">
+    <value>Create a group</value>
+  </data>
+  <data name="修改分组名称" xml:space="preserve">
+    <value>Rename a group</value>
+  </data>
+  <data name="删除空分组" xml:space="preserve">
+    <value>Delete an empty group</value>
+  </data>
+  <data name="制作演示文稿" xml:space="preserve">
+    <value>Make slides</value>
+  </data>
+  <data name="生成会议纪要" xml:space="preserve">
+    <value>Write notes</value>
+  </data>
+  <data name="开始录制会议" xml:space="preserve">
+    <value>Start recording</value>
+  </data>
+  <data name="结束录制会议" xml:space="preserve">
+    <value>Stop recording</value>
+  </data>
+  <data name="发布会议纪要" xml:space="preserve">
+    <value>Publish notes</value>
+  </data>
+  <data name="删除会议记录" xml:space="preserve">
+    <value>Delete meetings</value>
+  </data>
 </root>

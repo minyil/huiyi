@@ -2,9 +2,12 @@ using HuiYi.Cli;
 
 namespace HuiYi.App;
 
-/// Asking the user on behalf of an AI assistant (`huiyi mcp`): one question on screen at a time.
+/// Asking the user on behalf of an AI assistant (the one in AssistantWindow, or one using `huiyi mcp`): one question on screen at a time.
 public sealed partial class AppModel
 {
+    /// A question to the user came up (true) or was answered (false). Raised on the UI thread.
+    public event Action<bool>? AgentAsking;
+
     private readonly SemaphoreSlim agentAsks = new(1, 1);
 
     async Task<AgentAnswer> ICliApp.AskUser(AgentAsk ask, CancellationToken ct)
@@ -18,7 +21,9 @@ public sealed partial class AppModel
             // No answer in time, or the assistant hung up: the question goes away.
             using var gone = ct.Register(() => ui.BeginInvoke(window.Close));
             window.Show();
-            await closed.Task;
+            AgentAsking?.Invoke(true);
+            try { await closed.Task; }
+            finally { AgentAsking?.Invoke(false); }
             if (window.Allowed) Log.Debug($"agent: {ask.Kind} allowed");
             else ct.ThrowIfCancellationRequested();
             return window.Allowed ? AgentAnswer.Allowed : AgentAnswer.Declined;

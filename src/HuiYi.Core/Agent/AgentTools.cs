@@ -11,9 +11,47 @@ namespace HuiYi.Agent;
 public sealed record AgentResult(string Text, bool IsError = false);
 
 /// Runs the actions of AgentAction for an assistant: reads come from the data folder, everything else goes to the app as
-/// an `agent.` command, where the user is asked when it matters. `launchApp` starts the app when it isn't running.
-public sealed class AgentTools(string roaming, Func<Task>? launchApp)
+/// an `agent.` command, where the user is asked when it matters.
+public sealed class AgentTools
 {
+    /// Sends the app a command and returns its exit code; `launch` lets it start the app when it isn't running.
+    private delegate Task<int> Sender(CliRequest request, bool launch, Action<CliMessage> onMessage, CancellationToken ct);
+
+    private readonly string roaming;
+    private readonly Sender send;
+    private readonly Func<Task>? beforeRead;
+
+    /// For another process (`huiyi mcp`): commands go over the app's channel. `launchApp` starts the app.
+    public AgentTools(string roaming, Func<Task>? launchApp)
+    {
+        this.roaming = roaming;
+        send = (r, launch, onMessage, ct) => new CliClient(roaming, launch ? launchApp : null).RunAsync(r, onMessage, ct);
+    }
+
+    /// For the assistant inside the app: the same commands with the same questions to the user, without the detour.
+    public AgentTools(ICliApp app, string roaming)
+    {
+        this.roaming = roaming;
+        var commands = new CliCommands(app);
+        send = async (r, _, onMessage, ct) =>
+        {
+            var code = CliExit.Ok;
+            await commands.Run(r, m =>
+            {
+                if (m.Kind == "error") code = m.Code == CliExit.Ok ? CliExit.Failed : m.Code;
+                onMessage(m);
+                return Task.CompletedTask;
+            }, ct);
+            return code;
+        };
+        // Reads come from the data folder: write out what the windows have changed first.
+        beforeRead = () => app.Ui(() =>
+        {
+            app.Store.Flush();
+            return Task.FromResult(true);
+        });
+    }
+
     private const int MeetingsShown = 20;
     private const int HitsShown = 30;
     private const int LinesShown = 300;
@@ -36,6 +74,9 @@ public sealed class AgentTools(string roaming, Func<Task>? launchApp)
     /// The name the assistant gave itself, shown when the user is asked.
     public string? AgentName { get; set; }
 
+    /// The longest result to give back, in characters; a transcript stops there and says where to go on.
+    public int MaxChars { get; set; } = 60_000;
+
     /// Runs one action. Failures come back as a result the model can read, never as an exception, except cancellation.
     public async Task<AgentResult> Run(string name, IReadOnlyDictionary<string, JsonElement> args, Action<double>? progress, CancellationToken ct)
     {
@@ -43,7 +84,9 @@ public sealed class AgentTools(string roaming, Func<Task>? launchApp)
         {
             var action = AgentAction.Find(name) ?? throw CliFail.Usage($"unknown tool: {name}");
             var given = Given(action, args);
-            return action.Wire == null ? new AgentResult(Read(name, new CliArgs(given))) : await Send(action, given, progress, ct);
+            if (action.Wire != null) return Cut(await Send(action, given, progress, ct));
+            if (beforeRead != null) await beforeRead();
+            return Cut(new AgentResult(await Task.Run(() => Read(name, new CliArgs(given)), ct)));
         }
         catch (CliFail f)
         {
@@ -54,6 +97,9 @@ public sealed class AgentTools(string roaming, Func<Task>? launchApp)
             return new AgentResult($"could not read HuiYi's data ({e.GetType().Name})", true);
         }
     }
+
+    private AgentResult Cut(AgentResult r) => r.Text.Length <= MaxChars ? r
+        : r with { Text = r.Text[..MaxChars] + "\n(cut here: too long; ask for less, for example with limit)" };
 
     /// The arguments without the optional ones a model filled in with null or "" (many do), all of them known.
     private static Dictionary<string, JsonElement> Given(AgentAction action, IReadOnlyDictionary<string, JsonElement> args)
@@ -81,9 +127,9 @@ public sealed class AgentTools(string roaming, Func<Task>? launchApp)
             args["group"] = JsonSerializer.SerializeToElement("");
         if (AgentName != null) args[CliCommands.AgentNameArg] = JsonSerializer.SerializeToElement(AgentName);
         // Looking at or ending a recording makes no sense for an app that isn't there: those don't start it.
-        var launch = action.Wire is "status" or "stop" ? null : launchApp;
+        var launch = action.Wire is not ("status" or "stop");
         CliMessage? end = null;
-        var code = await new CliClient(roaming, launch).RunAsync(new CliRequest(CliCommands.AgentPrefix + action.Wire, args), m =>
+        var code = await send(new CliRequest(CliCommands.AgentPrefix + action.Wire, args), launch, m =>
         {
             if (m.IsFinal) end = m;
             else if (m is { Kind: "progress", Data: { ValueKind: JsonValueKind.Number } n }) progress?.Invoke(n.GetDouble());
@@ -163,16 +209,19 @@ public sealed class AgentTools(string roaming, Func<Task>? launchApp)
         });
     }
 
-    private static string Transcript(Session s, int offset, int limit)
+    private string Transcript(Session s, int offset, int limit)
     {
         var who = Speakers(s);
         var sb = new StringBuilder();
+        var next = offset;
         foreach (var l in s.Lines.Skip(offset).Take(limit))
         {
+            // Room for the line about where to go on; at least one line, or it would never get anywhere.
+            if (next > offset && sb.Length + l.Src.Length + (l.Dst?.Length ?? 0) + 160 > MaxChars) break;
+            next++;
             sb.Append('[').Append(TranscriptExport.Clock(l.T)).Append("] ").Append(who(l)).Append(": ").Append(l.Src).Append('\n');
             if (!string.IsNullOrEmpty(l.Dst)) sb.Append("    ").Append(l.Dst).Append('\n');
         }
-        var next = offset + limit;
         if (next < s.Lines.Count) sb.Append($"(lines {offset}-{next - 1} of {s.Lines.Count}; go on with offset {next})");
         else if (sb.Length == 0) sb.Append($"(no lines from {offset} on; the transcript has {s.Lines.Count})");
         return sb.ToString();

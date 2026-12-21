@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Nodes;
 
 namespace HuiYi.Agent;
 
@@ -105,6 +106,16 @@ public sealed record AgentAction(string Name, string Title, string Description, 
         Make("delete_meetings", "Delete meetings", "Deletes meetings and their recordings for good. The user confirms in HuiYi. "
             + "To only tidy up, use archive_meetings.", AgentEffect.Confirmed, "delete", Ids, "ids"),
     ];
+
+    /// The actions as the `tools` of an OpenAI-compatible chat request, for the assistant inside the app.
+    public static JsonArray AsChatTools() => new(All.Select(a => (JsonNode)new JsonObject
+    {
+        ["type"] = "function",
+        ["function"] = new JsonObject
+        {
+            ["name"] = a.Name, ["description"] = a.Description, ["parameters"] = JsonNode.Parse(a.Schema.GetRawText()),
+        },
+    }).ToArray());
 
     /// The action with this name, or null.
     public static AgentAction? Find(string name) => All.FirstOrDefault(a => a.Name == name);

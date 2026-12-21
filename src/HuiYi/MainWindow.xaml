@@ -61,6 +61,12 @@
                             </StackPanel>
                         </Button>
                     </UniformGrid>
+                    <Button Style="{StaticResource Btn}" Padding="8,7" Margin="0,8,0,0" ToolTip="{local:Loc Key='说一声，让 AI 查会议、整理记录、生成纪要'}" Click="Assistant_Click">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="✦" FontSize="13" Foreground="{DynamicResource Primary}" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                            <TextBlock Text="{local:Loc Key='会议助手'}" FontSize="12" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
                     <Button x:Name="LiveBtn" Content="{local:Loc Key='打开实时面板 ›'}" Style="{StaticResource GhostBtn}" HorizontalAlignment="Left"
                             Margin="-6,6,0,0" Visibility="Collapsed" Click="Live_Click"/>
                     <Grid Margin="0,12,0,0">

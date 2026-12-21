@@ -33,7 +33,8 @@ public sealed record ProviderPreset(
     bool KeyOptional = false,
     string? Hint = null,
     string? DefaultApiPath = null,
-    bool SendsTemperature = true)
+    bool SendsTemperature = true,
+    int AgentChars = 60_000)
 {
     /// Ling's gateway answers fact-like prompts with a search essay; its replies are checked for that.
     public bool ChecksHijack => Id == "ling";
@@ -97,7 +98,8 @@ public sealed record ProviderPreset(
         new("openrouter", "OpenRouter", "https://openrouter.ai/api/v1", [], "https://openrouter.ai/keys",
             Hint: "填好 key 后点「获取模型列表」"),
         new("ollama", "本地 Ollama", "http://localhost:11434/v1", [], "https://ollama.com/download",
-            ReasoningNone, KeyOptional: true, DefaultApiPath: "/v1",
+            // A local model has a small context and drops what doesn't fit without a word.
+            ReasoningNone, KeyOptional: true, DefaultApiPath: "/v1", AgentChars: 12_000,
             Hint: "支持本机或局域网 Ollama。填写 http://localhost:11434 或自己的服务 URL，自动补全 /v1；点「获取模型列表」选择已下载的模型。"),
         // pi's model proxy (pi-model-proxy) relays the user's Codex/Copilot subscriptions. It leaves
         // thinking off unless asked, and passes temperature on, which Codex models reject.
