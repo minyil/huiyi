@@ -76,7 +76,8 @@ public sealed record AgentAction(string Name, string Title, string Description, 
             """ "group":{"type":"string","description":"Group id or name"},"name":{"type":"string"}""", "group", "name"),
         Make("delete_group", "Delete group", "Deletes an empty group. One with meetings is refused: move them out first.",
             AgentEffect.Write, "group.delete", """ "group":{"type":"string","description":"Group id or name"}""", "group"),
-        Make("import_media", "Import audio or video", "Transcribes an audio or video file, or a video link, into a new meeting. Can take minutes.",
+        Make("import_media", "Import audio or video", "Transcribes an audio or video file, or a video link, into a new meeting. Can take minutes. "
+            + "The user confirms links in HuiYi.",
             AgentEffect.Write, "import", """
             "file":{"type":"string","description":"Absolute path, or an http(s) link"},
             "title":{"type":"string"},

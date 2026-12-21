@@ -57,7 +57,10 @@ public sealed class AgentAskWindow : Window
             foreach (var title in ask.Titles.Take(TitlesShown))
                 list.Children.Add(new TextBlock
                 {
-                    Text = title, FontSize = 13, Foreground = Theme.Ink, TextTrimming = TextTrimming.CharacterEllipsis, ToolTip = title,
+                    Text = title, FontSize = 13, Foreground = Theme.Ink, ToolTip = title,
+                    // An address is shown whole: what it carries is what the user decides about.
+                    TextTrimming = ask.Kind == AgentAskKind.ImportLink ? TextTrimming.None : TextTrimming.CharacterEllipsis,
+                    TextWrapping = ask.Kind == AgentAskKind.ImportLink ? TextWrapping.Wrap : TextWrapping.NoWrap, MaxHeight = 200,
                     Margin = new Thickness(0, 2, 0, 2),
                 });
             if (ask.Titles.Count > TitlesShown)
@@ -146,6 +149,7 @@ public sealed class AgentAskWindow : Window
             AgentAskKind.ResumeMeeting => (L.F("{0} 想接着记录这场会议", who), L.T("允许后会立即开始收听这台电脑的声音。")),
             AgentAskKind.StopListening => (L.F("{0} 想结束正在进行的会议", who), L.T("确认后将停止收听并保存本场记录。")),
             AgentAskKind.Publish => (L.F("{0} 想发布到 {1}", who, ask.Target), L.T("能看到那个页面或频道的人都会看到纪要和待办。")),
+            AgentAskKind.ImportLink => (L.F("{0} 想从这个地址导入", who), L.T("会译会连到这个地址。不认识，或地址里带有会议内容，请拒绝。")),
             _ => (L.F("{0} 想重新生成纪要", who), L.T("现有的纪要会被替换。")),
         };
     }

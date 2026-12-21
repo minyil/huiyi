@@ -5928,4 +5928,10 @@ D:\Apps\HuiYi 등 다른 위치를 선택하세요.</value>
   <data name="复制失败，请再试一次" xml:space="preserve">
     <value>복사하지 못했습니다. 다시 시도하세요</value>
   </data>
+  <data name="{0} 想从这个地址导入" xml:space="preserve">
+    <value>{0}이(가) 이 주소에서 가져오려고 합니다</value>
+  </data>
+  <data name="会译会连到这个地址。不认识，或地址里带有会议内容，请拒绝。" xml:space="preserve">
+    <value>HuiYi가 이 주소에 연결합니다. 모르는 주소이거나 회의 내용이 들어 있으면 거부하세요.</value>
+  </data>
 </root>

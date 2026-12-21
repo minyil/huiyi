@@ -5928,4 +5928,10 @@ Merge misheard forms and keep the target translations and note if they conflict.
   <data name="复制失败，请再试一次" xml:space="preserve">
     <value>Couldn't copy. Please try again</value>
   </data>
+  <data name="{0} 想从这个地址导入" xml:space="preserve">
+    <value>{0} wants to import from this address</value>
+  </data>
+  <data name="会译会连到这个地址。不认识，或地址里带有会议内容，请拒绝。" xml:space="preserve">
+    <value>HuiYi will connect to this address. Decline if you don't recognise it or it contains words from a meeting.</value>
+  </data>
 </root>

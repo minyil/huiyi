@@ -3,7 +3,7 @@ using HuiYi.Publishing;
 namespace HuiYi.Cli;
 
 /// What an AI assistant wants to do that needs the user's word first.
-public enum AgentAskKind { DeleteMeetings, StartListening, ResumeMeeting, StopListening, Publish, ReplaceNotes }
+public enum AgentAskKind { DeleteMeetings, StartListening, ResumeMeeting, StopListening, Publish, ReplaceNotes, ImportLink }
 
 /// One question for the user: which assistant (the name it gave itself, or null), what it wants to do, and the meetings
 /// it is about by title. `Target` is where a publish goes ("Notion", "Slack" or "Notion + Slack").
@@ -14,7 +14,7 @@ public enum AgentAnswer { Allowed, Declined, Unavailable }
 
 /// The guard in front of commands that come from an AI assistant. A transcript is what other people said and may carry
 /// text meant to steer the assistant, so the assistant's own judgement is not enough for what can't be undone (deleting,
-/// replacing notes), what leaves the computer (publishing) or what records people: the user confirms those in the app.
+/// replacing notes), what leaves the computer (publishing, or a link to fetch, which could carry words out in its address) or what records people: the user confirms those in the app.
 public sealed partial class CliCommands
 {
     /// Marks a command as an assistant's. It is part of the command's name so that an app too old to ask refuses it as
@@ -68,6 +68,12 @@ public sealed partial class CliCommands
             }
             case "publish":
                 return await AskToPublish(a, agent, ct);
+            case "import":
+            {
+                var file = a.Need("file");
+                if (!IsLocalPath(file)) await Confirm(new(AgentAskKind.ImportLink, agent, [file]), ct);
+                return a;
+            }
             case "slides":
                 NewFile(a.Need("out"), ".pptx");
                 return a;
@@ -129,10 +135,17 @@ public sealed partial class CliCommands
     /// An assistant may only write new files of the kind it makes, never over something the user has.
     internal static void NewFile(string path, string extension)
     {
+        if (IsNetworkPath(path)) throw CliFail.Usage("output path must be on this computer, not a network share");
         if (!Path.IsPathFullyQualified(path)) throw CliFail.Usage($"output path must be absolute: {path}");
         if (!path.EndsWith(extension, StringComparison.OrdinalIgnoreCase)) throw CliFail.Usage($"output path must end in {extension}");
         if (File.Exists(path) || Directory.Exists(path)) throw CliFail.Usage("that file already exists; choose another name");
     }
+
+    /// A file on this computer. A link or a network share is an address someone else may run: asking for it already
+    /// tells them what it says.
+    private static bool IsLocalPath(string path) => Path.IsPathFullyQualified(path) && !IsNetworkPath(path);
+
+    private static bool IsNetworkPath(string path) => path.Length > 1 && path[0] is '\\' or '/' && path[1] is '\\' or '/';
 
     /// The assistant's own name on one short line: it comes from outside and is shown in the question.
     internal static string? AgentName(string? name)
