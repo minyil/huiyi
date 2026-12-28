@@ -6,6 +6,10 @@
   <a href="https://huiyi.cturing.cn/?lang=en">🌐 Website</a>
 </p>
 
+> [!NOTE]
+> **This is an unofficial modified version** of [LingyiChen-AI/huiyi](https://github.com/LingyiChen-AI/huiyi), not published or maintained by its author. It adds the meeting assistant (会议助手), MCP tools for AI assistants, in-meeting prompts, publishing to Notion and Slack, and slide generation; its source is on the `feat/meeting-assistant` branch. Automatic updates are turned off in this version so it is not replaced by the official release. The download links and website below are the official ones and do not include these changes. Please report problems with this version here, not to the original project. Licensed under Apache-2.0 like the original; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+
 <p align="center">
   <img src="assets/icon.svg" width="112" alt="HuiYi">
 </p>

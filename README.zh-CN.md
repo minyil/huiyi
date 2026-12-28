@@ -8,6 +8,10 @@
   <a href="https://linux.do/u/cturing/summary">💬 作者在 LINUX DO：@cturing</a>
 </p>
 
+> [!NOTE]
+> **这是 [LingyiChen-AI/huiyi](https://github.com/LingyiChen-AI/huiyi) 的非官方修改版**，并非原作者发布或维护。新增了会议助手、供 AI 助手使用的 MCP 工具、会中提示、发布到 Notion 与 Slack、生成演示文稿等功能，源码在 `feat/meeting-assistant` 分支。此版本已关闭自动更新，以免被官方版本覆盖。下方的下载链接和官网是官方版本，不含这些改动。此版本的问题请在这里反馈，不要报到原项目。与原项目一样采用 Apache-2.0 许可，见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。
+
+
 <p align="center">
   <img src="assets/icon.svg" width="112" alt="会译">
 </p>
