@@ -6063,4 +6063,7 @@
   <data name="删除会议记录" xml:space="preserve">
     <value>刪除會議</value>
   </data>
+  <data name="此版本已关闭自动更新，新版本请向分享者索取。" xml:space="preserve">
+    <value>此版本已關閉自動更新，新版本請向分享者索取。</value>
+  </data>
 </root>

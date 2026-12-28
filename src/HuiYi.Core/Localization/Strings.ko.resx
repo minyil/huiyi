@@ -6063,4 +6063,7 @@ D:\Apps\HuiYi 등 다른 위치를 선택하세요.</value>
   <data name="删除会议记录" xml:space="preserve">
     <value>회의 삭제</value>
   </data>
+  <data name="此版本已关闭自动更新，新版本请向分享者索取。" xml:space="preserve">
+    <value>이 빌드는 자동 업데이트가 꺼져 있습니다. 새 버전은 공유한 사람에게 요청하세요.</value>
+  </data>
 </root>

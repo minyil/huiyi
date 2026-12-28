@@ -6063,4 +6063,7 @@ Merge misheard forms and keep the target translations and note if they conflict.
   <data name="删除会议记录" xml:space="preserve">
     <value>Delete meetings</value>
   </data>
+  <data name="此版本已关闭自动更新，新版本请向分享者索取。" xml:space="preserve">
+    <value>Automatic updates are off in this build. Ask whoever shared it for new versions.</value>
+  </data>
 </root>

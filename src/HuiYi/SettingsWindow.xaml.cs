@@ -1587,7 +1587,9 @@ public partial class SettingsWindow : Window
         var found = u.AvailableVersion;
         UiText.Set(UpdateBtn, "Content", () => found != null ? L.F("查看新版本 {0}", found) : L.T("检查更新"));
         UpdateBtn.Style = (Style)FindResource(found != null ? "PrimaryBtn" : "Btn");
+        UpdateBtn.Visibility = Updates.Enabled ? Visibility.Visible : Visibility.Collapsed;
         UiText.Set(UpdateText, "Text", () => u.Status.Length > 0 ? u.Status
+            : !Updates.Enabled ? L.T("此版本已关闭自动更新，新版本请向分享者索取。")
             : u.Installed ? L.T("每 6 小时自动检查一次新版本，发现后会问你要不要更新。") : L.T("当前不是安装版（开发版），不能自动更新。"));
     }
 

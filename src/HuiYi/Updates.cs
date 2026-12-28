@@ -14,6 +14,10 @@ public sealed class Updates
 {
     public const string Repo = "https://github.com/LingyiChen-AI/huiyi";
 
+    /// Off in this fork: the releases at Repo are upstream's, so updating from them would replace this
+    /// build with one that lacks the meeting assistant. Turn back on once releases come from our own repo.
+    public const bool Enabled = false;
+
     private readonly UpdateManager? manager;
     private UpdateInfo? available;
     private UpdateInfo? ready;
@@ -25,6 +29,7 @@ public sealed class Updates
     {
         // HUIYI_UPDATE_FEED=<folder> (developers): a local folder of packed releases instead of GitHub,
         // to try an update end to end before publishing.
+        if (!Enabled) return;
         try
         {
             IUpdateSource source = Environment.GetEnvironmentVariable("HUIYI_UPDATE_FEED") is { Length: > 0 } feed
@@ -53,6 +58,12 @@ public sealed class Updates
     /// Asks GitHub whether there is a newer version. Downloads nothing. True when there is one.
     public async Task<bool> Check()
     {
+        if (!Enabled)
+        {
+            SetStatus(() => L.T("此版本已关闭自动更新，新版本请向分享者索取。"));
+            Changed?.Invoke();
+            return false;
+        }
         if (manager == null || !Installed)
         {
             SetStatus(() => L.T("当前不是安装版（开发版），不能自动更新"));
